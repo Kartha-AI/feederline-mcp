@@ -78,6 +78,17 @@ class TxCursor(Protocol):
     def upsert_switch_open(self, switches: Mapping[UUID, tuple[datetime, bool]]) -> None: ...
 
 
+class HealthReporter(Protocol):
+    """Optional: a DataSource or SnapshotMirror with this method adds its result to /healthz.
+
+    The result must be JSON-serialisable. /healthz needs no authentication, so return nothing sensitive. The keys the
+    core reports can't be replaced, except that `status` can turn a healthy server's "ok" into another value. The
+    HTTP code stays the core's. The method runs in a worker thread on every probe.
+    """
+
+    def health(self) -> dict[str, Any]: ...
+
+
 class DataSource(Protocol):
     rollup_table: str  # 'measurement_value_15m'
     source_name: str  # adapter name reported in meta.source, e.g. 'local'
@@ -107,4 +118,16 @@ class AuthError(Exception):
 
 
 class Auth(Protocol):
+    """Resolves the caller of every HTTP request except /healthz and /metrics.
+
+    `request` is a Starlette Request without a readable body. `request.state.mcp_meta` is always a dict: the JSON-RPC
+    message's `params._meta` on a POST, and {} when there is none (including GET and DELETE, which have no body, and
+    invalid JSON or batches). It comes from the client and is read before authentication, so an adapter must
+    authenticate the caller before trusting any of it.
+
+    A session belongs to the `Principal.name` that opened it; any other name gets 404 for its ID. An adapter that takes
+    the name from `mcp_meta` must therefore return the same name for the session's GET and DELETE requests, for
+    example by remembering it per authenticated caller and `mcp-session-id`.
+    """
+
     def principal(self, request: Any) -> Principal: ...  # raise AuthError(401|403)

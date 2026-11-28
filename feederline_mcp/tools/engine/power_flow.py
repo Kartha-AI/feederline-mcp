@@ -10,6 +10,7 @@ from ... import engine
 from ...sessions import Session
 from ...studies import converged, head_balance, transformer_sanity
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 
 
 class PowerFlowInput(BaseModel):
@@ -53,7 +54,7 @@ def execute(s: Session, args: PowerFlowInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     async def run_power_flow(ctx: Context, mode: Literal["snapshot"] = "snapshot", max_iterations: int = 100,
                              control_mode: Literal["static", "off"] = "static", request_id: str | None = None) -> dict:
         """Solve a snapshot power flow on the loaded feeder. static: regulator and capacitor controls act; off: taps

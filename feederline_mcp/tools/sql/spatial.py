@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from ...shapes import Feature, MapData, bbox_of, cap, dump, model_size
 from ...studies import Envelope, ToolError
+from ..annotations import READ_ONLY
 from . import queries
 from .common import (
     SWITCH_CLASSES,
@@ -269,7 +270,7 @@ def affected_by_area(c: Call, args: AffectedByAreaInput) -> Output:
 
 
 def register(mcp, services) -> None:
-    @mcp.tool(name="equipment_near", structured_output=True)
+    @mcp.tool(name="equipment_near", structured_output=True, annotations=READ_ONLY)
     async def equipment_near_tool(ctx: Context, lat: float, lon: float, region_code: str, radius_m: float = 500,
                                   cim_class: str | None = None, limit: int = 100) -> Envelope:
         """Located equipment within radius_m metres (at most 25 km) of a point (WGS84 degrees), nearest first, with
@@ -278,14 +279,14 @@ def register(mcp, services) -> None:
                "limit": limit}
         return await run(services, ctx, "equipment_near", EquipmentNearInput, raw, equipment_near)
 
-    @mcp.tool(name="nearest_substation", structured_output=True)
+    @mcp.tool(name="nearest_substation", structured_output=True, annotations=READ_ONLY)
     async def nearest_substation_tool(ctx: Context, lat: float, lon: float, region_code: str, k: int = 3) -> Envelope:
         """The k nearest substations to a point (WGS84 degrees) with distance (m), voltage levels (kV) and the number
         of feeder heads in each. Returns a map (data.viz = "map")."""
         raw = {"lat": lat, "lon": lon, "region_code": region_code, "k": k}
         return await run(services, ctx, "nearest_substation", NearestSubstationInput, raw, nearest_substation)
 
-    @mcp.tool(name="affected_by_area", structured_output=True)
+    @mcp.tool(name="affected_by_area", structured_output=True, annotations=READ_ONLY)
     async def affected_by_area_tool(ctx: Context, polygon: dict, region_code: str, case: Case = "operational",
                                     detail: Literal["summary", "aggregated", "full"] = "aggregated",
                                     simplify_m: float = 5.0, limit: int = 500) -> Envelope:
@@ -296,7 +297,7 @@ def register(mcp, services) -> None:
                "simplify_m": simplify_m, "limit": limit}
         return await run(services, ctx, "affected_by_area", AffectedByAreaInput, raw, affected_by_area)
 
-    @mcp.tool(name="feeder_geometry", structured_output=True)
+    @mcp.tool(name="feeder_geometry", structured_output=True, annotations=READ_ONLY)
     async def feeder_geometry_tool(ctx: Context, feeder_mrid: str, region_code: str,
                                    detail: Literal["summary", "aggregated", "full"] = "aggregated",
                                    simplify_m: float = 5.0, include: list[Include] | None = None,

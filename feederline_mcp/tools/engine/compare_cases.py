@@ -14,6 +14,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope, ToolError
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from .capacity import max_loading
 from .set_control import Action, apply, plan
 
@@ -94,7 +95,7 @@ def execute(services: Services, s: Session, args: CompareCasesInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="compare_cases", structured_output=True)
+    @mcp.tool(name="compare_cases", structured_output=True, annotations=READ_ONLY)
     async def compare_cases_tool(ctx: Context, baseline: Literal["current", "operational", "planning"] = "planning",
                                  actions: list[Action] | None = None, request_id: str | None = None) -> Envelope:
         """Compare a baseline (the loaded feeder recompiled for the operational or planning case, or the current

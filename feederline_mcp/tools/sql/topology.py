@@ -13,8 +13,9 @@ from mcp.server.fastmcp import Context
 from pydantic import model_validator
 
 from ...compiler import scope
-from ...shapes import Hop, PathData, TableData, TreeData, TreeNode, cap, columns, dump, model_size
+from ...shapes import BUDGET_BYTES, Hop, PathData, TableData, TreeData, TreeNode, cap, columns, dump, model_size
 from ...studies import Envelope, ToolError
+from ..annotations import READ_ONLY
 from . import queries
 from .common import (
     PROTECTIVE,
@@ -193,7 +194,9 @@ def summary_of(t: Tree) -> dict[str, Any]:
     }
 
 
-def tree_data(t: Tree, detail: str, limit: int, resource: str | None) -> TreeData:
+def tree_data(t: Tree, detail: str, limit: int | None, resource: str | None,
+              budget: int | None = BUDGET_BYTES) -> TreeData:
+    """`limit` and `budget` cap the nodes; None means uncapped."""
     root = {"mrid": str(t.anchor.mrid), "name": t.anchor.name, "cim_class": t.anchor.cim_class,
             **feeder_fields(t.feeder)}
     data = TreeData(root=root, summary=summary_of(t))
@@ -211,7 +214,7 @@ def tree_data(t: Tree, detail: str, limit: int, resource: str | None) -> TreeDat
             depth[it.mrid] = depth[parent] + 1 if parent is not None else 1
             nodes.append(_node(t, it, parent or t.anchor.mrid, depth[it.mrid]))
         nodes.sort(key=lambda n: (n.km_from_root, n.depth, n.name))
-    kept, truncated = cap(nodes, limit, size=lambda n: model_size(n) + EDGE_BYTES)
+    kept, truncated = cap(nodes, limit, budget, size=lambda n: model_size(n) + EDGE_BYTES)
     data.nodes = kept
     data.edges = [{"from": str(n.parent), "to": str(n.mrid)} for n in kept]
     data.truncated = truncated
@@ -532,7 +535,7 @@ def connectivity_report(c: Call, args: ConnectivityReportInput) -> Output:
 
 
 def register(mcp, services) -> None:
-    @mcp.tool(name="trace_downstream", structured_output=True)
+    @mcp.tool(name="trace_downstream", structured_output=True, annotations=READ_ONLY)
     async def trace_downstream_tool(ctx: Context, mrid: str, region_code: str, case: Case = "operational",
                                detail: Literal["summary", "aggregated", "full"] = "aggregated",
                                limit: int = 500) -> Envelope:
@@ -543,7 +546,7 @@ def register(mcp, services) -> None:
         raw = {"mrid": mrid, "region_code": region_code, "case": case, "detail": detail, "limit": limit}
         return await run(services, ctx, "trace_downstream", TraceDownstreamInput, raw, trace_downstream)
 
-    @mcp.tool(name="trace_upstream", structured_output=True)
+    @mcp.tool(name="trace_upstream", structured_output=True, annotations=READ_ONLY)
     async def trace_upstream_tool(ctx: Context, mrid: str, region_code: str, case: Case = "operational") -> Envelope:
         """The path from a device back to its feeder head under current or normal switch states: each hop in order
         with cumulative km and protective devices (fuse, recloser, breaker) flagged, plus the series sum of segment
@@ -551,7 +554,7 @@ def register(mcp, services) -> None:
         raw = {"mrid": mrid, "region_code": region_code, "case": case}
         return await run(services, ctx, "trace_upstream", TraceUpstreamInput, raw, trace_upstream)
 
-    @mcp.tool(name="find_path", structured_output=True)
+    @mcp.tool(name="find_path", structured_output=True, annotations=READ_ONLY)
     async def find_path_tool(ctx: Context, from_mrid: str, to_mrid: str, region_code: str,
                         case: Case = "operational") -> Envelope:
         """Whether two devices are connected under current or normal switch states, and the equipment between them
@@ -560,24 +563,25 @@ def register(mcp, services) -> None:
         raw = {"from_mrid": from_mrid, "to_mrid": to_mrid, "region_code": region_code, "case": case}
         return await run(services, ctx, "find_path", FindPathInput, raw, find_path)
 
-    @mcp.tool(name="isolate", structured_output=True)
+    @mcp.tool(name="isolate", structured_output=True, annotations=READ_ONLY)
     async def isolate_tool(ctx: Context, mrid: str, region_code: str, case: Case = "operational") -> Envelope:
         """The switches to open to isolate a device: the first switch upstream and every switch bounding its section
         below, with customers isolated, customers inside the section and customers restorable from below. Returns a
-        tree (data.viz = "tree") rooted at the upstream switch."""
+        tree (data.viz = "tree") rooted at the upstream switch. Read-only: it computes a switching plan from the
+        topology and operates nothing."""
         raw = {"mrid": mrid, "region_code": region_code, "case": case}
         return await run(services, ctx, "isolate", IsolateInput, raw, isolate)
 
-    @mcp.tool(name="tie_options", structured_output=True)
+    @mcp.tool(name="tie_options", structured_output=True, annotations=READ_ONLY)
     async def tie_options_tool(ctx: Context, region_code: str, feeder_mrid: str | None = None,
                           section_root_mrid: str | None = None) -> Envelope:
         """Normally-open tie switches from a feeder (or from the section below a device) to other feeders, with the
         other side's feeder and substation and, for a section, the nameplate kW it would transfer. Returns a tree
-        (data.viz = "tree")."""
+        (data.viz = "tree"). Read-only: it computes the options from the topology and operates nothing."""
         raw = {"region_code": region_code, "feeder_mrid": feeder_mrid, "section_root_mrid": section_root_mrid}
         return await run(services, ctx, "tie_options", TieOptionsInput, raw, tie_options)
 
-    @mcp.tool(name="connectivity_report", structured_output=True)
+    @mcp.tool(name="connectivity_report", structured_output=True, annotations=READ_ONLY)
     async def connectivity_report_tool(ctx: Context, feeder_mrid: str, region_code: str) -> Envelope:
         """Model connectivity defects for a feeder and its region: islands not connected to any feeder head, orphan
         terminals, dangling nodes, switches without a state timestamp, segments without length, and equipment

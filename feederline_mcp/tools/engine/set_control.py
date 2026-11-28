@@ -16,6 +16,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope, ToolError, converged
 from .._runner import Output, Services, invoke
+from ..annotations import CHANGES_SESSION_CIRCUIT
 from ._shared import resolve_element
 from .power_flow import voltage_range
 
@@ -118,7 +119,7 @@ def execute(services: Services, s: Session, args: SetControlInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="set_control", structured_output=True)
+    @mcp.tool(name="set_control", structured_output=True, annotations=CHANGES_SESSION_CIRCUIT)
     async def set_control_tool(ctx: Context, actions: list[Action], max_iterations: int = 100,
                                request_id: str | None = None) -> Envelope:
         """Apply up to 20 control actions to the loaded feeder's in-memory circuit (open or close a switch, set a

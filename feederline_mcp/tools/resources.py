@@ -15,6 +15,7 @@ from ..compiler.scope import trace
 from ..shapes import dump
 from ..studies import ToolError
 from ._runner import Call, Services, principal_of, session_id
+from .engine.loading import FULL_MAP
 from .sql import queries as sql_queries
 from .sql.common import anchor as sql_anchor
 from .sql.spatial import SIMPLIFY_STEPS, feeder_geometry_data
@@ -144,7 +145,7 @@ def feeder_tree_resource(services: Services, ctx: Context, mrid: str, q: dict[st
             raise ValueError("case is operational or planning")
         region = _region_of(c, mrid)
         a = sql_anchor(c, mrid, region, case)
-        return _json(dump(tree_data(build_tree(c, a, case), "full", 10**9, None)))
+        return _json(dump(tree_data(build_tree(c, a, case), "full", None, None, budget=None)))
     except (ToolError, ValueError) as e:
         return _error(e)
 
@@ -174,6 +175,15 @@ def area(services: Services, ctx: Context, area_id: str) -> str:
     if hit is None:
         return _json({"error": "not_found", "message": f"no affected_by_area result {area_id} in this session"})
     return _json(hit)
+
+
+def loading_map_result(services: Services, ctx: Context, map_id: str) -> str:
+    s = services.store.get(session_id(ctx))
+    hit = s.results.get(FULL_MAP) if s is not None and s.principal.name == principal_of(ctx).name else None
+    if hit is None or hit[0] != map_id:
+        return _json({"error": "not_found", "message": f"loading map {map_id} is not this session's last truncated map "
+                                                       "for its current circuit; call line_loading (as=map) again"})
+    return _json(hit[1])
 
 
 def register(mcp, services: Services) -> None:
@@ -239,6 +249,12 @@ def register(mcp, services: Services) -> None:
     def area_result(area_id: str, ctx: Context) -> str:
         """The last affected_by_area result for a polygon in this session, uncapped (MapData)."""
         return area(services, ctx, area_id)
+
+    @mcp.resource("grid://loading/{map_id}", mime_type="application/geo+json")
+    def loading_result(map_id: str, ctx: Context) -> str:
+        """The last truncated line_loading map in this session, uncapped, with loading_pct and v_pu (MapData). Gone
+        after load_feeder, set_control or a newer truncated map."""
+        return loading_map_result(services, ctx, map_id)
 
     @mcp.prompt()
     def hosting_capacity_request(root_mrid: str, region_code: str, bus: str, der_type: str = "pv") -> str:

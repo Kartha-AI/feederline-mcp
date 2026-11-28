@@ -14,6 +14,7 @@ from ...compiler import scope
 from ...compiler.validate import findings
 from ...shapes import TableData, cap, columns, dump
 from ...studies import Envelope, ToolError
+from ..annotations import READ_ONLY
 from . import queries
 from .common import Call, Case, Feeders, Output, Ref, RegionInput, feeder_anchor, feeder_fields, rows, run
 from .topology import feeder_tree
@@ -88,7 +89,7 @@ def validate_feeder(c: Call, args: ValidateFeederInput) -> Output:
 
 
 def register(mcp, services) -> None:
-    @mcp.tool(name="model_changes", structured_output=True)
+    @mcp.tool(name="model_changes", structured_output=True, annotations=READ_ONLY)
     async def model_changes_tool(ctx: Context, feeder_mrid: str, since: str, region_code: str,
                                  limit: int = 500) -> Envelope:
         """Equipment in a feeder updated or retired since an ISO timestamp, or since the CIM state a given study_id
@@ -96,7 +97,7 @@ def register(mcp, services) -> None:
         raw = {"feeder_mrid": feeder_mrid, "since": since, "region_code": region_code, "limit": limit}
         return await run(services, ctx, "model_changes", ModelChangesInput, raw, model_changes)
 
-    @mcp.tool(name="validate_feeder", structured_output=True)
+    @mcp.tool(name="validate_feeder", structured_output=True, annotations=READ_ONLY)
     async def validate_feeder_tool(ctx: Context, feeder_mrid: str, region_code: str,
                                    case: Literal["operational", "planning"] = "operational") -> Envelope:
         """Data-quality findings for a feeder without compiling it, counted exactly as load_feeder's compile report

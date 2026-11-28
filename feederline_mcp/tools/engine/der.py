@@ -10,6 +10,7 @@ from ... import engine
 from ...sessions import Session
 from ...studies import ToolError, converged, resolve_bus
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from .power_flow import voltage_range
 
 MAX_CANDIDATES = 200
@@ -75,7 +76,7 @@ def execute(services: Services, s: Session, args: OptimizeDerInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     async def optimize_der(ctx: Context, capacity_kw: float, der_type: Literal["pv", "storage"] = "pv",
                            candidate_buses: list[str] | None = None, objective: Literal["losses", "voltage"] = "losses",
                            request_id: str | None = None) -> dict:

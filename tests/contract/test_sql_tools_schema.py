@@ -101,6 +101,19 @@ def test_every_new_tool_declares_an_output_schema():
     assert "as" in tools["line_loading"].inputSchema["properties"]
 
 
+def test_every_tool_is_annotated():
+    tools = registered()
+    assert len(tools) == 34 and all(t.annotations for t in tools.values())
+    changes = {n: t.annotations.model_dump(exclude_none=True) for n, t in tools.items()
+               if t.annotations.readOnlyHint is not True}
+    assert changes == {
+        "load_feeder": {"readOnlyHint": False, "destructiveHint": False},
+        "set_control": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True},
+    }
+    for name in ("isolate", "tie_options"):
+        assert "Read-only" in tools[name].description
+
+
 def test_json_schema_snapshot():
     current = {
         "inputs": {k: v[1].model_json_schema() for k, v in SQL_TOOLS.items()}

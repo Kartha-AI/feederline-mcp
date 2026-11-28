@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
+import os
+import subprocess
+import sys
 import uuid
+from pathlib import Path
 
+import pytest
+
+from loaders import ieee
 from loaders.common import NAMESPACE, mrid
 from loaders.ieee import IeeeLoader, layout
 
@@ -38,3 +45,17 @@ def test_ieee13_cim_shape():
 def test_layout_places_missing_buses_next_to_neighbours():
     out = layout({"a": (0.0, 0.0), "b": None, "c": None}, {"a": {"b"}, "b": {"a", "c"}, "c": {"b"}})
     assert out["b"] != out["a"] and out["c"] != out["b"]
+
+
+@pytest.mark.parametrize("n", sorted(ieee.FEEDERS))
+def test_feeders_ship_inside_the_loaders_package(n):
+    s = ieee.source(n)
+    package = Path(ieee.__file__).resolve().parent
+    assert s.master.is_file() and s.coords.is_file() and s.master.is_relative_to(package)
+
+
+def test_feeder_dir_override_is_absolute(tmp_path):
+    out = subprocess.run([sys.executable, "-c", "from loaders import ieee; print(ieee.FEEDER_DIR)"],
+                         env={**os.environ, "FEEDERLINE_FEEDER_DIR": os.path.relpath(tmp_path)},
+                         capture_output=True, text=True, check=True)
+    assert Path(out.stdout.strip()) == tmp_path.resolve()

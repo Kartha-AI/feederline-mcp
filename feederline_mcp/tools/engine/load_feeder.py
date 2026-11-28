@@ -13,6 +13,7 @@ from ...compiler import ScopeError, compile_feeder
 from ...sessions import Session
 from ...studies import ToolError, bus_kv_sanity
 from .._runner import Output, Services, invoke
+from ..annotations import REPLACES_SESSION_MODEL
 
 log = logging.getLogger(__name__)
 REGION = r"^[A-Za-z0-9_\-]{1,64}$"
@@ -53,7 +54,7 @@ def execute(services: Services, s: Session, args: LoadFeederInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=REPLACES_SESSION_MODEL)
     async def load_feeder(ctx: Context, root_mrid: UUID, region_code: str,
                           case: Literal["operational", "planning"] = "operational", request_id: str | None = None) -> dict:
         """Compile the feeder below a head breaker (or voltage level) from the CIM model into a fresh OpenDSS circuit

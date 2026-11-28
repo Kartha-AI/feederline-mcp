@@ -224,7 +224,7 @@ __marimo__/
 
 # Project-local (not published)
 .DS_Store
-data/
+/data/
 
 # npm CLI
 node_modules/

@@ -11,6 +11,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from ..sql import queries as sql_queries
 from ..sql.common import rows as sql_rows
 from ..sql.telemetry import reading_row
@@ -50,7 +51,7 @@ def execute(services: Services, s: Session, args: RegulatorStatusInput) -> Outpu
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="regulator_status", structured_output=True)
+    @mcp.tool(name="regulator_status", structured_output=True, annotations=READ_ONLY)
     async def regulator_status_tool(ctx: Context, request_id: str | None = None) -> Envelope:
         """Each voltage regulator on the solved feeder: modelled tap position (steps from neutral), voltage set point
         and band (V on the 120 V base), the latest measured tap position and the difference in taps. Returns a table

@@ -10,6 +10,7 @@ from ... import engine
 from ...sessions import Session
 from ...studies import converged, resolve_bus
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from .power_flow import voltage_range
 
 MAX_STEPS = 20
@@ -87,7 +88,7 @@ def execute(services: Services, s: Session, args: AnalyzeCapacityInput) -> Outpu
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     async def analyze_capacity(ctx: Context, bus_mrid: str, der_type: Literal["pv", "storage"] = "pv",
                                step_kw: float = 250, max_kw: float = 5000,
                                constraints: list[Constraint] | None = None, request_id: str | None = None) -> dict:

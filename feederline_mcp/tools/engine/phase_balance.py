@@ -11,6 +11,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from ._shared import PHASE, classes
 from .voltages import ensure_solved
 
@@ -62,7 +63,7 @@ def execute(services: Services, s: Session, args: PhaseBalanceInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="phase_balance", structured_output=True)
+    @mcp.tool(name="phase_balance", structured_output=True, annotations=READ_ONLY)
     async def phase_balance_tool(ctx: Context, request_id: str | None = None) -> Envelope:
         """Per-phase active power (kW) at the feeder head and on the 10 most imbalanced three-phase segments of the
         solved feeder, with imbalance as the maximum deviation from the phase mean (% of mean). Returns a table
