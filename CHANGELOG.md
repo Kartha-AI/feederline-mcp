@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-11-28)
 
 - Every tool has MCP annotations. All are read-only except `load_feeder` and `set_control`, which change only the
   session's in-memory circuit and are marked non-destructive.
