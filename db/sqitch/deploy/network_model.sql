@@ -2,6 +2,19 @@
 -- Deploy opendss_cim:network_model
 BEGIN;
 
+-- Extensions are created here, not in a new first change: sqitch change IDs include the parent's ID, so inserting a
+-- change before this one would make every deployed database impossible to upgrade.
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+DO $$
+DECLARE v TEXT := (SELECT extversion FROM pg_extension WHERE extname = 'postgis');
+BEGIN
+    IF (regexp_match(v, '^(\d+)\.(\d+)'))::int[] < ARRAY[3, 4] THEN
+        RAISE EXCEPTION 'PostGIS % is installed; 3.4 or later is required', v;
+    END IF;
+END $$;
+
 CREATE TABLE location (
     mrid      UUID PRIMARY KEY,
     name      TEXT,

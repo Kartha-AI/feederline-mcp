@@ -3,6 +3,8 @@
 loading map, regulators, visualization data."""
 
 import base64
+import json
+from types import SimpleNamespace
 
 import psycopg
 import pytest
@@ -22,6 +24,7 @@ from feederline_mcp.tools.engine import (
     set_control,
     viz,
 )
+from feederline_mcp.tools.resources import loading_map_result
 from feederline_mcp.tools.sql import spatial
 from loaders.common import mrid
 from tests.conftest import LOADER_URL
@@ -138,6 +141,28 @@ def test_line_loading_map_recolours_feeder_geometry(loaded, services, sql_tool):
         {f["properties"]["mrid"] for f in geo["features"]}
     segs = [f for f in m["features"] if f["properties"]["cim_class"] == "ACLineSegment"]
     assert segs and all(f["properties"]["loading_pct"] is not None and f["properties"]["v_pu"] for f in segs)
+
+
+def test_truncated_loading_map_has_a_full_resource(loaded, services):
+    def read(uri, sid="p2-full", principal=P):
+        req = SimpleNamespace(headers={"mcp-session-id": sid}, state=SimpleNamespace(principal=principal))
+        ctx = SimpleNamespace(request_context=SimpleNamespace(request=req))
+        return json.loads(loading_map_result(services, ctx, uri.removeprefix("grid://loading/")))
+
+    load(services, "p2-full", 123)
+    whole = call(services, "p2-full", loading, loading.LineLoadingInput, {"as": "map"})["data"]
+    assert whole["truncated"] is False and whole["resource"] is None
+    env = call(services, "p2-full", loading, loading.LineLoadingInput, {"as": "map", "limit": 5})
+    cut = env["data"]
+    assert len(cut["features"]) == 5 and cut["truncated"] and cut["resource"] in env["warnings"][0]
+    assert read(cut["resource"]) == whole
+    assert read(cut["resource"], principal=Principal("mallory", ["*"]))["error"] == "not_found"
+    assert read(cut["resource"], sid="other")["error"] == "not_found"
+    newer = call(services, "p2-full", loading, loading.LineLoadingInput, {"as": "map", "limit": 5})["data"]
+    assert read(cut["resource"])["error"] == "not_found" and read(newer["resource"]) == whole
+    assert call(services, "p2-full", set_control, set_control.SetControlInput,
+                {"actions": [{"mrid": "SW2", "kind": "open"}]})["success"]
+    assert read(newer["resource"])["error"] == "not_found"
 
 
 def test_visualization_data_and_png_unchanged(loaded, services):

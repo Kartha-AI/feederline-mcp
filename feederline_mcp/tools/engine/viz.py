@@ -25,6 +25,7 @@ from ...shapes import (  # noqa: E402
 )
 from ...studies import ToolError  # noqa: E402
 from .._runner import Output, Services, invoke  # noqa: E402
+from ..annotations import READ_ONLY  # noqa: E402
 from ..sql.common import (
     Feeders,  # noqa: E402
     keyword_params,  # noqa: E402
@@ -238,7 +239,7 @@ def execute(s: Session, args: VisualizationInput, services: Services | None = No
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     @keyword_params
     async def create_visualization(ctx: Context, plot: Plot, top_n: int = 20,
                                    as_: Annotated[Literal["png", "data"], Field(alias="as")] = "png",

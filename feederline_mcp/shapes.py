@@ -148,9 +148,12 @@ def columns(*spec: tuple[str, str] | tuple[str, str, str]) -> list[Column]:
     return [Column(key=c[0], label=c[1], unit=c[2] if len(c) > 2 else None) for c in spec]
 
 
-def cap[T](items: Sequence[T], limit: int, budget: int = BUDGET_BYTES,
+def cap[T](items: Sequence[T], limit: int | None, budget: int | None = BUDGET_BYTES,
         size: Callable[[T], int] | None = None) -> tuple[list[T], bool]:
-    """First items within `limit` and the serialized-size budget; True when anything was cut."""
+    """First items within `limit` and the serialized-size budget (None: no cap); True when anything was cut."""
+    if budget is None:
+        kept = list(items[:limit])
+        return kept, len(kept) < len(items)
     size = size or (lambda x: len(json.dumps(x, default=str, separators=(",", ":"))))
     out: list[T] = []
     used = 0
@@ -159,7 +162,7 @@ def cap[T](items: Sequence[T], limit: int, budget: int = BUDGET_BYTES,
         if used > budget:
             return out, True
         out.append(item)
-    return out, len(items) > limit
+    return out, len(out) < len(items)
 
 
 def model_size(m: BaseModel) -> int:

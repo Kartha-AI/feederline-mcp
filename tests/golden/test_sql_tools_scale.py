@@ -4,9 +4,12 @@
 import json
 import os
 import time
+from types import SimpleNamespace
 
 import pytest
 
+from feederline_mcp.adapters.base import Principal
+from feederline_mcp.tools.resources import feeder_tree_resource
 from feederline_mcp.tools.sql import spatial as SP
 from feederline_mcp.tools.sql import topology as T
 from loaders.common import mrid
@@ -33,6 +36,13 @@ def test_aggregated_fits_the_budget_and_full_points_at_a_resource(smartds, sql_t
     full = sql_tool(fn, cls, {key: SMARTDS_ROOT, "region_code": REGION, "detail": "full"})
     assert len(json.dumps(full)) < BUDGET
     assert full["data"]["truncated"] is True and full["data"]["resource"].startswith(f"grid://feeder/{SMARTDS_ROOT}/")
+
+
+def test_tree_resource_is_whole_on_smartds(smartds, services):
+    req = SimpleNamespace(headers={}, state=SimpleNamespace(principal=Principal("tester", ["*"])))
+    ctx = SimpleNamespace(request_context=SimpleNamespace(request=req, session=None))
+    tree = json.loads(feeder_tree_resource(services, ctx, SMARTDS_ROOT, {}))
+    assert tree["truncated"] is False and len(tree["nodes"]) == tree["summary"]["equipment"] > 10_000
 
 
 @pytest.mark.slow

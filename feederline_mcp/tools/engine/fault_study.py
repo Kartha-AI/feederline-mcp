@@ -16,6 +16,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope, ToolError, resolve_bus
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from ..sql.common import Feeders
 from ..sql.topology import upstream
 from ._shared import PHASE, sql_call
@@ -96,7 +97,7 @@ def execute(services: Services, s: Session, args: FaultStudyInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="fault_study", structured_output=True)
+    @mcp.tool(name="fault_study", structured_output=True, annotations=READ_ONLY)
     async def fault_study_tool(ctx: Context, bus: str, fault_type: FaultType = "3ph", impedance_ohm: float = 0.0,
                                request_id: str | None = None) -> Envelope:
         """Fault currents at a bus (mRID or name) of the loaded feeder: the bolted short-circuit current per phase

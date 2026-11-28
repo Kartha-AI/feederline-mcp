@@ -53,6 +53,8 @@ def test_cap_by_limit_and_budget():
     assert shapes.cap(items, 3) == (items[:3], True)
     kept, cut = shapes.cap(items, 10, budget=350)
     assert cut and len(kept) == 3
+    assert shapes.cap(items, None, budget=None) == (items, False)
+    assert shapes.cap(items, 3, budget=None) == (items[:3], True)
 
 
 def test_bbox_of_nested_coordinates():

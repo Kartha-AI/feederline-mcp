@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import uuid
 from typing import Annotated, Any, Literal
 
 from mcp.server.fastmcp import Context
@@ -14,10 +15,13 @@ from ...sessions import Session
 from ...shapes import MapData, TableData, cap, columns, dump, model_size
 from ...studies import Envelope
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from ..sql.common import keyword_params
 from ..sql.spatial import feeder_geometry_data
 from ._shared import bus_min_pu, classes, sql_call
 from .voltages import ensure_solved
+
+FULL_MAP = "line_loading_map"  # Session.results key: (map id, full map); load_feeder and set_control clear it
 
 
 class LineLoadingInput(BaseModel):
@@ -29,7 +33,8 @@ class LineLoadingInput(BaseModel):
 
 
 def loading_map(services: Services, s: Session, limit: int = 500) -> MapData:
-    """feeder_geometry (aggregated: segments and devices) with loading_pct and v_pu filled from the solved circuit."""
+    """feeder_geometry (aggregated: segments and devices) with loading_pct and v_pu filled from the solved circuit.
+    When `limit` or the size budget cuts the map, the session keeps the full one for grid://loading/{map_id}."""
     ensure_solved(s)
     by_name = {ln["dss_name"]: ln for ln in engine.lines(s.dss)}
     vmin = bus_min_pu(s.dss)
@@ -46,6 +51,11 @@ def loading_map(services: Services, s: Session, limit: int = 500) -> MapData:
         filled += 1
     data = MapData(bbox=full.bbox, summary={**full.summary, "filled": filled}, features=[])
     data.features, data.truncated = cap(full.features, limit, size=model_size)
+    if data.truncated:
+        map_id = uuid.uuid4().hex[:16]
+        full.summary = data.summary
+        s.results[FULL_MAP] = (map_id, dump(full))
+        data.resource = f"grid://loading/{map_id}"
     return data
 
 
@@ -69,19 +79,20 @@ def loading_table(services: Services, s: Session, threshold: float) -> TableData
 def execute(services: Services, s: Session, args: LineLoadingInput) -> Output:
     if args.as_ == "map":
         data = loading_map(services, s, args.limit)
-        warnings = ["map truncated to the size budget; no resource carries engine values"] if data.truncated else []
+        warnings = [f"map truncated; the full map with loading values is at {data.resource}"] if data.truncated else []
         return Output(dump(data), warnings)
     return Output(dump(loading_table(services, s, args.threshold_pct)))
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="line_loading", structured_output=True)
+    @mcp.tool(name="line_loading", structured_output=True, annotations=READ_ONLY)
     @keyword_params
     async def line_loading_tool(ctx: Context, threshold_pct: float = 80,
                                 as_: Annotated[Literal["table", "map"], Field(alias="as")] = "table", limit: int = 500,
                                 request_id: str | None = None) -> Envelope:
         """Line loading on the solved feeder as % of normal amps. as=table lists lines at or above threshold_pct with
         current (A) and rating (A) (data.viz = "table"); as=map returns the feeder geometry with loading_pct and the
-        lowest bus voltage v_pu (pu) filled on every line (data.viz = "map")."""
+        lowest bus voltage v_pu (pu) filled on every line (data.viz = "map"). A truncated map names the resource
+        that holds the full one."""
         raw = {"threshold_pct": threshold_pct, "as": as_, "limit": limit, "request_id": request_id}
         return await invoke(services, ctx, "line_loading", LineLoadingInput, raw, lambda s, a: execute(services, s, a))

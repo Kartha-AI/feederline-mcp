@@ -40,7 +40,7 @@ pyarrow (Apache-2.0). npm packages: @modelcontextprotocol/sdk (MIT), commander (
 Data
 -------------------------------------------------------------------------------
 
-IEEE 13, 34 and 123 node test feeders (tests/fixtures/feeders/)
+IEEE 13, 34 and 123 node test feeders (loaders/data/ieee/)
   OpenDSS versions of the IEEE PES Distribution Test Feeders, as distributed in the OpenDSS repository
   (Distrib/IEEETestCases) under its BSD-3-Clause license; the files carry no license of their own.
   Feeder data: IEEE PES Distribution System Analysis Subcommittee, https://cmte.ieee.org/pes-testfeeders/

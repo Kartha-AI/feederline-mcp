@@ -10,6 +10,7 @@ from pydantic import Field
 
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope, ToolError
+from ..annotations import READ_ONLY
 from . import queries
 from .common import Call, Feeders, Output, Ref, RegionInput, feeder_fields, gate, num, resolve, rows, run
 from .telemetry import reading_columns, reading_row
@@ -110,7 +111,7 @@ def describe_equipment(c: Call, args: DescribeEquipmentInput) -> Output:
 
 
 def register(mcp, services) -> None:
-    @mcp.tool(name="search_equipment", structured_output=True)
+    @mcp.tool(name="search_equipment", structured_output=True, annotations=READ_ONLY)
     async def search_equipment_tool(ctx: Context, query: str, region_code: str, cim_class: str | None = None,
                                     limit: int = 20) -> Envelope:
         """Find equipment, substations, connectivity nodes or SCADA tags in a region by name, GIS id or tag, best match
@@ -119,7 +120,7 @@ def register(mcp, services) -> None:
         raw = {"query": query, "region_code": region_code, "cim_class": cim_class, "limit": limit}
         return await run(services, ctx, "search_equipment", SearchEquipmentInput, raw, search_equipment)
 
-    @mcp.tool(name="describe_equipment", structured_output=True)
+    @mcp.tool(name="describe_equipment", structured_output=True, annotations=READ_ONLY)
     async def describe_equipment_tool(ctx: Context, mrid: str, region_code: str) -> Envelope:
         """One device in full: its CIM attributes and ratings, container (line, voltage level, substation), feeder,
         terminals with the connectivity node and the other devices on it, transformer ends, location geometry, and

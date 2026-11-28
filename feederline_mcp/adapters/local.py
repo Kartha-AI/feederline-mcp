@@ -104,11 +104,17 @@ class LocalDataSource:
     rollup_table = "measurement_value_15m"
     source_name = "local"
 
-    def __init__(self, url: str, min_size: int = 1, max_size: int = 8):
-        self.pool = ConnectionPool(url, min_size=min_size, max_size=max_size, kwargs={"row_factory": dict_row}, open=True)
+    def __init__(self, url: str | None = None, min_size: int = 1, max_size: int = 8, *,
+                 pool: ConnectionPool | None = None):
+        """Open a pool on `url`, or use `pool` (already open; sizes are then the pool's own). close() closes either."""
+        if (url is None) == (pool is None):
+            raise ValueError("pass either a database URL or a connection pool")
+        self.pool = pool if pool is not None else ConnectionPool(
+            url, min_size=min_size, max_size=max_size, kwargs={"row_factory": dict_row}, open=True)
 
+    # Cursors name their row factory: an injected pool's connections may not default to dict rows.
     def query(self, sql: str, params: Mapping[str, Any], region_codes: list[str]) -> list[dict]:
-        with self.pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
+        with self.pool.connection() as conn, conn.transaction(), conn.cursor(row_factory=dict_row) as cur:
             cur.execute(SET_REGIONS, {"regions": regions_setting(region_codes)})
             cur.execute(sql, params)
             return cur.fetchall() if cur.description else []
@@ -151,7 +157,7 @@ class PostgresStudySink:
             conn.execute(INSERT_RESULT, params)
 
     def recent(self, root_mrid: UUID, limit: int = 20) -> list[dict]:
-        with self.pool.connection() as conn, conn.cursor() as cur:
+        with self.pool.connection() as conn, conn.cursor(row_factory=dict_row) as cur:
             cur.execute(RECENT, {"root": root_mrid, "limit": limit})
             return cur.fetchall()
 

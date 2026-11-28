@@ -137,7 +137,7 @@ The IEEE root IDs are the same on every install (deterministic `uuid5` mRIDs):
 
 | Command | Loads |
 | --- | --- |
-| `load ieee` (run by `up`) | IEEE 13/34/123 test feeders (vendored under `tests/fixtures/feeders`) |
+| `load ieee` (run by `up`) | IEEE 13/34/123 test feeders (included in the package, `loaders/data/ieee`) |
 | `load smartds --region P1R --substation p1rhs0_1247 [--date YYYY-MM-DD]` | An NREL SMART-DS substation downloaded from OEDI at run time (~7 MB, 17k nodes); `--date` also ingests that day's load profiles |
 | `load hifld --state CA` | HIFLD-schema substations and transmission lines (transmission tier, 500 m snapping) |
 | `make load-pecan FILE=... REGION=IEEE123` (from source) | Your own Pecan Street Dataport 15-minute export, scaled onto a region's consumers. No Pecan Street data is distributed. |
@@ -172,8 +172,16 @@ schema, a static bearer token). Another backend ships as a separate package that
 
 ```toml
 [project.entry-points."feederline_mcp.adapters"]
-mybackend = "my_package.adapter:build"   # build(settings) -> (DataSource, StudySink, Auth)
+mybackend = "my_package.adapter:build"   # build(settings) -> (DataSource, StudySink, Auth[, SnapshotMirror])
 ```
+
+- **Snapshots:** the optional `SnapshotMirror` shares session snapshots between replicas that have no common disk.
+- **Connections:** `LocalDataSource(pool=...)` runs on your own `psycopg_pool.ConnectionPool`.
+- **Health:** a `DataSource` or `SnapshotMirror` with a `health() -> dict` method adds its result to `/healthz`. That
+  endpoint needs no authentication, so return nothing sensitive.
+- **Auth:** `request.state.mcp_meta` holds the JSON-RPC `params._meta`. The client sets it, so authenticate the caller
+  before you trust it. Only the principal that opened a session can use it. `GET` and `DELETE` requests have no
+  `_meta`, so they must resolve to that same principal another way. See `Auth` in `adapters/base.py`.
 
 Any Postgres 16+ with PostGIS 3.4+ and pgRouting 3.4+ runs the schema. Sessions rehydrate on any replica from a
 shared snapshot directory (`SNAPSHOT_DIR`).

@@ -11,6 +11,7 @@ from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from ._shared import classes
 from .voltages import ensure_solved
 
@@ -48,7 +49,7 @@ def execute(services: Services, s: Session, args: LossesInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool(name="losses_by_segment", structured_output=True)
+    @mcp.tool(name="losses_by_segment", structured_output=True, annotations=READ_ONLY)
     async def losses_by_segment_tool(ctx: Context, top_n: int = 20, request_id: str | None = None) -> Envelope:
         """The top_n line segments of the solved feeder by real-power losses (kW), with reactive losses (kvar),
         loading (%), length (m), losses per km and share of total feeder losses (%). Returns a table

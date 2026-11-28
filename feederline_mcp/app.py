@@ -6,7 +6,9 @@ from __future__ import annotations
 import json
 import logging
 import os
+from typing import Any
 
+import anyio
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
@@ -17,7 +19,7 @@ from .adapters.base import Auth, AuthError
 from .sessions import SessionStore
 from .tools import register_all
 from .tools._runner import Services
-from .transport import RehydratingSessionManager
+from .transport import McpMetaMiddleware, RehydratingSessionManager
 
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(message)s")
 log = logging.getLogger("feederline_mcp")
@@ -62,11 +64,27 @@ class AuthMiddleware:
         return await self.app(scope, receive, tagged_send)
 
 
+def adapter_health(*parts: Any) -> dict[str, Any]:
+    """What the adapter's parts report through the optional HealthReporter.health()."""
+    out: dict[str, Any] = {}
+    for part in parts:
+        health = getattr(part, "health", None)
+        if not callable(health):
+            continue
+        try:
+            # Round-trip here so a value JSON can't hold is reported instead of failing the probe.
+            out.update(json.loads(json.dumps(health(), allow_nan=False)))
+        except Exception as e:
+            log.exception("adapter health check failed")
+            out.update(status="degraded", adapter_health=f"error: {type(e).__name__}")
+    return out
+
+
 def create_app(settings: config.Settings | None = None):
     settings = settings or config.Settings()
-    ds, sink, auth = config.build(settings)
+    ds, sink, auth, mirror = config.build(settings)
     store = SessionStore(settings.max_contexts, settings.idle_ttl_s, settings.max_concurrent_solves, settings.snapshot_dir,
-                         settings.snapshot_ttl_s)
+                         settings.snapshot_ttl_s, mirror=mirror)
     services = Services(ds=ds, sink=sink, store=store)
     mcp = FastMCP(
         "feederline-mcp", stateless_http=False, host="0.0.0.0",
@@ -84,6 +102,9 @@ def create_app(settings: config.Settings | None = None):
     async def healthz(request: Request) -> JSONResponse:
         body = {"status": "ok", "version": __version__, "engine": engine.version(), "adapter": settings.adapter,
                 "sessions": len(store), "db": "ok", "migration": None, "feeders": None}
+        details = await anyio.to_thread.run_sync(adapter_health, ds, mirror)
+        body["status"] = details.get("status", "ok")
+        body = {**details, **body}
         try:
             ds.query("SELECT 1 AS ok", {}, ["*"])
         except Exception as e:  # report, don't crash the probe
@@ -108,7 +129,9 @@ def create_app(settings: config.Settings | None = None):
         return PlainTextResponse("\n".join(lines) + "\n")
 
     app = mcp.streamable_http_app()
+    # The last middleware added runs first: params._meta is in the request state before Auth sees the request.
     app.add_middleware(AuthMiddleware, auth=auth)
+    app.add_middleware(McpMetaMiddleware, max_body=mcp.settings.max_request_body_size, open_paths=OPEN_PATHS)
     app.state.services = services
     return app
 

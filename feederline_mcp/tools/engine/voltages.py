@@ -8,6 +8,7 @@ from ... import engine
 from ...sessions import Session
 from ...studies import converged
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 
 PHASE = {1: "A", 2: "B", 3: "C"}
 
@@ -50,7 +51,7 @@ def execute(s: Session, args: CheckVoltagesInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     async def check_voltages(ctx: Context, min_pu: float = 0.95, max_pu: float = 1.05, limit: int = 200,
                              request_id: str | None = None) -> dict:
         """List bus/phase voltages outside [min_pu, max_pu] on the solved feeder (solving first if needed), worst

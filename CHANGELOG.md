@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+- Every tool has MCP annotations. All are read-only except `load_feeder` and `set_control`, which change only the
+  session's in-memory circuit and are marked non-destructive.
+- Each MCP session is bound to the principal that opened it. Requests from any other principal get 404, including
+  before the first engine tool call.
+- `grid://feeder/{mrid}/tree` returns the whole tree; it was cut to the tool size budget.
+- A truncated `line_loading` map, or `create_visualization` loading map (`as: "data"`), links to the full map with
+  loading values: `grid://loading/{map_id}`.
+- Adapters:
+  - A factory can return a `SnapshotMirror` as an optional fourth part. `config.build()` now always returns four parts.
+  - `LocalDataSource` accepts an existing connection pool (`pool=`).
+  - A data source or mirror can add details to `/healthz` with `health()`.
+  - `Auth` can read the JSON-RPC `params._meta` from `request.state.mcp_meta`. POST bodies are now read before
+    authentication; one over the MCP size limit (4 MiB) gets 413.
+- The IEEE feeders ship in the wheel and moved from `tests/fixtures/feeders` to `loaders/data/ieee`.
+  `FEEDERLINE_FEEDER_DIR` overrides the location. Loading them no longer rewrites the solution fixtures;
+  `make fixtures` does.
+- On a new database, the first migration (`network_model`) creates `postgis`, `pgrouting` and `uuid-ossp`, and fails
+  if PostGIS is older than 3.4. The sqitch plan is unchanged, so existing databases upgrade normally.
+
 ## 0.1.2 (2026-11-24)
 
 - README: about Kartha Energy.

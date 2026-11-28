@@ -16,6 +16,7 @@ from pydantic import Field, model_validator
 
 from ...shapes import Series, TableData, TimeseriesData, cap, columns, dump
 from ...studies import Envelope
+from ..annotations import READ_ONLY
 from . import queries
 from .common import (
     Call,
@@ -320,7 +321,7 @@ def telemetry_quality(c: Call, args: TelemetryQualityInput) -> Output:
 
 
 def register(mcp, services) -> None:
-    @mcp.tool(name="latest_readings", structured_output=True)
+    @mcp.tool(name="latest_readings", structured_output=True, annotations=READ_ONLY)
     async def latest_readings_tool(ctx: Context, region_code: str, mrid: str | None = None,
                                    feeder_mrid: str | None = None, measurement_type: str | None = None,
                                    limit: int = 500) -> Envelope:
@@ -331,7 +332,7 @@ def register(mcp, services) -> None:
                "measurement_type": measurement_type, "limit": limit}
         return await run(services, ctx, "latest_readings", LatestReadingsInput, raw, latest_readings)
 
-    @mcp.tool(name="measurement_history", structured_output=True)
+    @mcp.tool(name="measurement_history", structured_output=True, annotations=READ_ONLY)
     @keyword_params
     async def measurement_history_tool(ctx: Context, measurement_mrids: list[str], region_code: str,
                                        from_: Annotated[str, Field(alias="from")], to: str,
@@ -342,14 +343,14 @@ def register(mcp, services) -> None:
                "stat": stat}
         return await run(services, ctx, "measurement_history", MeasurementHistoryInput, raw, measurement_history)
 
-    @mcp.tool(name="load_profile", structured_output=True)
+    @mcp.tool(name="load_profile", structured_output=True, annotations=READ_ONLY)
     async def load_profile_tool(ctx: Context, feeder_mrid: str, date: str, region_code: str) -> Envelope:
         """A feeder's day in 96 fifteen-minute buckets (UTC): feeder-head P (kW) and Q (kvar), the sum of measured load
         P (kW) and DER P (kW). Returns a time series (data.viz = "timeseries")."""
         raw = {"feeder_mrid": feeder_mrid, "date": date, "region_code": region_code}
         return await run(services, ctx, "load_profile", LoadProfileInput, raw, load_profile)
 
-    @mcp.tool(name="peak_load", structured_output=True)
+    @mcp.tool(name="peak_load", structured_output=True, annotations=READ_ONLY)
     @keyword_params
     async def peak_load_tool(ctx: Context, feeder_mrid: str, region_code: str,
                              from_: Annotated[str, Field(alias="from")], to: str) -> Envelope:
@@ -358,7 +359,7 @@ def register(mcp, services) -> None:
         raw = {"feeder_mrid": feeder_mrid, "region_code": region_code, "from": from_, "to": to}
         return await run(services, ctx, "peak_load", PeakLoadInput, raw, peak_load)
 
-    @mcp.tool(name="limit_exceedances", structured_output=True)
+    @mcp.tool(name="limit_exceedances", structured_output=True, annotations=READ_ONLY)
     async def limit_exceedances_tool(ctx: Context, region_code: str, feeder_mrid: str | None = None,
                                      limit: int = 500) -> Envelope:
         """Measurements whose latest value is outside their analog min/max limits, in a feeder or a whole region, with
@@ -366,7 +367,7 @@ def register(mcp, services) -> None:
         raw = {"region_code": region_code, "feeder_mrid": feeder_mrid, "limit": limit}
         return await run(services, ctx, "limit_exceedances", LimitExceedancesInput, raw, limit_exceedances)
 
-    @mcp.tool(name="telemetry_quality", structured_output=True)
+    @mcp.tool(name="telemetry_quality", structured_output=True, annotations=READ_ONLY)
     async def telemetry_quality_tool(ctx: Context, feeder_mrid: str, region_code: str, days: int = 7,
                                      limit: int = 500) -> Envelope:
         """Telemetry completeness for every measurement on a feeder over the last `days` days: samples expected from

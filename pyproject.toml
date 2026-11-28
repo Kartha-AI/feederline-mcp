@@ -40,7 +40,8 @@ rotate = "ingest.rotate:main"
 archive = "ingest.archive:main"
 kafka-writer = "ingest.kafka:main"
 
-# Data-source adapters: name -> factory(settings) -> (DataSource, StudySink, Auth). Selected by FEEDERLINE_MCP_ADAPTER.
+# Data-source adapters: name -> factory(settings) -> (DataSource, StudySink, Auth[, SnapshotMirror]).
+# Selected by FEEDERLINE_MCP_ADAPTER.
 [project.entry-points."feederline_mcp.adapters"]
 local = "feederline_mcp.adapters.local:build"
 

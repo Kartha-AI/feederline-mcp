@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Settings and the adapter registry: FEEDERLINE_MCP_ADAPTER names an entry point -> (DataSource, StudySink, Auth).
+"""Settings and the adapter registry: FEEDERLINE_MCP_ADAPTER names an entry point.
 
 Adapters are discovered through the Python entry-point group `feederline_mcp.adapters`. Each entry point is a
-factory `build(settings) -> (DataSource, StudySink, Auth)`. The package registers `local`; other adapters ship as
-separate packages that register their own entry point, so the core never imports them.
+factory `build(settings) -> (DataSource, StudySink, Auth)` or `(DataSource, StudySink, Auth, SnapshotMirror | None)`.
+The package registers `local`; other adapters ship as separate packages that register their own entry point, so the
+core never imports them.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from dataclasses import dataclass, field
 from importlib.metadata import entry_points
 from pathlib import Path
 
-from .adapters.base import Auth, DataSource, StudySink
+from .adapters.base import Auth, DataSource, SnapshotMirror, StudySink
 
 ADAPTER_GROUP = "feederline_mcp.adapters"
 DEFAULT_ADAPTER = "local"
@@ -35,7 +36,8 @@ class Settings:
     history_dir: Path = field(default_factory=lambda: Path(os.environ.get("HISTORY_DIR", "data/parquet")))
 
 
-AdapterFactory = Callable[[Settings], tuple[DataSource, StudySink, Auth]]
+Adapter = tuple[DataSource, StudySink, Auth, SnapshotMirror | None]
+AdapterFactory = Callable[[Settings], tuple[DataSource, StudySink, Auth] | Adapter]
 
 
 def installed_adapters() -> dict[str, object]:
@@ -50,6 +52,13 @@ def load_adapter(name: str) -> AdapterFactory:
     return eps[name].load()  # type: ignore[attr-defined]
 
 
-def build(settings: Settings | None = None) -> tuple[DataSource, StudySink, Auth]:
+def build(settings: Settings | None = None) -> Adapter:
+    """The adapter's parts; the mirror is None when the factory returns only (DataSource, StudySink, Auth)."""
     s = settings or Settings()
-    return load_adapter(s.adapter)(s)
+    parts = load_adapter(s.adapter)(s)
+    if len(parts) == 3:
+        return (*parts, None)
+    if len(parts) == 4:
+        return parts
+    raise RuntimeError(f"adapter {s.adapter!r} returned {len(parts)} parts; expected (DataSource, StudySink, Auth) "
+                       "and an optional SnapshotMirror")

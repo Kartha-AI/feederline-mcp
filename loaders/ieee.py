@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """IEEE 13/34/123 test feeders: DSS masters -> CIM rows, SCADA registry and latest values.
 
-The DSS-to-CIM walk is loaders.dss_cim; this module names the feeders, writes the solved original circuit to
-tests/fixtures/ieee<N>_solution.json and loads the rows (region IEEE<N>, grid tier Distribution).
+The DSS-to-CIM walk is loaders.dss_cim; this module names the feeders and loads the rows (region IEEE<N>, grid tier
+Distribution). The DSS masters ship in loaders/data/ieee; FEEDERLINE_FEEDER_DIR names another directory with the same
+layout. Only --fixtures-only (write_fixture) writes the solved original circuits, to tests/fixtures in a source checkout.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 from pathlib import Path
 
 import psycopg
@@ -20,7 +22,8 @@ from .dss_cim import DssCimLoader, DssModel, Source, layout  # noqa: F401  (layo
 log = logging.getLogger("loaders.ieee")
 
 ROOT = Path(__file__).resolve().parent.parent
-FEEDER_DIR = ROOT / "tests" / "fixtures" / "feeders"
+# Absolute, because OpenDSS changes the working directory when it compiles a master.
+FEEDER_DIR = Path(os.environ.get("FEEDERLINE_FEEDER_DIR") or Path(__file__).parent / "data" / "ieee").resolve()
 FIXTURE_DIR = ROOT / "tests" / "fixtures"
 
 # master, coordinates, metres per coordinate unit, lon/lat of coordinate (0, 0)
@@ -52,7 +55,6 @@ def write_fixture(n: int, model: DssModel | None = None) -> Path:
 def load(n: int, url: str | None = None) -> LoadReport:
     ld = IeeeLoader(n)
     rows = ld.build()
-    write_fixture(n, ld.m)
     with psycopg.connect(url or database_url()) as conn:
         with conn.transaction():
             write_rows(conn, rows)

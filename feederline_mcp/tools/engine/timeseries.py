@@ -13,6 +13,7 @@ from ...compiler import emit, queries
 from ...sessions import Session
 from ...studies import ToolError
 from .._runner import Output, Services, invoke
+from ..annotations import READ_ONLY
 from .capacity import max_loading
 from .power_flow import voltage_range
 
@@ -102,7 +103,7 @@ def execute(services: Services, s: Session, args: TimeseriesInput) -> Output:
 
 
 def register(mcp, services: Services) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READ_ONLY)
     async def run_timeseries(ctx: Context, date: str, interval: Literal["15m", "1h"] = "15m",
                              source: Literal["rollups", "ami"] = "rollups", request_id: str | None = None) -> dict:
         """Daily time-series power flow (UTC day, at most 96 steps) driving every load from its 15-minute rollups or
