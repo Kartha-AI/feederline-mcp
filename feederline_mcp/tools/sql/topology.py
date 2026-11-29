@@ -22,12 +22,14 @@ from .common import (
     SWITCH_CLASSES,
     Call,
     Case,
+    EquipmentFields,
     Feeders,
     Output,
     Ref,
     RegionInput,
     SizedInput,
     anchor,
+    equipment_fields,
     feeder_anchor,
     feeder_fields,
     rows,
@@ -195,24 +197,27 @@ def summary_of(t: Tree) -> dict[str, Any]:
 
 
 def tree_data(t: Tree, detail: str, limit: int | None, resource: str | None,
-              budget: int | None = BUDGET_BYTES) -> TreeData:
+              budget: int | None = BUDGET_BYTES, fields: EquipmentFields | None = None) -> TreeData:
     """`limit` and `budget` cap the nodes; None means uncapped."""
+    fields = fields or EquipmentFields({}, [])
     root = {"mrid": str(t.anchor.mrid), "name": t.anchor.name, "cim_class": t.anchor.cim_class,
             **feeder_fields(t.feeder)}
     data = TreeData(root=root, summary=summary_of(t))
+    if fields.circuits:
+        data.summary["circuits"] = fields.circuits
     if detail == "summary":
         return data
     nodes: list[TreeNode] = []
     order = sorted(t.items.values(), key=lambda i: (i.km_from_root, i.depth, i.name))
     if detail == "full":
-        nodes = [_node(t, it, it.parent or t.anchor.mrid, it.depth) for it in order]
+        nodes = [_node(t, it, it.parent or t.anchor.mrid, it.depth, **fields.of(it.mrid)) for it in order]
     else:
         keep = {it.mrid for it in order if it.cim_class in AGGREGATED_CLASSES}
         depth: dict[UUID, int] = {}
         for it in sorted((i for i in order if i.mrid in keep), key=lambda i: i.depth):
             parent = next((p.mrid for p in t.ancestors(it.mrid) if p.mrid in keep), None)
             depth[it.mrid] = depth[parent] + 1 if parent is not None else 1
-            nodes.append(_node(t, it, parent or t.anchor.mrid, depth[it.mrid]))
+            nodes.append(_node(t, it, parent or t.anchor.mrid, depth[it.mrid], **fields.of(it.mrid)))
         nodes.sort(key=lambda n: (n.km_from_root, n.depth, n.name))
     kept, truncated = cap(nodes, limit, budget, size=lambda n: model_size(n) + EDGE_BYTES)
     data.nodes = kept
@@ -360,7 +365,8 @@ def trace_downstream(c: Call, args: TraceDownstreamInput) -> Output:
         found = f.of_nodes(a.nodes, args.case)
         head = next((found[n] for n in a.nodes if found.get(n)), None)
     t = build_tree(c, a, args.case, head, None if a.is_root else [a.own_edge, *f.own_edges])
-    data = tree_data(t, args.detail, args.limit, tree_resource(a.mrid, args.case))
+    data = tree_data(t, args.detail, args.limit, tree_resource(a.mrid, args.case),
+                     fields=equipment_fields(c, t.mrids()))
     warnings = [] if head else [f"{a.name} is not energised from a feeder head under {args.case} switch states"]
     return Output(dump(data), warnings)
 

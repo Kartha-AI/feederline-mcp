@@ -24,6 +24,7 @@ from .common import (
     Ref,
     RegionInput,
     SizedInput,
+    equipment_fields,
     feeder_anchor,
     feeder_fields,
     gate,
@@ -65,12 +66,14 @@ def feeder_geometry_data(c: Call, feeder_ref: str | UUID, region: str, simplify_
     other = feeder_tree(c, head, region, "planning" if case == "operational" else "operational")
     energised = set(live.mrids())
     scope_ids = list(dict.fromkeys([*live.mrids(), *other.mrids()]))
+    fields = equipment_fields(c, scope_ids)
     feats: list[Feature] = []
     counts: dict[str, int] = {}
     for r in rows(c, queries.FEEDER_GEOMETRY, {"scope": scope_ids, "tol": tolerance_deg(simplify_m)}):
         if _include(r["cim_class"]) not in include:
             continue
-        props: dict[str, Any] = {**feeder_fields(head), "energised": r["mrid"] in energised, "phases": r["phases"]}
+        props: dict[str, Any] = {**feeder_fields(head), "energised": r["mrid"] in energised, "phases": r["phases"],
+                                 **fields.of(r["mrid"])}
         if r["cim_class"] == "ACLineSegment":
             props.update(length_m=num(r["length_m"], 1), rated_a=num(r["rated_a"], 1))
         if r["cim_class"] in SWITCH_CLASSES:
@@ -84,6 +87,8 @@ def feeder_geometry_data(c: Call, feeder_ref: str | UUID, region: str, simplify_
     summary = {**feeder_fields(head), "case": case, "features": located, "counts": dict(sorted(counts.items())),
                "equipment_in_scope": len(scope_ids), "energised": len(energised),
                "km": round(live.km, 3), "customers": live.customers, "simplify_m": simplify_m}
+    if fields.circuits:
+        summary["circuits"] = fields.circuits
     return MapData(features=feats, bbox=bbox, summary=summary)
 
 
@@ -303,7 +308,8 @@ def register(mcp, services) -> None:
                                    simplify_m: float = 5.0, include: list[Include] | None = None,
                                    limit: int = 500) -> Envelope:
         """A feeder as GeoJSON features (WGS84): line segments, devices and loads with phases, length (m), ratings
-        (A), switch states and whether each is energised now; loading_pct and v_pu stay null until an engine tool
+        (A), voltage (kV), transformer kind, switch states and whether each is energised now; with several circuits,
+        summary.circuits lists them and circuit_mrid is each item's (null: substation equipment). loading_pct and v_pu stay null until an engine tool
         fills them. Lines are simplified to simplify_m metres. aggregated leaves out loads. Returns a map
         (data.viz = "map")."""
         raw = {"feeder_mrid": feeder_mrid, "region_code": region_code, "detail": detail, "simplify_m": simplify_m,

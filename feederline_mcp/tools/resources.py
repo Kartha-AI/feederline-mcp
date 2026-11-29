@@ -18,6 +18,7 @@ from ._runner import Call, Services, principal_of, session_id
 from .engine.loading import FULL_MAP
 from .sql import queries as sql_queries
 from .sql.common import anchor as sql_anchor
+from .sql.common import equipment_fields
 from .sql.spatial import SIMPLIFY_STEPS, feeder_geometry_data
 from .sql.telemetry import load_profile_data
 from .sql.topology import build_tree, tree_data
@@ -145,7 +146,9 @@ def feeder_tree_resource(services: Services, ctx: Context, mrid: str, q: dict[st
             raise ValueError("case is operational or planning")
         region = _region_of(c, mrid)
         a = sql_anchor(c, mrid, region, case)
-        return _json(dump(tree_data(build_tree(c, a, case), "full", None, None, budget=None)))
+        t = build_tree(c, a, case)
+        fields = equipment_fields(c, t.mrids())
+        return _json(dump(tree_data(t, "full", None, None, budget=None, fields=fields)))
     except (ToolError, ValueError) as e:
         return _error(e)
 

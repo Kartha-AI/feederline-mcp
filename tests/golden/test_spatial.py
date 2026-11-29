@@ -91,6 +91,16 @@ def test_feeder_geometry_aggregated_ieee123(loaded, ds, sql_tool):
     assert x0 < x1 and y0 < y1
 
 
+def test_feeder_geometry_has_voltage_and_transformer_kind(loaded, sql_tool):
+    d = sql_tool(SP.feeder_geometry, SP.FeederGeometryInput,
+                 {"feeder_mrid": IEEE13_ROOT, "region_code": "IEEE13", "detail": "full"})["data"]
+    props = [f["properties"] for f in d["features"]]
+    kinds = [p.get("equipment_kind") for p in props if p["cim_class"] == "PowerTransformer"]
+    assert sorted(kinds) == ["power_transformer", "regulator", "regulator", "regulator", "service_transformer"]
+    assert {p["nominal_kv"] for p in props} == {115.0, 4.16, 0.48}
+    assert "circuits" not in d["summary"] and all("circuit_mrid" not in p for p in props)  # one circuit
+
+
 def test_affected_by_area(loaded, sql_tool):
     bbox = sql_tool(SP.feeder_geometry, SP.FeederGeometryInput,
                     {"feeder_mrid": IEEE13_ROOT, "region_code": "IEEE13", "detail": "summary"})["data"]["bbox"]

@@ -15,6 +15,8 @@ from feederline_mcp.adapters.base import Principal
 from feederline_mcp.compiler import compile_feeder
 from feederline_mcp.tools._runner import run_tool
 from feederline_mcp.tools.engine import load_feeder
+from feederline_mcp.tools.sql import spatial as SP
+from feederline_mcp.tools.sql import topology as T
 from loaders.common import mrid
 from loaders.smartds import substation_dir
 
@@ -55,6 +57,20 @@ def test_compile_and_solve_times_and_accuracy(loaded_smartds, ds):
             if v["volts"] > 1:
                 worst = max(worst, abs(got[(bus, node)] - v["volts"]) / v["volts"])
     assert worst < 1e-3, worst
+
+
+def test_circuits_fuses_and_kinds_on_the_map_and_tree(loaded_smartds, sql_tool):
+    raw = {"region_code": REGION, "detail": "summary"}
+    geo = sql_tool(SP.feeder_geometry, SP.FeederGeometryInput, {**raw, "feeder_mrid": str(ROOT)})["data"]["summary"]
+    tree = sql_tool(T.trace_downstream, T.TraceDownstreamInput, {**raw, "mrid": str(ROOT)})["data"]["summary"]
+    folders = {d.name.split("--")[1].upper() for d in substation_dir(REGION, SUB).glob("*--*")}
+    assert {c["name"] for c in geo["circuits"]} == folders and tree["circuits"] == geo["circuits"]
+    assert geo["counts"]["Fuse"] > 0
+
+
+def test_no_equipment_is_both_a_line_and_a_switch(loaded_smartds, ds):
+    both = "SELECT count(*) AS n FROM ac_line_segment JOIN switch USING (mrid)"
+    assert ds.query(both, {}, ["*"])[0]["n"] == 0
 
 
 def test_session_memory_under_100mb(loaded_smartds, services):

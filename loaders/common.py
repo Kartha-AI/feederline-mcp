@@ -46,6 +46,19 @@ WHERE ce.region_code = %(region)s AND ce.valid_to IS NULL AND ce.in_service
   AND ce.cim_class = ANY(%(classes)s)
 """
 
+# Equipment keeps its mRID when a reload changes its class (a line becomes a fuse). Its old subtype row must go: the
+# 0.2.0 compiler would emit it twice, which the engine rejects. No foreign keys point at these tables.
+DELETE_STALE_SUBTYPES = {
+    "ac_line_segment": """
+DELETE FROM ac_line_segment s USING conducting_equipment ce
+WHERE ce.mrid = s.mrid AND ce.mrid = ANY(%(mrids)s::uuid[]) AND ce.cim_class <> 'ACLineSegment'
+""",
+    "switch": """
+DELETE FROM switch s USING conducting_equipment ce
+WHERE ce.mrid = s.mrid AND ce.mrid = ANY(%(mrids)s::uuid[]) AND ce.cim_class <> ALL(%(switches)s::text[])
+""",
+}
+
 # Columns the database generates; never written by loaders.
 GENERATED = {"geom_proj", "routing_id"}
 
@@ -134,6 +147,9 @@ def write_rows(conn: psycopg.Connection, rows: Rows) -> None:
         for table, data in rows.tables.items():
             if data:
                 upsert(cur, table, data, key=keys.get(table, ("mrid",)), geom_cols=("geom",) if table == "location" else ())
+        written = [r["mrid"] for r in rows.tables["conducting_equipment"]]
+        for stmt in DELETE_STALE_SUBTYPES.values():
+            cur.execute(stmt, {"mrids": written, "switches": list(SWITCH_CLASSES)})
 
 
 def rebuild_edges(conn: psycopg.Connection, region: str, grid_tier: str) -> int:

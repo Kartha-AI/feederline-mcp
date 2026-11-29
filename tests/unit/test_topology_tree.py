@@ -7,6 +7,7 @@ from uuid import UUID
 
 from feederline_mcp.shapes import BUDGET_BYTES
 from feederline_mcp.tools import resources
+from feederline_mcp.tools.sql.common import EquipmentFields
 from feederline_mcp.tools.sql.topology import Item, Tree, tree_data
 
 N = 2000
@@ -32,6 +33,7 @@ def test_tree_resource_returns_every_node(monkeypatch):
     monkeypatch.setattr(resources, "_region_of", lambda c, mrid: "R")
     monkeypatch.setattr(resources, "sql_anchor", lambda c, mrid, region, case: None)
     monkeypatch.setattr(resources, "build_tree", lambda c, a, case: big_tree())
+    monkeypatch.setattr(resources, "equipment_fields", lambda c, mrids: EquipmentFields({}, []))
     body = resources.feeder_tree_resource(None, None, str(ROOT), {})
     tree = json.loads(body)
     assert len(body) > BUDGET_BYTES and tree["truncated"] is False
