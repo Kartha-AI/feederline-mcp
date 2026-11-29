@@ -40,7 +40,10 @@ def segment_defaulted(row: Mapping[str, Any]) -> bool:
 
 
 def switch_stale(row: Mapping[str, Any], now: datetime) -> bool:
-    """Switch state never timestamped, or older than two scan intervals of its position measurement."""
+    """Switch state never timestamped, or older than two scan intervals of its position measurement. A fuse without
+    one is not telemetered, so its state does not go stale."""
+    if row.get("cim_class") == "Fuse" and row.get("scan_interval") is None:
+        return False
     ts = row.get("open_ts")
     return ts is None or now - ts > timedelta(seconds=2 * float(row.get("scan_interval") or DEFAULT_SCAN_S))
 

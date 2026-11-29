@@ -85,6 +85,8 @@ FROM terminal t JOIN connectivity_node cn ON cn.mrid = t.connectivity_node_mrid
 WHERE t.conducting_equipment_mrid = ANY(%(scope)s)
 """
 
+# SEGMENTS and SWITCHES check the class too: a load by an older version can leave a subtype row from a previous class,
+# and the engine rejects an element defined twice.
 SEGMENTS = """
 SELECT ce.mrid, ce.name, ce.attrs, ce.updated_at, bv.nominal_voltage,
        seg.length, seg.r, seg.x, seg.r0, seg.x0, seg.rated_current, seg.conductor_type,
@@ -94,7 +96,7 @@ JOIN ac_line_segment seg ON seg.mrid = ce.mrid
 LEFT JOIN base_voltage bv ON bv.mrid = ce.base_voltage_mrid
 JOIN terminal t1 ON t1.conducting_equipment_mrid = ce.mrid AND t1.sequence_number = 1
 JOIN terminal t2 ON t2.conducting_equipment_mrid = ce.mrid AND t2.sequence_number = 2
-WHERE ce.mrid = ANY(%(scope)s)
+WHERE ce.mrid = ANY(%(scope)s) AND ce.cim_class = 'ACLineSegment'
 ORDER BY ce.name
 """
 
@@ -109,7 +111,7 @@ JOIN terminal t1 ON t1.conducting_equipment_mrid = ce.mrid AND t1.sequence_numbe
 JOIN terminal t2 ON t2.conducting_equipment_mrid = ce.mrid AND t2.sequence_number = 2
 LEFT JOIN measurement m ON m.power_system_resource_mrid = ce.mrid AND m.measurement_type = 'SwitchPosition'
 LEFT JOIN remote_source rs ON rs.measurement_mrid = m.mrid
-WHERE ce.mrid = ANY(%(scope)s)
+WHERE ce.mrid = ANY(%(scope)s) AND ce.cim_class IN ('Breaker', 'Recloser', 'LoadBreakSwitch', 'Disconnector', 'Fuse')
 ORDER BY ce.name
 """
 

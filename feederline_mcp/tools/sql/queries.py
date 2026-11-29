@@ -427,6 +427,25 @@ WHERE ce.mrid = ANY(%(scope)s::uuid[])
 ORDER BY CASE ce.cim_class WHEN 'ACLineSegment' THEN 0 WHEN 'EnergyConsumer' THEN 2 ELSE 1 END, ce.name
 """
 
+# Voltage (kV; a transformer's is its first winding's), circuit (CIM Line container) and, for transformers, their kind.
+# Low voltage is at most 1 kV. A regulator has about the same voltage on both sides: a substation transformer with a
+# load tap changer has regulator settings too.
+EQUIPMENT_FIELDS = """
+SELECT ce.mrid, bv.nominal_voltage::float8 AS nominal_kv, ln.mrid AS circuit_mrid, ln.name AS circuit_name,
+       CASE WHEN ce.cim_class <> 'PowerTransformer' OR e.low_kv IS NULL THEN NULL
+            WHEN ce.attrs ? 'regulator' AND e.high_kv <= 1.1 * e.low_kv THEN 'regulator'
+            WHEN e.low_kv <= 1 AND e.high_kv > 1 THEN 'service_transformer'
+            ELSE 'power_transformer' END AS equipment_kind
+FROM conducting_equipment ce
+LEFT JOIN base_voltage bv ON bv.mrid = ce.base_voltage_mrid
+LEFT JOIN line ln ON ln.mrid = ce.equipment_container_mrid
+LEFT JOIN (
+    SELECT power_transformer_mrid AS mrid, min(rated_u) AS low_kv, max(rated_u) AS high_kv
+    FROM power_transformer_end WHERE power_transformer_mrid = ANY(%(mrids)s::uuid[]) GROUP BY power_transformer_mrid
+) e ON e.mrid = ce.mrid
+WHERE ce.mrid = ANY(%(mrids)s::uuid[])
+"""
+
 FEEDER_BBOX = """
 SELECT ST_XMin(x.e) AS xmin, ST_YMin(x.e) AS ymin, ST_XMax(x.e) AS xmax, ST_YMax(x.e) AS ymax
 FROM (SELECT ST_Extent(l.geom) AS e FROM conducting_equipment ce JOIN location l ON l.mrid = ce.location_mrid

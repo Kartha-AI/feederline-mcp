@@ -45,6 +45,8 @@ STEPS_PER_DAY = 96
 
 KEEP = re.compile(r"^\s*(clear|new\s+circuit|redirect|set\s+voltagebases|calcvoltagebases)", re.I)
 LOADSHAPE = re.compile(r"new\s+loadshape\.(\S+)(.*)", re.I)
+ELEMENT = re.compile(r"^\s*new\s+\"?((?:line|transformer|load|capacitor)\.[^\s\"]+)", re.I | re.M)
+FUSE_LINECODE = "fuse_"  # SMART-DS models a fuse as a 1 m line with a fuse_<phases>_<n> line code
 SHAPE_FILE = re.compile(r"(?<![a-z])(q?mult)\s*=\s*\(\s*file\s*=\s*([^)\s]+)\s*\)", re.I)
 
 REGION_LOADS = """
@@ -132,11 +134,22 @@ def write_master(sub_dir: Path) -> Path:
     return master
 
 
+def circuits(sub_dir: Path) -> dict[str, str]:
+    """Element -> circuit. Each circuit has its own folder, <substation>--<first bus>; substation equipment is in the
+    top-level files."""
+    out: dict[str, str] = {}
+    for d in sorted(sub_dir.glob("*--*")):
+        for f in sorted(d.glob("*.dss")):
+            out.update({e.lower(): d.name.split("--", 1)[1].upper() for e in ELEMENT.findall(f.read_text())})
+    return out
+
+
 def source(region: str, substation: str) -> Source:
     d = substation_dir(region, substation)
     return Source(key=f"smartds:{region}:{substation}", region=region, label=substation,
                   master=write_master(d), coords=d / "_cim_buscoords.dss", lonlat=True,
-                  tag_prefix=f"{region}_{substation}".upper())
+                  tag_prefix=f"{region}_{substation}".upper(), circuits=circuits(d) or None,
+                  fuse_linecode=FUSE_LINECODE)
 
 
 def load(region: str, substation: str, url: str | None = None) -> LoadReport:

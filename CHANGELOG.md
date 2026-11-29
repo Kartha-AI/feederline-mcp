@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- `feeder_geometry`, `trace_downstream` and their `geojson` and `tree` resources add, per item:
+  - `nominal_kv` (kV).
+  - `equipment_kind`, on transformers: `regulator`, `service_transformer` (steps down to 1 kV or less) or
+    `power_transformer`. A substation transformer with a load tap changer is a `power_transformer`.
+  - `circuit_mrid`, when the result covers two or more circuits (CIM Line containers); null for substation
+    equipment. `summary.circuits` lists them.
+- The SMART-DS loader:
+  - Makes each circuit a Line container, from the dataset's per-circuit folders. Substation equipment goes in
+    VoltageLevel containers.
+  - Loads lines with a `fuse_*` line code as `Fuse`, with the same mRIDs and impedances. They now count as switching
+    and protective devices, for example in `isolate` and `trace_upstream`.
+  - **Reload SMART-DS substations to get both.** There is no migration.
+- A reload that changes equipment between a line and a switch removes its old subtype row, and the compiler ignores
+  any that an older loader left. **After this version has loaded fuses, do not run a 0.2.0 loader and then a 0.2.0
+  server on the same database:** the server tries to add each fuse twice, the engine rejects it, and the feeder cannot
+  be loaded. A 0.2.0 server works with the model as this version loads it.
+- A fuse without a position measurement is not telemetered, and no longer counts as a stale switch.
+
 ## 0.2.0 (2026-11-28)
 
 - Every tool has MCP annotations. All are read-only except `load_feeder` and `set_control`, which change only the

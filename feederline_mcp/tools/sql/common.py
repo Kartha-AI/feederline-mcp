@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import functools
 import inspect
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -123,6 +124,34 @@ class Feeders:
 
 def feeder_fields(head: Mapping[str, Any] | None) -> dict[str, Any]:
     return {"feeder_mrid": str(head["mrid"]) if head else None, "feeder_name": head["name"] if head else None}
+
+
+@dataclass
+class EquipmentFields:
+    """Voltage, circuit and transformer kind for a set of equipment, as output properties."""
+
+    by_mrid: dict[UUID, dict[str, Any]]
+    circuits: list[dict[str, str]]  # {"mrid", "name"} by name; empty unless the equipment is in two or more
+
+    def of(self, mrid: UUID) -> dict[str, Any]:
+        """nominal_kv; equipment_kind on transformers; circuit_mrid (null: substation equipment) when there are
+        circuits. Left out otherwise, to keep results small."""
+        r = self.by_mrid.get(mrid)
+        if r is None:
+            return {}
+        out: dict[str, Any] = {"nominal_kv": r["nominal_kv"]}
+        if r["equipment_kind"]:
+            out["equipment_kind"] = r["equipment_kind"]
+        if self.circuits:
+            out["circuit_mrid"] = str(r["circuit_mrid"]) if r["circuit_mrid"] else None
+        return out
+
+
+def equipment_fields(c: Call, mrids: Sequence[UUID]) -> EquipmentFields:
+    found = {r["mrid"]: r for r in rows(c, queries.EQUIPMENT_FIELDS, {"mrids": list(mrids)})}
+    names = {r["circuit_mrid"]: r["circuit_name"] for r in found.values() if r["circuit_mrid"]}
+    circuits = [{"mrid": str(m), "name": n} for m, n in sorted(names.items(), key=lambda kv: (kv[1], str(kv[0])))]
+    return EquipmentFields(found, circuits if len(circuits) > 1 else [])
 
 
 def unit(symbol: str | None, multiplier: str | None) -> str:

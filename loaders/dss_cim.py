@@ -13,6 +13,7 @@ from __future__ import annotations
 import logging
 import math
 from collections import deque
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -46,6 +47,10 @@ class Source:
     grid_tier: str = "Distribution"
     seed_scan_s: int = 900
     tag_prefix: str | None = None  # remote_source.name prefix; defaults to region
+    # Element ("line.l1") -> circuit, for a model that holds several. Each circuit becomes a CIM Line container, and
+    # elements in none are substation equipment. None: one Line holds everything.
+    circuits: Mapping[str, str] | None = None
+    fuse_linecode: str | None = None  # lines whose line code starts with this (lower case) are fuses
 
 
 def phase_code(nodes: list[int], split: bool = False) -> str:
@@ -180,6 +185,7 @@ class DssCimLoader:
         self.now = datetime.now(UTC)
         self.vbases = sorted(float(v) for v in self.m.ckt.Settings.VoltageBases)
         self._bv: set = set()
+        self._containers: dict[tuple[str, str], Any] = {}
         self.cn: dict[str, Any] = {}
         self.buses: dict[str, dict[str, Any]] = {}
 
@@ -216,6 +222,22 @@ class DssCimLoader:
         loc = self.id(f"location:{kind}", ident)
         self.rows.add("location", mrid=loc, name=name, geom=f"LINESTRING({x1:.8f} {y1:.8f}, {x2:.8f} {y2:.8f})")
         return loc
+
+    def container(self, element: str, kv: float):
+        """The Line or VoltageLevel that holds an element (see Source.circuits)."""
+        if self.s.circuits is None:
+            return self.line_mrid
+        circuit = self.s.circuits.get(element.lower())
+        key = ("circuit", circuit) if circuit else ("voltage_level", f"{kv:g}")
+        if key not in self._containers:
+            ce = self.id(*key)
+            if circuit:
+                self.rows.add("line", mrid=ce, name=circuit, region_code=self.region)
+            else:
+                self.rows.add("voltage_level", mrid=ce, name=f"{self.s.label} {kv:g} kV",
+                              substation_mrid=self.substation_mrid, base_voltage_mrid=self.base_voltage(kv))
+            self._containers[key] = ce
+        return self._containers[key]
 
     def equipment(self, kind: str, ident: str, cim_class: str, name: str, bus_kv: float, location, attrs=None,
                   container=None, in_service: bool = True):
@@ -368,7 +390,9 @@ class DssCimLoader:
         self.rows.add("substation", mrid=sub, name=name, description=f"{self.s.label} source",
                       gis_oid=f"{self.src}:substation", region_code=self.region,
                       location_mrid=self.point("substation", "head", src_bus, name), valid_from=self.now, valid_to=None)
+        self.substation_mrid = sub
         vl = self.id("voltage_level", "head")
+        self._containers["voltage_level", f"{source_attrs['basekv']:g}"] = vl
         self.rows.add("voltage_level", mrid=vl, name=f"{self.s.label} {source_attrs['basekv']:g} kV", substation_mrid=sub,
                       base_voltage_mrid=self.base_voltage(source_attrs["basekv"]))
         self.line_mrid = self.id("line", "feeder")
@@ -427,18 +451,27 @@ class DssCimLoader:
             loc = self.linestring("line", name, b1, b2, name)
             if L.IsSwitch or (not sp["enabled"] and "switch" in name.lower()):
                 is_open = (not sp["enabled"]) or e.IsOpen(1, 0) or e.IsOpen(2, 0)
-                ce = self.equipment("switch", name, "LoadBreakSwitch", name.upper(), self.bus_kv[b1], loc, attrs)
+                ce = self.equipment("switch", name, "LoadBreakSwitch", name.upper(), self.bus_kv[b1], loc, attrs,
+                                    container=self.container(f"line.{name}", self.bus_kv[b1]))
                 self.rows.add("switch", mrid=ce, normal_open=is_open, open=is_open, open_ts=self.now,
                               rated_current=L.NormAmps)
                 self.terminal(ce, 1, b1, phases)
                 t2 = self.terminal(ce, 2, b2, self.phases(b2, n2))
                 self.measurement(ce, t2, self.tagname(name, "POS"), "SwitchPosition", "none", "none",
                                  0 if is_open else 1, phases=phases, discrete=True)
+            elif self.s.fuse_linecode and (L.LineCode or "").lower().startswith(self.s.fuse_linecode):
+                # Keeps the mRID it has as a line. Fuses are not telemetered, so there is no position measurement.
+                ce = self.equipment("line", name, "Fuse", name.upper(), self.bus_kv[b1], loc, attrs,
+                                    container=self.container(f"line.{name}", self.bus_kv[b1]), in_service=sp["enabled"])
+                self.rows.add("switch", mrid=ce, normal_open=False, open=False, open_ts=self.now,
+                              rated_current=L.NormAmps)
+                self.terminal(ce, 1, b1, phases)
+                self.terminal(ce, 2, b2, self.phases(b2, n2))
             else:
                 if not sp["enabled"]:
                     self.report.defaults["out_of_service_lines"] += 1
                 ce = self.equipment("line", name, "ACLineSegment", name.upper(), self.bus_kv[b1], loc, attrs,
-                                    in_service=sp["enabled"])
+                                    container=self.container(f"line.{name}", self.bus_kv[b1]), in_service=sp["enabled"])
                 self.rows.add("ac_line_segment", mrid=ce, length=round(km * 1000, 2), r=z1.real, x=z1.imag,
                               r0=z0.real, x0=z0.imag, rated_current=L.NormAmps, conductor_type=L.LineCode or None)
                 self.terminal(ce, 1, b1, phases)
@@ -474,7 +507,8 @@ class DssCimLoader:
                 attrs["taps"] = [en["tap"] for en in ends]
             is_reg = "regulator" in attrs
             ce = self.equipment("transformer", name, "PowerTransformer", name.upper(), self.bus_kv[buses[0]],
-                                self.point("transformer", name, buses[0], name), attrs)
+                                self.point("transformer", name, buses[0], name), attrs,
+                                container=self.container(f"transformer.{name}", self.bus_kv[buses[0]]))
             conn = ["D" if en["delta"] else "Y" for en in ends]
             vg = "Yy0" if is_reg else conn[0] + "".join(c.lower() for c in conn[1:])
             self.rows.add("power_transformer", mrid=ce, vector_group=vg)
@@ -514,7 +548,8 @@ class DssCimLoader:
             if profile:
                 attrs["profile"] = profile
             ce = self.equipment("load", name, "EnergyConsumer", name.upper(), self.bus_kv[bus],
-                                self.point("load", name, bus, name), attrs)
+                                self.point("load", name, bus, name), attrs,
+                                container=self.container(f"load.{name}", self.bus_kv[bus]))
             self.rows.add("energy_consumer", mrid=ce, customer_count=1, p_fixed=round(Ld.kW, 4),
                           q_fixed=round(Ld.kvar, 4), phase_connection="D" if Ld.IsDelta else "Y")
             t = self.terminal(ce, 1, bus, phases)
@@ -534,5 +569,6 @@ class DssCimLoader:
             attrs = {"dss_name": f"Capacitor.{name}", "kvar": C.kvar, "kv": C.kV, "conn": "D" if C.IsDelta else "Y",
                      "dss_phases": e.NumPhases}
             ce = self.equipment("capacitor", name, "LinearShuntCompensator", name.upper(), self.bus_kv[bus],
-                                self.point("capacitor", name, bus, name), attrs)
+                                self.point("capacitor", name, bus, name), attrs,
+                                container=self.container(f"capacitor.{name}", self.bus_kv[bus]))
             self.terminal(ce, 1, bus, phases)
