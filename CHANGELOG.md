@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-11-29)
 
 - `feeder_geometry`, `trace_downstream` and their `geojson` and `tree` resources add, per item:
   - `nominal_kv` (kV).
