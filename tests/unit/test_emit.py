@@ -4,6 +4,9 @@
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
+import pytest
+
+from feederline_mcp import engine
 from feederline_mcp.compiler import emit
 from feederline_mcp.compiler.report import Head, seed_loads
 
@@ -33,7 +36,7 @@ def test_three_phase_line_uses_sequence_ohms_per_km():
     emit.segment(seg(length=2000), out)
     cmd = out.commands[0]
     assert cmd.startswith("New Line.aaaaaaaabbbbccccddddeeeeeeeeeeee phases=3 bus1=cn_11111111.1.2.3")
-    assert "length=2 units=km r1=0.15 x1=0.3 r0=0.45 x0=0.9" in cmd
+    assert "length=2 r1=0.15 x1=0.3 r0=0.45 x0=0.9 c1=0 c0=0 units=km" in cmd
     assert "normamps=400" in cmd
     assert out.names[emit.dss_name(EQ)] == (EQ, "L1")
 
@@ -54,6 +57,48 @@ def test_open_switch_is_emitted_then_opened():
     assert out.commands[0].endswith("switch=y")
     assert out.commands[1].startswith("Edit Line.") and "r1=0.0001" in out.commands[1] and "normamps=0" in out.commands[1]
     assert out.commands[2] == f"Open Line.{emit.dss_name(EQ)} 1"
+
+
+PZ = {"r": [.3, .1, .1, .1, .3, .1, .1, .1, .3], "x": [.6, .2, .2, .2, .6, .2, .2, .2, .6],
+      "c": [10, -2, -2, -2, 10, -2, -2, -2, 10], "length_km": 0.5}
+
+
+@pytest.mark.parametrize("kind, row, length_m", [
+    ("segment", {"attrs": {"phase_impedance": PZ}}, 500),
+    ("segment", {}, 500),
+    ("segment", {"r": None, "x": None, "conductor_type": "1/0_acsr"}, 500),
+    ("switch", {"attrs": {"phase_impedance": PZ}}, 500),
+    ("switch", {}, 1000),
+], ids=["matrix", "sequence", "conductor", "switch", "ideal-switch"])
+def test_the_engine_keeps_line_lengths_in_km_and_the_same_impedance(kind, row, length_m, tmp_path):
+    """The engine drops the units when an impedance follows them. The length must also survive save and reload."""
+    out = emit.Emitted()
+    r = seg(length=500, **row)
+    emit.segment(r, out) if kind == "segment" else emit.switch(r, False, out)
+
+    def solved(commands):
+        ctx = engine.new_context()
+        engine.run(ctx, ["Clear", f"New Circuit.c basekv=12.47 bus1={emit.bus(CN1, 'ABC')}", *commands,
+                         f"New Load.l bus1={emit.bus(CN2, 'ABC')} phases=3 kv=12.47 kw=3000 kvar=1000",
+                         "Set voltagebases=[12.47]", "CalcVoltageBases"])
+        assert engine.solve(ctx).converged
+        return ctx
+
+    def yprim(ctx):
+        ctx.ActiveCircuit.SetActiveElement(f"Line.{emit.dss_name(EQ)}")
+        return list(ctx.ActiveCircuit.ActiveCktElement.Yprim)
+
+    ctx = solved(out.commands)
+    line = engine.lines(ctx)[0]
+    assert line["length_m"] == pytest.approx(length_m)
+    unitless = solved([cmd.replace(" units=km", "") for cmd in out.commands])
+    assert yprim(ctx) == pytest.approx(yprim(unitless))
+    engine.save_circuit(ctx, str(tmp_path))
+    engine.redirect(ctx, str(tmp_path / "Master.dss"))
+    assert engine.solve(ctx).converged
+    again = engine.lines(ctx)[0]
+    assert again["length_m"] == pytest.approx(length_m)
+    assert again["losses_kw"] == pytest.approx(line["losses_kw"])
 
 
 def test_two_winding_transformer_percent_impedance():

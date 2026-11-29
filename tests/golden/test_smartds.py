@@ -14,7 +14,7 @@ from feederline_mcp import engine
 from feederline_mcp.adapters.base import Principal
 from feederline_mcp.compiler import compile_feeder
 from feederline_mcp.tools._runner import run_tool
-from feederline_mcp.tools.engine import load_feeder
+from feederline_mcp.tools.engine import load_feeder, viz
 from feederline_mcp.tools.sql import spatial as SP
 from feederline_mcp.tools.sql import topology as T
 from loaders.common import mrid
@@ -71,6 +71,32 @@ def test_circuits_fuses_and_kinds_on_the_map_and_tree(loaded_smartds, sql_tool):
 def test_no_equipment_is_both_a_line_and_a_switch(loaded_smartds, ds):
     both = "SELECT count(*) AS n FROM ac_line_segment JOIN switch USING (mrid)"
     assert ds.query(both, {}, ["*"])[0]["n"] == 0
+
+
+def test_profile_points_have_their_equipments_voltage_and_a_circuit(loaded_smartds, services, ds):
+    """The engine's base for 12.47 kV is 12.471 here. Must also hold after the session is rebuilt from its snapshot."""
+    raw = {"root_mrid": str(ROOT), "region_code": REGION, "case": "planning"}
+    assert run_tool(services, "profile", ALL, "load_feeder", load_feeder.LoadFeederInput, raw,
+                    lambda s, a: load_feeder.execute(services, s, a), needs_model=False)["success"]
+
+    def profile():
+        return run_tool(services, "profile", ALL, "create_visualization", viz.VisualizationInput,
+                        {"plot": "voltage_profile", "as": "data"}, lambda s, a: viz.execute(s, a, services))["data"]
+
+    first = profile()
+    sql = """SELECT DISTINCT bv.nominal_voltage::float8 AS kv FROM conducting_equipment ce
+             JOIN base_voltage bv ON bv.mrid = ce.base_voltage_mrid WHERE ce.region_code = %(region)s"""
+    assert {p["nominal_kv"] for p in first["points"]} <= {r["kv"] for r in ds.query(sql, {"region": REGION}, ["*"])}
+    circuits = {c["mrid"] for c in first["summary"]["circuits"]}
+    assert {p["circuit_mrid"] for p in first["points"]} == circuits | {None}
+    services.store._drop("profile")
+    again = profile()
+    assert services.store.get("profile").rehydrated
+
+    def fields(d):
+        return sorted((p["bus"], p["phase"], p["nominal_kv"], p["circuit_mrid"] or "") for p in d["points"])
+
+    assert fields(again) == fields(first)
 
 
 def test_session_memory_under_100mb(loaded_smartds, services):

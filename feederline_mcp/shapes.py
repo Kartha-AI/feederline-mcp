@@ -119,11 +119,13 @@ class TableData(_Shape):
 
 # --- profile --------------------------------------------------------------------------------------------------
 class ProfilePoint(BaseModel):
+    model_config = ConfigDict(extra="allow")  # circuit_mrid, with two or more circuits
     bus: str
     mrid: UUID | None
     name: str
     distance_km: float
     phase: str
+    nominal_kv: float  # line-to-line
     value: float
 
 

@@ -114,12 +114,14 @@ def _sequence(flat: list[float], n: int) -> tuple[float, float]:
     return self_ - mutual, self_ + (n - 1) * mutual
 
 
+# The engine resets a line's units to none whenever it reads an impedance, so units=km always goes after it. The
+# impedances are already per km: setting the units last does not rescale them.
 def segment(row: Mapping[str, Any], out: Emitted) -> None:
     name = dss_name(row["mrid"])
     length_km = float(row["length"] or 0) / 1000 or 0.001
     n = phase_count(row["phases1"])
     cmd = (f"New Line.{name} phases={n} bus1={out.bus(row['cn1'], row['phases1'])} bus2={out.bus(row['cn2'], row['phases2'])}"
-           f" length={fmt(length_km)} units=km")
+           f" length={fmt(length_km)}")
     z = _impedance(row, length_km)
     if z:
         cmd += z
@@ -132,6 +134,7 @@ def segment(row: Mapping[str, Any], out: Emitted) -> None:
         c = conductors.lookup(row.get("conductor_type"))
         cmd += f" r1={fmt(c['r1'])} x1={fmt(c['x1'])} r0={fmt(c['r0'])} x0={fmt(c['x0'])} c1=0 c0=0"
         out.defaulted_impedances += 1
+    cmd += " units=km"
     if row.get("rated_current"):
         cmd += f" normamps={fmt(row['rated_current'])}"
     out.add(cmd)
@@ -144,13 +147,13 @@ def switch(row: Mapping[str, Any], is_open: bool, out: Emitted) -> None:
     pz = (row.get("attrs") or {}).get("phase_impedance")
     out.add(f"New Line.{name} phases={n} bus1={out.bus(row['cn1'], row['phases1'])} bus2={out.bus(row['cn2'], row['phases2'])} switch=y")
     # switch=y applies its own 1-ohm defaults at the end of the command, so the impedance goes in a separate Edit.
-    # The engine ignores matrices on switch lines; sequence values are what it honours.
+    # The engine ignores matrices on switch lines; sequence values are what it honours. units=km: see segment().
     if pz:
         r1, r0 = _sequence(pz["r"], n)
         x1, x0 = _sequence(pz["x"], n)
         c1, c0 = _sequence(pz["c"], n) if pz.get("c") else (0.0, 0.0)
-        edit = (f"Edit Line.{name} length={fmt(pz['length_km'])} units=km r1={fmt(r1)} r0={fmt(r0)}"
-                f" x1={fmt(x1)} x0={fmt(x0)} c1={fmt(c1)} c0={fmt(c0)}")
+        edit = (f"Edit Line.{name} length={fmt(pz['length_km'])} r1={fmt(r1)} r0={fmt(r0)}"
+                f" x1={fmt(x1)} x0={fmt(x0)} c1={fmt(c1)} c0={fmt(c0)} units=km")
     else:
         edit = f"Edit Line.{name} r1=0.0001 r0=0.0001 x1=0 x0=0 c1=0 c0=0 length=1 units=km"
     # An unrated switch reports no loading rather than the engine's 400 A default.

@@ -327,7 +327,8 @@ breaks.
 - `plot`: `voltage_profile` (voltage against distance), `loading`, `capacity_curve` (after `analyze_capacity`),
   `timeseries` (after `run_timeseries`)
 - `top_n`: how many items to label
-- `as`: `png` (an image) or `data` (the numbers, for a client to draw)
+- `as`: `png` (an image) or `data` (the numbers, for a client to draw). Voltage profile points include the bus's
+  `nominal_kv` and, with several circuits, its `circuit_mrid`.
 
 ---
 

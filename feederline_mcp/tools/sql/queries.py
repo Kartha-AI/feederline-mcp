@@ -429,7 +429,8 @@ ORDER BY CASE ce.cim_class WHEN 'ACLineSegment' THEN 0 WHEN 'EnergyConsumer' THE
 
 # Voltage (kV; a transformer's is its first winding's), circuit (CIM Line container) and, for transformers, their kind.
 # Low voltage is at most 1 kV. A regulator has about the same voltage on both sides: a substation transformer with a
-# load tap changer has regulator settings too.
+# load tap changer has regulator settings too. The ends are looked up per row, by index: Postgres can reuse a plan made
+# for a short list, and that plan would group all the ends again for every row (5 s on a 15k-item feeder).
 EQUIPMENT_FIELDS = """
 SELECT ce.mrid, bv.nominal_voltage::float8 AS nominal_kv, ln.mrid AS circuit_mrid, ln.name AS circuit_name,
        CASE WHEN ce.cim_class <> 'PowerTransformer' OR e.low_kv IS NULL THEN NULL
@@ -439,10 +440,10 @@ SELECT ce.mrid, bv.nominal_voltage::float8 AS nominal_kv, ln.mrid AS circuit_mri
 FROM conducting_equipment ce
 LEFT JOIN base_voltage bv ON bv.mrid = ce.base_voltage_mrid
 LEFT JOIN line ln ON ln.mrid = ce.equipment_container_mrid
-LEFT JOIN (
-    SELECT power_transformer_mrid AS mrid, min(rated_u) AS low_kv, max(rated_u) AS high_kv
-    FROM power_transformer_end WHERE power_transformer_mrid = ANY(%(mrids)s::uuid[]) GROUP BY power_transformer_mrid
-) e ON e.mrid = ce.mrid
+LEFT JOIN LATERAL (
+    SELECT min(rated_u) AS low_kv, max(rated_u) AS high_kv
+    FROM power_transformer_end WHERE power_transformer_mrid = ce.mrid
+) e ON ce.cim_class = 'PowerTransformer'
 WHERE ce.mrid = ANY(%(mrids)s::uuid[])
 """
 
