@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-11-29)
 
 - `losses_by_segment` reports the right lengths and losses per km. Lengths were 1,000 times too small and losses per km
   1,000 times too high: the engine dropped the line units. Losses in kW and all other results were right and have not
