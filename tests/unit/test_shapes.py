@@ -29,7 +29,7 @@ EXAMPLES = {
               "rows": [{"mrid": U1, "name": "IEEE13 Head", "cim_class": "Breaker", "peak_kw": 3466.0}]},
     "profile": {"x_unit": "km", "y_unit": "pu",
                 "points": [{"bus": "cn_d20ccdc1", "mrid": U2, "name": "671", "distance_km": 1.22, "phase": "A",
-                            "value": 0.98}]},
+                            "nominal_kv": 4.16, "value": 0.98}]},
 }
 
 

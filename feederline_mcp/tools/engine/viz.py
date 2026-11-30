@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import base64
 import io
-from typing import Annotated, Literal
+import math
+from typing import Annotated, Any, Literal
+from uuid import UUID
 
 import matplotlib
 
@@ -28,6 +30,7 @@ from .._runner import Output, Services, invoke  # noqa: E402
 from ..annotations import READ_ONLY  # noqa: E402
 from ..sql.common import (
     Feeders,  # noqa: E402
+    equipment_fields,  # noqa: E402
     keyword_params,  # noqa: E402
 )
 from ..sql.topology import feeder_tree  # noqa: E402
@@ -163,7 +166,8 @@ def timeseries(s: Session) -> tuple[str, str]:
 
 # --- as="data": the same plots as visualization-ready shapes --------------------------------------------------
 def voltage_profile_data(services: Services, s: Session) -> ProfileData:
-    """Bus-phase voltages (pu) against distance from the feeder head (km) along the CIM trace."""
+    """Bus-phase voltages (pu) against distance from the feeder head (km) along the CIM trace. A bus is in the circuit
+    of the equipment that feeds it."""
     ensure_solved(s)
     c = sql_call(services, s)
     f = Feeders(c, s.model.region_code)
@@ -172,6 +176,14 @@ def voltage_profile_data(services: Services, s: Session) -> ProfileData:
         raise ToolError("not_found", f"{s.model.root_name} is no longer a feeder head in the model")
     t = feeder_tree(c, head, s.model.region_code, s.model.case_kind)
     km_by_cn = {cn: t.node_km[n] for n, cn in t.node_cn.items() if n in t.node_km}
+    fields = equipment_fields(c, t.mrids())
+    circuit: dict[UUID, dict[str, Any]] = {}
+    if fields.circuits:
+        circuit = {cn: {"circuit_mrid": fields.of(t.node_feed[n]).get("circuit_mrid")}
+                   for n, cn in t.node_cn.items() if n in t.node_feed}
+    # As on the equipment, for matching. The engine's base can differ slightly (12.471 for 12.47), so it is used only
+    # for a bus that has nothing but transformers.
+    nominal = s.compiled.bus_nominal
     points = []
     for n in engine.node_voltages(s.dss):
         if n.kv_base <= 0 or n.node not in PHASE or n.bus not in s.names:
@@ -179,12 +191,16 @@ def voltage_profile_data(services: Services, s: Session) -> ProfileData:
         cn, human = s.names[n.bus]
         if cn in km_by_cn:
             points.append(ProfilePoint(bus=n.bus, mrid=cn, name=human, distance_km=round(km_by_cn[cn], 4),
-                                       phase=PHASE[n.node], value=round(n.pu, 5)))
+                                       phase=PHASE[n.node], value=round(n.pu, 5),
+                                       nominal_kv=nominal.get(n.bus) or round(n.kv_base * math.sqrt(3), 3),
+                                       **circuit.get(cn, {})))
     points.sort(key=lambda p: (p.distance_km, p.phase))
     vals = [p.value for p in points]
-    return ProfileData(x_unit="km", y_unit="pu", points=points,
-                       summary={"feeder_name": s.model.root_name, "min_v_pu": min(vals, default=None),
-                                "max_v_pu": max(vals, default=None), "limits_pu": [0.95, 1.05]})
+    summary = {"feeder_name": s.model.root_name, "min_v_pu": min(vals, default=None),
+               "max_v_pu": max(vals, default=None), "limits_pu": [0.95, 1.05]}
+    if fields.circuits:
+        summary["circuits"] = fields.circuits
+    return ProfileData(x_unit="km", y_unit="pu", points=points, summary=summary)
 
 
 def capacity_curve_data(s: Session) -> TableData:
@@ -247,8 +263,10 @@ def register(mcp, services: Services) -> None:
         """Render a PNG (base64) of the loaded feeder: voltage_profile (node voltages in pu by bus and phase with
         0.95/1.05 limits), loading (top_n lines by % of normal amps), capacity_curve (last analyze_capacity sweep) or
         timeseries (last run_timeseries day). Returns the image and a one-line caption. as=data returns the same plot
-        as data instead: voltage_profile as a profile against distance from the head (km), loading as a map with
-        loading_pct, capacity_curve as a table, timeseries as a time series."""
+        as data instead: voltage_profile as a profile against distance from the head (km), with each point's
+        nominal_kv (line-to-line kV) and, with several circuits, its circuit_mrid (null: fed by substation equipment;
+        summary.circuits lists them), loading as a map with loading_pct, capacity_curve as a table, timeseries as a
+        time series."""
         raw = {"plot": plot, "top_n": top_n, "as": as_, "request_id": request_id}
         return await invoke(services, ctx, "create_visualization", VisualizationInput, raw,
                             lambda s, a: execute(s, a, services))

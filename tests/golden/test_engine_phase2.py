@@ -126,6 +126,11 @@ def test_balance_losses_regulators(loaded, services):
     ls = call(services, "p2-rep", losses, losses.LossesInput, {"top_n": 5})["data"]
     assert len(ls["rows"]) == 5 and ls["rows"][0]["losses_kw"] >= ls["rows"][-1]["losses_kw"]
     assert sum(r["losses_kw"] for r in ls["rows"]) <= ls["summary"]["feeder_losses_kw"]
+    with psycopg.connect(LOADER_URL) as conn:
+        metres = {str(m): float(v) for m, v in conn.execute("SELECT mrid, length FROM ac_line_segment")}
+    for r in ls["rows"]:
+        assert r["length_m"] == pytest.approx(metres[r["mrid"]], abs=0.1)
+        assert r["losses_kw_per_km"] == pytest.approx(1000 * r["losses_kw"] / metres[r["mrid"]], rel=0.01)
     rg = call(services, "p2-rep", regulators, regulators.RegulatorStatusInput, {})["data"]
     assert len(rg["rows"]) == 7 and all(r["delta_taps"] == 0 for r in rg["rows"])
 
@@ -165,11 +170,36 @@ def test_truncated_loading_map_has_a_full_resource(loaded, services):
     assert read(newer["resource"])["error"] == "not_found"
 
 
+def test_voltage_profile_points_name_their_circuit(loaded, services):
+    """Splits IEEE13 in two: a bus is in the circuit of the equipment that feeds it. Put back at the end."""
+    feed, spur, other = mrid("ieee13", "line", "670671"), mrid("ieee13", "line", "632645"), mrid("test", "line", "other")
+    move = "UPDATE conducting_equipment SET equipment_container_mrid = %s WHERE mrid = %s"
+    with psycopg.connect(LOADER_URL, autocommit=True) as conn:
+        [(main,)] = conn.execute("SELECT DISTINCT equipment_container_mrid FROM conducting_equipment WHERE mrid = ANY(%s)",
+                                 ([feed, spur],)).fetchall()
+        try:
+            conn.execute("INSERT INTO line (mrid, name, region_code) VALUES (%s, 'Other', 'IEEE13')", (other,))
+            assert conn.execute(move, (other, feed)).rowcount == 1
+            load(services, "p2-circuits", 13)
+            prof = call(services, "p2-circuits", viz, viz.VisualizationInput,
+                        {"plot": "voltage_profile", "as": "data"})["data"]
+        finally:
+            conn.execute(move, (main, feed))
+            conn.execute("DELETE FROM line WHERE mrid = %s", (other,))
+    circuit = {p["name"]: p["circuit_mrid"] for p in prof["points"]}
+    assert circuit["671"] == str(other) and circuit["645"] == str(main)
+    assert prof["points"][0]["distance_km"] == 0 and prof["points"][0]["circuit_mrid"] is None  # the head breaker's
+    assert {c["mrid"] for c in prof["summary"]["circuits"]} == {str(main), str(other)}
+
+
 def test_visualization_data_and_png_unchanged(loaded, services):
     load(services, "p2-viz", 13)
     prof = call(services, "p2-viz", viz, viz.VisualizationInput, {"plot": "voltage_profile", "as": "data"})["data"]
     assert prof["viz"] == "profile" and prof["x_unit"] == "km" and len(prof["points"]) > 30
     assert prof["points"][0]["distance_km"] == 0 and max(p["distance_km"] for p in prof["points"]) > 1
+    kv = {p["name"]: p["nominal_kv"] for p in prof["points"]}
+    assert (kv["671"], kv["634"]) == (4.16, 0.48)
+    assert "circuits" not in prof["summary"] and not any("circuit_mrid" in p for p in prof["points"])  # one circuit
     lm = call(services, "p2-viz", viz, viz.VisualizationInput, {"plot": "loading", "as": "data"})["data"]
     assert lm["viz"] == "map"
     a = call(services, "p2-viz", viz, viz.VisualizationInput, {"plot": "loading", "top_n": 5})["data"]

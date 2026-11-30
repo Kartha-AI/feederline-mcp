@@ -6,13 +6,16 @@ import os
 import time
 from types import SimpleNamespace
 
+import psycopg
 import pytest
 
 from feederline_mcp.adapters.base import Principal
 from feederline_mcp.tools.resources import feeder_tree_resource
+from feederline_mcp.tools.sql import queries
 from feederline_mcp.tools.sql import spatial as SP
 from feederline_mcp.tools.sql import topology as T
 from loaders.common import mrid
+from tests.conftest import MCP_URL
 from tests.contract.test_sql_tools_schema import SQL_TOOLS
 
 pytestmark = pytest.mark.db
@@ -68,6 +71,19 @@ def test_each_sql_tool_under_200ms_on_ieee123(loaded, sql_tool, tool):
     ms = (time.perf_counter() - t0) * 1000
     assert env["success"] or env["errors"][0]["code"] in ("not_found",), env["errors"]
     assert ms < 200, f"{tool}: {ms:.0f} ms"
+
+
+@pytest.mark.slow
+def test_equipment_fields_are_fast_on_a_plan_made_for_short_lists(smartds):
+    """After a few runs of a prepared query, Postgres can keep one plan that ignores how long the list is."""
+    with psycopg.connect(MCP_URL) as conn:
+        conn.execute("SELECT set_config('app.region_codes', '*', true)")
+        conn.execute("SET LOCAL plan_cache_mode = force_generic_plan")
+        mrids = [m for m, in conn.execute("SELECT mrid FROM conducting_equipment WHERE region_code = %s", (REGION,))]
+        t0 = time.perf_counter()
+        found = conn.execute(queries.EQUIPMENT_FIELDS, {"mrids": mrids}, prepare=True).fetchall()
+        assert time.perf_counter() - t0 < 1.0
+    assert len(found) == len(mrids) > 10_000
 
 
 @pytest.mark.slow

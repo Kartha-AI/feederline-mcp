@@ -77,6 +77,7 @@ class Tree:
     km: float = 0.0
     kw: float = 0.0
     own: dict[str, Any] = field(default_factory=dict)  # the anchor's own load/length
+    node_feed: dict[int, UUID] = field(default_factory=dict)  # the equipment that feeds each node
 
     def mrids(self) -> list[UUID]:
         return [self.anchor.mrid, *self.items]
@@ -113,6 +114,7 @@ def build_tree(c: Call, a: scope.Anchor, case: str, feeder: dict[str, Any] | Non
         return t
     params = {"region": a.region_code, "exclude": exclude if exclude is not None else [a.own_edge],
               "start": a.start_node}
+    t.node_feed[a.start_node] = a.mrid
     reach_edge: dict[int, UUID | None] = {a.start_node: None}
     depth_of: dict[UUID | None, int] = {None: 0}
     for r in rows(c, queries.TRACE_DOWNSTREAM[case], params):
@@ -127,7 +129,7 @@ def build_tree(c: Call, a: scope.Anchor, case: str, feeder: dict[str, Any] | Non
                   [r["pred"], r["node"]], "edge", r["open"], r["normal_open"], r["open_ts"],
                   float(r["length"] or 0) if r["cim_class"] == "ACLineSegment" else 0.0)
         t.items[m] = it
-        reach_edge[r["node"]] = m
+        reach_edge[r["node"]] = t.node_feed[r["node"]] = m
         depth_of[m] = it.depth
     t.node_km.setdefault(a.start_node, 0.0)
     extra = rows(c, queries.TRACE_EXTRA, {"region": a.region_code, "nodes": list(t.node_km),

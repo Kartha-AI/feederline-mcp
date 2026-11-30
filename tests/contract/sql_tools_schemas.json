@@ -1800,6 +1800,7 @@
   "profile": {
    "$defs": {
     "ProfilePoint": {
+     "additionalProperties": true,
      "properties": {
       "bus": {
        "title": "Bus",
@@ -1825,6 +1826,10 @@
        "title": "Name",
        "type": "string"
       },
+      "nominal_kv": {
+       "title": "Nominal Kv",
+       "type": "number"
+      },
       "phase": {
        "title": "Phase",
        "type": "string"
@@ -1840,6 +1845,7 @@
       "name",
       "distance_km",
       "phase",
+      "nominal_kv",
       "value"
      ],
      "title": "ProfilePoint",

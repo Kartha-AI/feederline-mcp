@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- `losses_by_segment` reports the right lengths and losses per km. Lengths were 1,000 times too small and losses per km
+  1,000 times too high: the engine dropped the line units. Losses in kW and all other results were right and have not
+  changed. A circuit loaded by an earlier version keeps the wrong lengths, even after an upgrade: **call `load_feeder`
+  again.**
+- `create_visualization` with `plot=voltage_profile` and `as=data` adds, per point:
+  - `nominal_kv`: the bus's nominal line-to-line voltage (kV), as on its equipment.
+  - `circuit_mrid`, when the feeder has two or more circuits: the circuit of the equipment that feeds the bus; null for
+    substation equipment. `summary.circuits` lists them.
+- Fixed slow `feeder_geometry` and `trace_downstream`, and their resources, on large feeders. Since 0.3.0, after several
+  calls on small feeders, each call on a 15,000-item feeder could take 5 s longer: Postgres reused a query plan made for
+  short lists.
+
 ## 0.3.0 (2026-11-29)
 
 - `feeder_geometry`, `trace_downstream` and their `geojson` and `tree` resources add, per item:
