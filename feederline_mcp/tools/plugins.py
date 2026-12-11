@@ -39,6 +39,8 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 from .. import engine, shapes
+from ..compiler import emit
+from ..compiler.overlay import DEFAULT_FAULT_CURRENT_PU, DerOverlayRow, emit_der
 from ..sessions import Session
 from ..studies import Envelope, ToolError, resolve_bus
 from . import annotations
@@ -102,6 +104,40 @@ class PluginContext:
         """Snapshot the session circuit before a change and restore it afterwards, always."""
         with self.services.store.sweep(s):
             yield
+
+    @contextmanager
+    def temporary_der(self, s: Session, rows: list[DerOverlayRow | dict[str, Any]], prefix: str = "tmp_der"
+                      ) -> Iterator[list[dict[str, Any]]]:
+        """Inside a sweep: add DER rows to the session circuit (as the compiler emits overlay rows, recorded in the
+        model's der_overlay so fault_study sees their fault current), yield their records, then restore the circuit
+        and the record. Rows are validated like load_feeder's der_overlay; the bus must be on the loaded circuit."""
+        parsed = [r if isinstance(r, DerOverlayRow) else DerOverlayRow.model_validate(r) for r in rows]
+        before = list(s.model.der_overlay)
+        with self.sweep(s):
+            try:
+                out = emit.Emitted()
+                records = []
+                for i, row in enumerate(parsed):
+                    bus = resolve_bus(s.names, row.bus)
+                    info = engine.bus_info(s.dss, bus)
+                    have = {str(n) for n in info["nodes"]}
+                    if not set(emit.node_list(row.phases)) <= have:
+                        raise ToolError("invalid_input", f"phases {row.phases} are not all present at bus {row.bus}")
+                    name = f"{prefix}_{i}"
+                    emit_der(name, bus, row, info["kv_base_ll"], out)
+                    records.append({"id": row.id, "dss_name": name, "mrid": None, "bus": s.names[bus][1],
+                                    "bus_mrid": str(s.names[bus][0]), "phases": row.phases, "kw": row.kw,
+                                    "kva": row.kva, "technology": row.technology, "control_mode": row.control_mode,
+                                    "pf": row.pf, "fault_current_pu": row.fault_current_pu
+                                    if row.fault_current_pu is not None else DEFAULT_FAULT_CURRENT_PU,
+                                    "fault_current_pu_defaulted": row.fault_current_pu is None, "temporary": True})
+                # New PC elements must be initialised before a fault-study solve, or the engine crashes.
+                engine.run(s.dss, [*out.commands, "CalcVoltageBases"])
+                s.model.der_overlay = before + records
+                s.solved = False
+                yield records
+            finally:
+                s.model.der_overlay = before
 
     def sql_call(self, s: Session) -> Call:
         """The SQL family's call context for this session's principal."""

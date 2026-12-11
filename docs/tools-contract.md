@@ -15,7 +15,7 @@ Every tool returns one JSON object:
 | `model` | Engine tools: the session's loaded feeder (`root_mrid`, `root_name`, `case_kind`, `buses`, `loads`, `modified`, ...); SQL tools: `null` |
 | `warnings` | Strings; a result with warnings is still a result |
 | `errors` | On failure: `[{code, message, ...}]`, codes such as `invalid_input`, `not_found`, `no_model`, `busy`, `capacity`, `not_converged`, `internal` |
-| `meta` | `session_id`, `study_id` (engine studies recorded in the `studies` schema), `engine`, `duration_ms`, `source` |
+| `meta` | `session_id`, `study_id` (engine studies recorded in the `studies` schema), `engine`, `duration_ms`, `source`; plug-in tools may add their own keys |
 
 A failure carries no numbers. A repeated `request_id` on the same session returns the first envelope.
 
@@ -85,6 +85,8 @@ tool counts. `PluginContext` (`feederline_mcp/tools/plugins.py`) gives a plug-in
 | `sweep(session)` | Context manager: snapshot the session circuit, restore it afterwards, always |
 | `call_core(session, tool, raw)` | Run a core engine tool's body (`fault_study`, `run_power_flow`, `check_voltages`, `analyze_capacity`, ...) in-process on the same session; returns its `Output` |
 | `sql_call(session)` | The SQL family's `Call` for the session's principal |
+| `temporary_der(session, rows)` | Context manager: add `der_overlay`-style rows to the session circuit inside a sweep (recorded so `fault_study` sees their fault current), yield their records, restore everything afterwards |
+| `Output(..., meta={...})` | Extra envelope `meta` keys (for example `meta.isa`); the core's own keys always win |
 | `Output`, `ToolError`, `Envelope`, `READ_ONLY`, `shapes`, `engine`, `resolve_bus` | The core's result type, errors, envelope model, annotation, result shapes, engine helpers and bus lookup |
 
 A plug-in tool must return the core envelope (use `invoke`), set `readOnlyHint` unless it changes the session's

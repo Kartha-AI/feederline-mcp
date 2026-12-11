@@ -30,6 +30,7 @@ class ModelInfo(BaseModel):
 
 
 class Meta(BaseModel):
+    model_config = ConfigDict(extra="allow")  # plug-in tools add their own keys (e.g. meta.isa) via Output.meta
     session_id: str
     study_id: str | None = None
     engine: str | None  # None for SQL-family tools (no engine context)

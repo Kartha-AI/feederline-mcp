@@ -56,6 +56,7 @@ class Session:
     requests: dict[str, Any] = field(default_factory=dict)  # request_id -> envelope
     tool_log: list[dict[str, Any]] = field(default_factory=list)
     rehydrated: bool = False
+    sweep_depth: int = 0  # nested sweeps (a plug-in sweep around a core tool's sweep) snapshot to separate dirs
 
     def touch(self) -> None:
         self.last_used = time.monotonic()
@@ -191,10 +192,12 @@ class SessionStore:
     def sweep(self, s: Session) -> Iterator[None]:
         """Snapshot before a sweep, restore after it, always."""
         was_solved = s.solved
-        d = self.snapshot(s)
+        d = self.snapshot(s, "sweep" if s.sweep_depth == 0 else f"sweep{s.sweep_depth}")
+        s.sweep_depth += 1
         try:
             yield
         finally:
+            s.sweep_depth -= 1
             self.restore(s, d)
             if was_solved:
                 s.solved = engine.solve(s.dss).converged

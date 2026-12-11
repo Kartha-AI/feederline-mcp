@@ -171,6 +171,7 @@
     "type": "object"
    },
    "Meta": {
+    "additionalProperties": true,
     "properties": {
      "duration_ms": {
       "title": "Duration Ms",

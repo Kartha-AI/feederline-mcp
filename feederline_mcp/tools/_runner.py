@@ -90,6 +90,7 @@ class Output:
     data: dict[str, Any]
     warnings: list[str] = field(default_factory=list)
     record: bool = False  # write a studies.results row
+    meta: dict[str, Any] = field(default_factory=dict)  # extra envelope meta keys (plug-ins); core keys win
 
 
 def session_id(ctx: Any) -> str:
@@ -174,9 +175,10 @@ def run_tool(services: Services, sid: str, principal: Principal, tool: str, inpu
         model=model_info(s.model, _buses(s)) if s is not None else None,
         warnings=out.warnings if out else [],
         errors=errors,
-        meta=Meta(session_id=sid, study_id=str(study_id) if study_id else None,
-                  engine=engine.version() if needs_session else None,
-                  duration_ms=duration_ms, source=services.ds.source_name),
+        meta=Meta(**{**(out.meta if out else {}), "session_id": sid,
+                     "study_id": str(study_id) if study_id else None,
+                     "engine": engine.version() if needs_session else None,
+                     "duration_ms": duration_ms, "source": services.ds.source_name}),
     ).model_dump(mode="json")
     if s is not None:
         s.remember(request_id, env)
