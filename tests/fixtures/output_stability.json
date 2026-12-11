@@ -1,0 +1,4620 @@
+{
+ "e123.fault": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Location",
+      "unit": null
+     },
+     {
+      "key": "kind",
+      "label": "Quantity",
+      "unit": null
+     },
+     {
+      "key": "phase",
+      "label": "Phase",
+      "unit": null
+     },
+     {
+      "key": "current_a",
+      "label": "Current",
+      "unit": "A"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3256.2,
+      "kind": "bolted_isc",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3337.6,
+      "kind": "bolted_isc",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3419.8,
+      "kind": "bolted_isc",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "C"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3248.2,
+      "kind": "fault_current",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3328.0,
+      "kind": "fault_current",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 3413.3,
+      "kind": "fault_current",
+      "mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+      "name": "83",
+      "phase": "C"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 3877.9,
+      "kind": "through_current",
+      "mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+      "name": "IEEE123 Head",
+      "phase": "A"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 3762.5,
+      "kind": "through_current",
+      "mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+      "name": "IEEE123 Head",
+      "phase": "B"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 3928.6,
+      "kind": "through_current",
+      "mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+      "name": "IEEE123 Head",
+      "phase": "C"
+     }
+    ],
+    "summary": {
+     "bus": "83",
+     "bus_mrid": "4cfbc13d-cf38-5c3f-a25c-402125a948b3",
+     "fault_type": "3ph",
+     "impedance_ohm": 0.0,
+     "max_fault_current_a": 3413.3,
+     "protective_devices": [
+      "IEEE123 Head"
+     ]
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 91,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "fault_study"
+ },
+ "e123.load": {
+  "envelope": {
+   "data": {
+    "allocation_ratio": null,
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "counts": {
+     "ACLineSegment": 118,
+     "Breaker": 1,
+     "EnergyConsumer": 91,
+     "LinearShuntCompensator": 4,
+     "LoadBreakSwitch": 8,
+     "PowerTransformer": 8
+    },
+    "defaulted_impedances": 0,
+    "loads_allocated": 0,
+    "loads_defaulted": 91,
+    "loads_measured": 0,
+    "model_id": "<volatile>",
+    "modified": false,
+    "region_code": "IEEE123",
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "stale_switches": 0,
+    "telemetry_ts": "<volatile>",
+    "voltage_bases_kv": [
+     4.16,
+     0.48
+    ]
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 91,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "load_feeder"
+ },
+ "e123.pf": {
+  "envelope": {
+   "data": {
+    "converged": true,
+    "iterations": 19,
+    "losses_kvar": 192.503,
+    "losses_kw": 96.066,
+    "max_v_pu": 1.04994,
+    "min_v_pu": 0.97918,
+    "overloaded_branches": [
+     {
+      "loading_pct": 157.9,
+      "mrid": "ba1e7908-764f-5dbf-942b-8611f7d27f31",
+      "name": "L115"
+     },
+     {
+      "loading_pct": 157.9,
+      "mrid": "6954331d-5da3-56af-b389-b4fad7daf008",
+      "name": "SW1"
+     },
+     {
+      "loading_pct": 153.3,
+      "mrid": "975f9ca7-60a0-5dcf-b81f-b82f66bf595f",
+      "name": "L3"
+     },
+     {
+      "loading_pct": 151.1,
+      "mrid": "95636f67-1316-54aa-9574-ad248fef0b5d",
+      "name": "L7"
+     },
+     {
+      "loading_pct": 139.5,
+      "mrid": "28335972-2503-5db7-a820-86f96d522811",
+      "name": "L10"
+     }
+    ],
+    "total_load_kw": 3615.275
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 91,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "run_power_flow"
+ },
+ "e123.reg": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Regulator",
+      "unit": null
+     },
+     {
+      "key": "tap_number",
+      "label": "Model tap",
+      "unit": null
+     },
+     {
+      "key": "measured_tap",
+      "label": "Measured tap",
+      "unit": null
+     },
+     {
+      "key": "delta_taps",
+      "label": "Difference",
+      "unit": null
+     },
+     {
+      "key": "vreg_v",
+      "label": "Set point",
+      "unit": "V"
+     },
+     {
+      "key": "band_v",
+      "label": "Band",
+      "unit": "V"
+     },
+     {
+      "key": "measured_stale",
+      "label": "Measurement stale",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 6,
+      "measured_ts": "<volatile>",
+      "mrid": "d5746b38-6896-5d98-a8dc-569204c708cc",
+      "name": "REG1A",
+      "tap_number": 6,
+      "vreg_v": 120.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 0,
+      "measured_ts": "<volatile>",
+      "mrid": "5d1885bf-b2e9-59a2-be5b-a5725d515568",
+      "name": "REG2A",
+      "tap_number": 0,
+      "vreg_v": 120.0,
+      "winding": 2
+     },
+     {
+      "band_v": 1.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 2,
+      "measured_ts": "<volatile>",
+      "mrid": "e7048d72-c2f3-5519-af64-d45e890f83da",
+      "name": "REG3A",
+      "tap_number": 2,
+      "vreg_v": 120.0,
+      "winding": 2
+     },
+     {
+      "band_v": 1.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 0,
+      "measured_ts": "<volatile>",
+      "mrid": "64df811a-2ceb-5e49-bfca-787e7efdfa30",
+      "name": "REG3C",
+      "tap_number": 0,
+      "vreg_v": 120.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 10,
+      "measured_ts": "<volatile>",
+      "mrid": "bfa3603c-9a99-5ae0-816a-f1618af4f421",
+      "name": "REG4A",
+      "tap_number": 10,
+      "vreg_v": 124.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 4,
+      "measured_ts": "<volatile>",
+      "mrid": "b87cbb08-fdef-5ba1-ab50-3f74c43f7267",
+      "name": "REG4B",
+      "tap_number": 4,
+      "vreg_v": 124.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 6,
+      "measured_ts": "<volatile>",
+      "mrid": "7316f3b0-1908-5044-9ac2-45870a61c98e",
+      "name": "REG4C",
+      "tap_number": 6,
+      "vreg_v": 124.0,
+      "winding": 2
+     }
+    ],
+    "summary": {
+     "differing": 0,
+     "regulators": 7,
+     "without_measurement": 0
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 91,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "regulator_status"
+ },
+ "e123.volt": {
+  "envelope": {
+   "data": {
+    "compliant": true,
+    "count": 0,
+    "violations": [],
+    "worst": null
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 133,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 91,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+    "root_name": "IEEE123 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "check_voltages"
+ },
+ "e13.bal": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Location",
+      "unit": null
+     },
+     {
+      "key": "kw_a",
+      "label": "Phase A",
+      "unit": "kW"
+     },
+     {
+      "key": "kw_b",
+      "label": "Phase B",
+      "unit": "kW"
+     },
+     {
+      "key": "kw_c",
+      "label": "Phase C",
+      "unit": "kW"
+     },
+     {
+      "key": "imbalance_pct",
+      "label": "Imbalance",
+      "unit": "%"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "Breaker",
+      "imbalance_pct": 13.87,
+      "kw_a": 1024.13,
+      "kw_b": 1242.22,
+      "kw_c": 1300.86,
+      "location": "feeder head",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head"
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "imbalance_pct": 75.8,
+      "kw_a": 488.26,
+      "kw_b": 68.33,
+      "kw_c": 290.63,
+      "location": "segment",
+      "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+      "name": "692675"
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "imbalance_pct": 44.33,
+      "kw_a": 1047.1,
+      "kw_b": 460.01,
+      "kw_c": 971.75,
+      "location": "segment",
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671"
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "imbalance_pct": 41.6,
+      "kw_a": 1067.27,
+      "kw_b": 524.05,
+      "kw_c": 1100.55,
+      "location": "segment",
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670"
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "imbalance_pct": 20.27,
+      "kw_a": 162.92,
+      "kw_b": 121.61,
+      "kw_c": 121.86,
+      "location": "segment",
+      "mrid": "5aee4453-2176-5bce-9686-beb646617ef6",
+      "name": "632633"
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "imbalance_pct": 18.18,
+      "kw_a": 1251.89,
+      "kw_b": 972.79,
+      "kw_c": 1342.18,
+      "location": "segment",
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632"
+     }
+    ],
+    "summary": {
+     "head_imbalance_pct": 13.87,
+     "three_phase_segments": 5
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "phase_balance"
+ },
+ "e13.cap": {
+  "envelope": {
+   "data": {
+    "binding_constraint": null,
+    "bus": "675",
+    "bus_mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+    "curve": [
+     {
+      "head_kw": 3046.4,
+      "kw": 500.0,
+      "max_loading_pct": 130.8,
+      "max_v_pu": 1.05608
+     },
+     {
+      "head_kw": 2531.7,
+      "kw": 1000.0,
+      "max_loading_pct": 114.4,
+      "max_v_pu": 1.0561
+     },
+     {
+      "head_kw": 2022.6,
+      "kw": 1500.0,
+      "max_loading_pct": 98.9,
+      "max_v_pu": 1.05613
+     },
+     {
+      "head_kw": 1519.1,
+      "kw": 2000.0,
+      "max_loading_pct": 84.8,
+      "max_v_pu": 1.05615
+     }
+    ],
+    "der_type": "pv",
+    "hosting_capacity_kw": 2000.0
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": [
+    "base case already peaks at 1.0560 pu; overvoltage counts only DER-driven rise",
+    "base case already loads a line to 148%; thermal counts only DER-driven increase",
+    "no constraint bound up to 2000 kW; hosting capacity is at least that"
+   ]
+  },
+  "mode": "strict",
+  "tool": "analyze_capacity"
+ },
+ "e13.cmp": {
+  "envelope": {
+   "data": {
+    "buses_changed": [
+     {
+      "baseline_v_pu": 1.04263,
+      "bus": "cn_4d257b97",
+      "delta_v_pu": -1.04263,
+      "modified_v_pu": 0.0,
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "B"
+     },
+     {
+      "baseline_v_pu": 1.04028,
+      "bus": "cn_fe1108c0",
+      "delta_v_pu": -1.04028,
+      "modified_v_pu": 0.0,
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692",
+      "phase": "B"
+     },
+     {
+      "baseline_v_pu": 0.9828,
+      "bus": "cn_fe1108c0",
+      "delta_v_pu": -0.9828,
+      "modified_v_pu": 0.0,
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692",
+      "phase": "A"
+     },
+     {
+      "baseline_v_pu": 0.97627,
+      "bus": "cn_4d257b97",
+      "delta_v_pu": -0.97627,
+      "modified_v_pu": 0.0,
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "A"
+     },
+     {
+      "baseline_v_pu": 0.96488,
+      "bus": "cn_fe1108c0",
+      "delta_v_pu": -0.96488,
+      "modified_v_pu": 0.0,
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692",
+      "phase": "C"
+     },
+     {
+      "baseline_v_pu": 0.96294,
+      "bus": "cn_4d257b97",
+      "delta_v_pu": -0.96294,
+      "modified_v_pu": 0.0,
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "C"
+     },
+     {
+      "baseline_v_pu": 0.96083,
+      "bus": "cn_12bdf34a",
+      "delta_v_pu": 0.04072,
+      "modified_v_pu": 1.00155,
+      "mrid": "12bdf34a-6e8f-5b52-ad08-6c5dfdcde429",
+      "name": "611",
+      "phase": "C"
+     },
+     {
+      "baseline_v_pu": 0.96285,
+      "bus": "cn_ff03dc80",
+      "delta_v_pu": 0.04066,
+      "modified_v_pu": 1.00351,
+      "mrid": "ff03dc80-dec6-5187-aa33-1528320ab6c4",
+      "name": "684",
+      "phase": "C"
+     },
+     {
+      "baseline_v_pu": 0.96488,
+      "bus": "cn_52904ecf",
+      "delta_v_pu": 0.04065,
+      "modified_v_pu": 1.00552,
+      "mrid": "52904ecf-c1e7-5b01-86a6-4389b698e396",
+      "name": "680",
+      "phase": "C"
+     },
+     {
+      "baseline_v_pu": 0.96488,
+      "bus": "cn_d20ccdc1",
+      "delta_v_pu": 0.04065,
+      "modified_v_pu": 1.00552,
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "C"
+     }
+    ],
+    "columns": [
+     {
+      "key": "label",
+      "label": "Metric",
+      "unit": null
+     },
+     {
+      "key": "unit",
+      "label": "Unit",
+      "unit": null
+     },
+     {
+      "key": "baseline",
+      "label": "Baseline",
+      "unit": null
+     },
+     {
+      "key": "modified",
+      "label": "Modified",
+      "unit": null
+     },
+     {
+      "key": "delta",
+      "label": "Change",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "baseline": true,
+      "delta": null,
+      "label": "Converged",
+      "metric": "converged",
+      "modified": true,
+      "unit": null
+     },
+     {
+      "baseline": 0.96083,
+      "delta": 0.03137,
+      "label": "Minimum voltage",
+      "metric": "min_v_pu",
+      "modified": 0.9922,
+      "unit": "pu"
+     },
+     {
+      "baseline": 1.05605,
+      "delta": 6e-05,
+      "label": "Maximum voltage",
+      "metric": "max_v_pu",
+      "modified": 1.05611,
+      "unit": "pu"
+     },
+     {
+      "baseline": 112.405,
+      "delta": -55.839,
+      "label": "Losses",
+      "metric": "losses_kw",
+      "modified": 56.566,
+      "unit": "kW"
+     },
+     {
+      "baseline": 327.902,
+      "delta": -166.877,
+      "label": "Losses",
+      "metric": "losses_kvar",
+      "modified": 161.025,
+      "unit": "kvar"
+     },
+     {
+      "baseline": 3567.212,
+      "delta": -1052.785,
+      "label": "Load",
+      "metric": "total_load_kw",
+      "modified": 2514.427,
+      "unit": "kW"
+     },
+     {
+      "baseline": 147.9,
+      "delta": -42.8,
+      "label": "Maximum line loading",
+      "metric": "max_loading_pct",
+      "modified": 105.1,
+      "unit": "%"
+     },
+     {
+      "baseline": 3,
+      "delta": -2,
+      "label": "Lines above 100%",
+      "metric": "overloaded_lines",
+      "modified": 1,
+      "unit": null
+     },
+     {
+      "baseline": 2,
+      "delta": -1,
+      "label": "Bus-phases outside 0.95-1.05 pu",
+      "metric": "voltage_violations",
+      "modified": 1,
+      "unit": null
+     }
+    ],
+    "summary": {
+     "baseline": "planning",
+     "buses_compared": 44,
+     "modified": "planning + 1 actions"
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "compare_cases"
+ },
+ "e13.ctl": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Device",
+      "unit": null
+     },
+     {
+      "key": "kind",
+      "label": "Action",
+      "unit": null
+     },
+     {
+      "key": "value",
+      "label": "Value",
+      "unit": null
+     },
+     {
+      "key": "applied",
+      "label": "Applied",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "applied": true,
+      "cim_class": "LinearShuntCompensator",
+      "kind": "cap",
+      "mrid": "8ccc7791-1aa2-503b-9bd3-8ad3f89fe99a",
+      "name": "CAP1",
+      "value": 0.0
+     }
+    ],
+    "summary": {
+     "control_mode": "off",
+     "converged": true,
+     "iterations": 3,
+     "losses_kw": 128.364,
+     "max_v_pu": 1.05599,
+     "min_v_pu": 0.94472,
+     "modified": true,
+     "total_load_kw": 3566.459
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": true,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": [
+    "regulator and capacitor controls frozen (control_mode=off) after a manual tap or capacitor action",
+    "in-memory circuit only; the CIM model and switch.open are unchanged"
+   ]
+  },
+  "mode": "strict",
+  "tool": "set_control"
+ },
+ "e13.fault3": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Location",
+      "unit": null
+     },
+     {
+      "key": "kind",
+      "label": "Quantity",
+      "unit": null
+     },
+     {
+      "key": "phase",
+      "label": "Phase",
+      "unit": null
+     },
+     {
+      "key": "current_a",
+      "label": "Current",
+      "unit": "A"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5691.3,
+      "kind": "bolted_isc",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5556.9,
+      "kind": "bolted_isc",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 4808.5,
+      "kind": "bolted_isc",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "C"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5704.9,
+      "kind": "fault_current",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5551.5,
+      "kind": "fault_current",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 4821.3,
+      "kind": "fault_current",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "C"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 226.7,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "A"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 190.4,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "B"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 199.9,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "C"
+     }
+    ],
+    "summary": {
+     "bus": "671",
+     "bus_mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+     "fault_type": "3ph",
+     "impedance_ohm": 0.0,
+     "max_fault_current_a": 5704.9,
+     "protective_devices": [
+      "IEEE13 Head"
+     ]
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "fault_study"
+ },
+ "e13.faultslg": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Location",
+      "unit": null
+     },
+     {
+      "key": "kind",
+      "label": "Quantity",
+      "unit": null
+     },
+     {
+      "key": "phase",
+      "label": "Phase",
+      "unit": null
+     },
+     {
+      "key": "current_a",
+      "label": "Current",
+      "unit": "A"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5011.9,
+      "kind": "bolted_isc",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 5019.4,
+      "kind": "bolted_isc",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 4304.6,
+      "kind": "bolted_isc",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "C"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 939.1,
+      "kind": "fault_current",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "A"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 35.9,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "A"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 19.5,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "B"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 39.3,
+      "kind": "through_current",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "phase": "C"
+     }
+    ],
+    "summary": {
+     "bus": "675",
+     "bus_mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+     "fault_type": "slg",
+     "impedance_ohm": 2.0,
+     "max_fault_current_a": 939.1,
+     "protective_devices": [
+      "IEEE13 Head"
+     ]
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "fault_study"
+ },
+ "e13.load": {
+  "envelope": {
+   "data": {
+    "allocation_ratio": null,
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "counts": {
+     "ACLineSegment": 11,
+     "Breaker": 1,
+     "EnergyConsumer": 15,
+     "LinearShuntCompensator": 2,
+     "LoadBreakSwitch": 1,
+     "PowerTransformer": 5
+    },
+    "defaulted_impedances": 0,
+    "loads_allocated": 0,
+    "loads_defaulted": 15,
+    "loads_measured": 0,
+    "model_id": "<volatile>",
+    "modified": false,
+    "region_code": "IEEE13",
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "stale_switches": 0,
+    "telemetry_ts": "<volatile>",
+    "voltage_bases_kv": [
+     115.0,
+     4.16,
+     0.48
+    ]
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "load_feeder"
+ },
+ "e13.load_pct": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Line",
+      "unit": null
+     },
+     {
+      "key": "cim_class",
+      "label": "Class",
+      "unit": null
+     },
+     {
+      "key": "loading_pct",
+      "label": "Loading",
+      "unit": "%"
+     },
+     {
+      "key": "amps",
+      "label": "Current",
+      "unit": "A"
+     },
+     {
+      "key": "normamps",
+      "label": "Rating",
+      "unit": "A"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "amps": 591.8,
+      "cim_class": "ACLineSegment",
+      "loading_pct": 147.9,
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632",
+      "normamps": 400.0
+     },
+     {
+      "amps": 481.9,
+      "cim_class": "ACLineSegment",
+      "loading_pct": 120.5,
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670",
+      "normamps": 400.0
+     },
+     {
+      "amps": 473.8,
+      "cim_class": "ACLineSegment",
+      "loading_pct": 118.4,
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671",
+      "normamps": 400.0
+     },
+     {
+      "amps": 230.9,
+      "cim_class": "LoadBreakSwitch",
+      "loading_pct": 57.7,
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692",
+      "normamps": 400.0
+     },
+     {
+      "amps": 206.9,
+      "cim_class": "ACLineSegment",
+      "loading_pct": 51.7,
+      "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+      "name": "692675",
+      "normamps": 400.0
+     }
+    ],
+    "summary": {
+     "lines": 5,
+     "max_loading_pct": 147.9,
+     "threshold_pct": 50.0
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "line_loading"
+ },
+ "e13.loss": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Segment",
+      "unit": null
+     },
+     {
+      "key": "losses_kw",
+      "label": "Losses",
+      "unit": "kW"
+     },
+     {
+      "key": "losses_kvar",
+      "label": "Losses",
+      "unit": "kvar"
+     },
+     {
+      "key": "loading_pct",
+      "label": "Loading",
+      "unit": "%"
+     },
+     {
+      "key": "length_m",
+      "label": "Length",
+      "unit": "m"
+     },
+     {
+      "key": "losses_kw_per_km",
+      "label": "Losses per km",
+      "unit": "kW/km"
+     },
+     {
+      "key": "share_pct",
+      "label": "Share of feeder",
+      "unit": "%"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "ACLineSegment",
+      "length_m": 609.6,
+      "loading_pct": 147.9,
+      "losses_kvar": 196.01,
+      "losses_kw": 60.736,
+      "losses_kw_per_km": 99.632,
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632",
+      "share_pct": 54.03
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "length_m": 406.3,
+      "loading_pct": 118.4,
+      "losses_kvar": 72.332,
+      "losses_kw": 22.728,
+      "losses_kw_per_km": 55.939,
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671",
+      "share_pct": 20.22
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "length_m": 203.3,
+      "loading_pct": 120.5,
+      "losses_kvar": 41.493,
+      "losses_kw": 12.99,
+      "losses_kw_per_km": 63.896,
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670",
+      "share_pct": 11.56
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "length_m": 152.4,
+      "loading_pct": 51.7,
+      "losses_kvar": 2.419,
+      "losses_kw": 4.163,
+      "losses_kw_per_km": 27.315,
+      "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+      "name": "692675",
+      "share_pct": 3.7
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "length_m": 152.4,
+      "loading_pct": 35.8,
+      "losses_kvar": 2.401,
+      "losses_kw": 2.767,
+      "losses_kw_per_km": 18.158,
+      "mrid": "096c21ed-6f06-5049-bd4f-31c3cc81d204",
+      "name": "632645",
+      "share_pct": 2.46
+     }
+    ],
+    "summary": {
+     "feeder_losses_kw": 112.405,
+     "segment_losses_kw": 106.498,
+     "segments": 11,
+     "top_n_share_pct": 91.97
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "losses_by_segment"
+ },
+ "e13.opt": {
+  "envelope": {
+   "data": {
+    "base_losses_kw": 112.389,
+    "base_min_v_pu": 0.96085,
+    "candidates": 11,
+    "capacity_kw": 300.0,
+    "der_type": "pv",
+    "objective": "losses",
+    "ranked": [
+     {
+      "bus": "cn_4d257b97",
+      "losses_kw": 96.079,
+      "max_v_pu": 1.05607,
+      "min_v_pu": 0.96514,
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675"
+     },
+     {
+      "bus": "cn_d20ccdc1",
+      "losses_kw": 97.404,
+      "max_v_pu": 1.05607,
+      "min_v_pu": 0.96507,
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671"
+     },
+     {
+      "bus": "cn_fe1108c0",
+      "losses_kw": 97.404,
+      "max_v_pu": 1.05607,
+      "min_v_pu": 0.96507,
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692"
+     },
+     {
+      "bus": "cn_52904ecf",
+      "losses_kw": 97.612,
+      "max_v_pu": 1.05607,
+      "min_v_pu": 0.96504,
+      "mrid": "52904ecf-c1e7-5b01-86a6-4389b698e396",
+      "name": "680"
+     },
+     {
+      "bus": "cn_2099b593",
+      "losses_kw": 99.972,
+      "max_v_pu": 1.05606,
+      "min_v_pu": 0.96282,
+      "mrid": "2099b593-e9af-5c5d-b1d6-3d35deed316a",
+      "name": "634"
+     },
+     {
+      "bus": "cn_8fe0f62a",
+      "losses_kw": 101.779,
+      "max_v_pu": 1.05606,
+      "min_v_pu": 0.96347,
+      "mrid": "8fe0f62a-b72b-59dc-8e9d-ba8d4ec788f1",
+      "name": "670"
+     },
+     {
+      "bus": "cn_ddb2774f",
+      "losses_kw": 103.549,
+      "max_v_pu": 1.05606,
+      "min_v_pu": 0.96272,
+      "mrid": "ddb2774f-814f-50de-b2a3-5d2db8506c37",
+      "name": "633"
+     },
+     {
+      "bus": "cn_43c094db",
+      "losses_kw": 104.067,
+      "max_v_pu": 1.05606,
+      "min_v_pu": 0.96271,
+      "mrid": "43c094db-7d80-5b18-b13c-3e8afb566d2f",
+      "name": "632"
+     },
+     {
+      "bus": "cn_0e3ba02e",
+      "losses_kw": 112.342,
+      "max_v_pu": 1.05606,
+      "min_v_pu": 0.96086,
+      "mrid": "0e3ba02e-8361-59d4-be41-a08e4541065c",
+      "name": "rg60"
+     },
+     {
+      "bus": "cn_ed86be56",
+      "losses_kw": 112.384,
+      "max_v_pu": 1.05605,
+      "min_v_pu": 0.96085,
+      "mrid": "ed86be56-e904-5843-9a7f-363e3a3b765a",
+      "name": "650"
+     },
+     {
+      "bus": "cn_2bac0c03",
+      "losses_kw": 112.388,
+      "max_v_pu": 1.05605,
+      "min_v_pu": 0.96085,
+      "mrid": "2bac0c03-e7e9-5b90-8793-82011f1c3a51",
+      "name": "sourcebus"
+     }
+    ],
+    "recommended": {
+     "bus": "cn_4d257b97",
+     "losses_kw": 96.079,
+     "max_v_pu": 1.05607,
+     "min_v_pu": 0.96514,
+     "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+     "name": "675"
+    }
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": [
+    "recommended placement peaks at 1.0561 pu"
+   ]
+  },
+  "mode": "strict",
+  "tool": "optimize_der"
+ },
+ "e13.pf": {
+  "envelope": {
+   "data": {
+    "converged": true,
+    "iterations": 11,
+    "losses_kvar": 327.902,
+    "losses_kw": 112.405,
+    "max_v_pu": 1.05605,
+    "min_v_pu": 0.96083,
+    "overloaded_branches": [
+     {
+      "loading_pct": 147.9,
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632"
+     },
+     {
+      "loading_pct": 120.5,
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670"
+     },
+     {
+      "loading_pct": 118.4,
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671"
+     }
+    ],
+    "total_load_kw": 3567.212
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "run_power_flow"
+ },
+ "e13.reg": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Regulator",
+      "unit": null
+     },
+     {
+      "key": "tap_number",
+      "label": "Model tap",
+      "unit": null
+     },
+     {
+      "key": "measured_tap",
+      "label": "Measured tap",
+      "unit": null
+     },
+     {
+      "key": "delta_taps",
+      "label": "Difference",
+      "unit": null
+     },
+     {
+      "key": "vreg_v",
+      "label": "Set point",
+      "unit": "V"
+     },
+     {
+      "key": "band_v",
+      "label": "Band",
+      "unit": "V"
+     },
+     {
+      "key": "measured_stale",
+      "label": "Measurement stale",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 9,
+      "measured_ts": "<volatile>",
+      "mrid": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "name": "REG1",
+      "tap_number": 9,
+      "vreg_v": 122.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 6,
+      "measured_ts": "<volatile>",
+      "mrid": "78a654f0-6dff-532b-ab02-3a9517209047",
+      "name": "REG2",
+      "tap_number": 6,
+      "vreg_v": 122.0,
+      "winding": 2
+     },
+     {
+      "band_v": 2.0,
+      "cim_class": "PowerTransformer",
+      "delta_taps": 0,
+      "measured_stale": false,
+      "measured_tap": 9,
+      "measured_ts": "<volatile>",
+      "mrid": "7887315d-8066-54bf-875d-85220db5abdc",
+      "name": "REG3",
+      "tap_number": 9,
+      "vreg_v": 122.0,
+      "winding": 2
+     }
+    ],
+    "summary": {
+     "differing": 0,
+     "regulators": 3,
+     "without_measurement": 0
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "regulator_status"
+ },
+ "e13.ts": {
+  "envelope": {
+   "data": "NoneType",
+   "errors": {
+    "item": {
+     "code": "str",
+     "message": "str"
+    },
+    "list": true
+   },
+   "meta": {
+    "duration_ms": "str",
+    "engine": "str",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": {
+    "buses": "int",
+    "case_kind": "str",
+    "cim_updated_at": "str",
+    "loads": "int",
+    "loads_measured": "int",
+    "modified": "bool",
+    "root_mrid": "str",
+    "root_name": "str",
+    "telemetry_ts": "str"
+   },
+   "success": false,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "run_timeseries"
+ },
+ "e13.viz": {
+  "envelope": {
+   "data": {
+    "caption": "str",
+    "image_png_base64": "str",
+    "plot": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "str",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": {
+    "buses": "int",
+    "case_kind": "str",
+    "cim_updated_at": "str",
+    "loads": "int",
+    "loads_measured": "int",
+    "modified": "bool",
+    "root_mrid": "str",
+    "root_name": "str",
+    "telemetry_ts": "str"
+   },
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "create_visualization"
+ },
+ "e13.volt": {
+  "envelope": {
+   "data": {
+    "compliant": false,
+    "count": 14,
+    "violations": [
+     {
+      "bus": "cn_0e3ba02e",
+      "kind": "over",
+      "mrid": "0e3ba02e-8361-59d4-be41-a08e4541065c",
+      "name": "rg60",
+      "phase": "C",
+      "v_pu": 1.05605
+     },
+     {
+      "bus": "cn_0e3ba02e",
+      "kind": "over",
+      "mrid": "0e3ba02e-8361-59d4-be41-a08e4541065c",
+      "name": "rg60",
+      "phase": "A",
+      "v_pu": 1.05603
+     },
+     {
+      "bus": "cn_4d257b97",
+      "kind": "over",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "B",
+      "v_pu": 1.04263
+     },
+     {
+      "bus": "cn_d20ccdc1",
+      "kind": "over",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "B",
+      "v_pu": 1.04028
+     },
+     {
+      "bus": "cn_52904ecf",
+      "kind": "over",
+      "mrid": "52904ecf-c1e7-5b01-86a6-4389b698e396",
+      "name": "680",
+      "phase": "B",
+      "v_pu": 1.04028
+     },
+     {
+      "bus": "cn_fe1108c0",
+      "kind": "over",
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692",
+      "phase": "B",
+      "v_pu": 1.04028
+     },
+     {
+      "bus": "cn_12bdf34a",
+      "kind": "under",
+      "mrid": "12bdf34a-6e8f-5b52-ad08-6c5dfdcde429",
+      "name": "611",
+      "phase": "C",
+      "v_pu": 0.96083
+     },
+     {
+      "bus": "cn_0e3ba02e",
+      "kind": "over",
+      "mrid": "0e3ba02e-8361-59d4-be41-a08e4541065c",
+      "name": "rg60",
+      "phase": "B",
+      "v_pu": 1.03739
+     },
+     {
+      "bus": "cn_ff03dc80",
+      "kind": "under",
+      "mrid": "ff03dc80-dec6-5187-aa33-1528320ab6c4",
+      "name": "684",
+      "phase": "C",
+      "v_pu": 0.96285
+     },
+     {
+      "bus": "cn_4d257b97",
+      "kind": "under",
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "phase": "C",
+      "v_pu": 0.96294
+     },
+     {
+      "bus": "cn_d20ccdc1",
+      "kind": "under",
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "phase": "C",
+      "v_pu": 0.96488
+     },
+     {
+      "bus": "cn_52904ecf",
+      "kind": "under",
+      "mrid": "52904ecf-c1e7-5b01-86a6-4389b698e396",
+      "name": "680",
+      "phase": "C",
+      "v_pu": 0.96488
+     },
+     {
+      "bus": "cn_fe1108c0",
+      "kind": "under",
+      "mrid": "fe1108c0-b0db-5a27-b73b-ba64bfcbe73d",
+      "name": "692",
+      "phase": "C",
+      "v_pu": 0.96488
+     },
+     {
+      "bus": "cn_8fe0f62a",
+      "kind": "over",
+      "mrid": "8fe0f62a-b72b-59dc-8e9d-ba8d4ec788f1",
+      "name": "670",
+      "phase": "B",
+      "v_pu": 1.03187
+     }
+    ],
+    "worst": {
+     "bus": "cn_0e3ba02e",
+     "kind": "over",
+     "mrid": "0e3ba02e-8361-59d4-be41-a08e4541065c",
+     "name": "rg60",
+     "phase": "C",
+     "v_pu": 1.05605
+    }
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 17,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 15,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+    "root_name": "IEEE13 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "check_voltages"
+ },
+ "e34.fault": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Location",
+      "unit": null
+     },
+     {
+      "key": "kind",
+      "label": "Quantity",
+      "unit": null
+     },
+     {
+      "key": "phase",
+      "label": "Phase",
+      "unit": null
+     },
+     {
+      "key": "current_a",
+      "label": "Current",
+      "unit": "A"
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 444.0,
+      "kind": "bolted_isc",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 461.1,
+      "kind": "bolted_isc",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 433.2,
+      "kind": "bolted_isc",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "C"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 447.6,
+      "kind": "fault_current",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "A"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 464.2,
+      "kind": "fault_current",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "B"
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "current_a": 437.3,
+      "kind": "fault_current",
+      "mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+      "name": "890",
+      "phase": "C"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 40.1,
+      "kind": "through_current",
+      "mrid": "378451c2-afdb-524f-a587-9808c081df60",
+      "name": "IEEE34 Head",
+      "phase": "A"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 35.8,
+      "kind": "through_current",
+      "mrid": "378451c2-afdb-524f-a587-9808c081df60",
+      "name": "IEEE34 Head",
+      "phase": "B"
+     },
+     {
+      "cim_class": "Breaker",
+      "current_a": 37.8,
+      "kind": "through_current",
+      "mrid": "378451c2-afdb-524f-a587-9808c081df60",
+      "name": "IEEE34 Head",
+      "phase": "C"
+     }
+    ],
+    "summary": {
+     "bus": "890",
+     "bus_mrid": "4e77f8ce-6eb9-521e-a353-3ed960b2f262",
+     "fault_type": "3ph",
+     "impedance_ohm": 0.0,
+     "max_fault_current_a": 464.2,
+     "protective_devices": [
+      "IEEE34 Head"
+     ]
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 38,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 68,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "378451c2-afdb-524f-a587-9808c081df60",
+    "root_name": "IEEE34 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "fault_study"
+ },
+ "e34.load": {
+  "envelope": {
+   "data": {
+    "allocation_ratio": null,
+    "buses": 38,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "counts": {
+     "ACLineSegment": 32,
+     "Breaker": 1,
+     "EnergyConsumer": 68,
+     "LinearShuntCompensator": 2,
+     "PowerTransformer": 8
+    },
+    "defaulted_impedances": 0,
+    "loads_allocated": 0,
+    "loads_defaulted": 68,
+    "loads_measured": 0,
+    "model_id": "<volatile>",
+    "modified": false,
+    "region_code": "IEEE34",
+    "root_mrid": "378451c2-afdb-524f-a587-9808c081df60",
+    "root_name": "IEEE34 Head",
+    "stale_switches": 0,
+    "telemetry_ts": "<volatile>",
+    "voltage_bases_kv": [
+     69.0,
+     24.9,
+     4.16
+    ]
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 38,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 68,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "378451c2-afdb-524f-a587-9808c081df60",
+    "root_name": "IEEE34 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "load_feeder"
+ },
+ "e34.pf": {
+  "envelope": {
+   "data": {
+    "converged": true,
+    "iterations": 25,
+    "losses_kvar": 36.072,
+    "losses_kw": 273.507,
+    "max_v_pu": 1.05,
+    "min_v_pu": 0.9231,
+    "overloaded_branches": [],
+    "total_load_kw": 2047.039
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": "dss_python 0.15.7",
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": {
+    "buses": 38,
+    "case_kind": "planning",
+    "cim_updated_at": "<volatile>",
+    "loads": 68,
+    "loads_measured": 0,
+    "modified": false,
+    "root_mrid": "378451c2-afdb-524f-a587-9808c081df60",
+    "root_name": "IEEE34 Head",
+    "telemetry_ts": "<volatile>"
+   },
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "run_power_flow"
+ },
+ "s.area": {
+  "envelope": {
+   "data": {
+    "bbox": "NoneType",
+    "features": {
+     "item": null,
+     "list": false
+    },
+    "resource": "NoneType",
+    "summary": {
+     "area_id": "str",
+     "case": "str",
+     "customers": "int",
+     "feeders": {
+      "item": null,
+      "list": false
+     },
+     "km": "float",
+     "segments": "int",
+     "segments_without_feeder": "int"
+    },
+    "truncated": "bool",
+    "type": "str",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "affected_by_area"
+ },
+ "s.conn": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "kind",
+      "label": "Finding",
+      "unit": null
+     },
+     {
+      "key": "severity",
+      "label": "Severity",
+      "unit": null
+     },
+     {
+      "key": "scope",
+      "label": "Scope",
+      "unit": null
+     },
+     {
+      "key": "count",
+      "label": "Count",
+      "unit": null
+     },
+     {
+      "key": "names",
+      "label": "Examples",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "count": 0,
+      "kind": "island",
+      "mrids": [],
+      "names": [],
+      "scope": "region",
+      "severity": "error"
+     },
+     {
+      "count": 0,
+      "kind": "orphan_terminal",
+      "mrids": [],
+      "names": [],
+      "scope": "region",
+      "severity": "error"
+     },
+     {
+      "count": 7,
+      "kind": "dangling_node",
+      "mrids": [
+       "e4b7668b-6432-54d3-995b-603a40b23ded",
+       "baf55ef8-77fb-5d57-a45e-a76791ac1d09",
+       "067272ff-6699-5b05-83ae-d04ab39e341b",
+       "2f9298c6-9081-5069-9d90-11c93ee403ab",
+       "ff4f2389-5ab2-5ab3-b167-80185409ff4c",
+       "2a87a3e9-4ac1-542f-af80-615064ae6065",
+       "7297941b-892a-5760-a5d0-e0ca7e627225"
+      ],
+      "names": [
+       "150 (source)",
+       "250",
+       "300",
+       "300_open",
+       "450",
+       "610",
+       "94_open"
+      ],
+      "scope": "feeder",
+      "severity": "info"
+     },
+     {
+      "count": 0,
+      "kind": "switch_without_state_time",
+      "mrids": [],
+      "names": [],
+      "scope": "feeder",
+      "severity": "warning"
+     },
+     {
+      "count": 0,
+      "kind": "segment_without_length",
+      "mrids": [],
+      "names": [],
+      "scope": "feeder",
+      "severity": "warning"
+     },
+     {
+      "count": 0,
+      "kind": "deenergised_by_open_switch",
+      "mrids": [],
+      "names": [],
+      "scope": "feeder",
+      "severity": "warning"
+     }
+    ],
+    "summary": {
+     "equipment_in_feeder": 229,
+     "feeder_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+     "feeder_name": "IEEE123 Head",
+     "findings": 1,
+     "islands": 0
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "connectivity_report"
+ },
+ "s.describe": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "unit": null
+     },
+     {
+      "key": "cim_class",
+      "label": "Class",
+      "unit": null
+     },
+     {
+      "key": "feeder_name",
+      "label": "Feeder",
+      "unit": null
+     },
+     {
+      "key": "substation_name",
+      "label": "Substation",
+      "unit": null
+     },
+     {
+      "key": "nominal_kv",
+      "label": "Nominal",
+      "unit": "kV"
+     },
+     {
+      "key": "in_service",
+      "label": "In service",
+      "unit": null
+     }
+    ],
+    "container": {
+     "line": null,
+     "substation": {
+      "mrid": "6d536087-5265-52ef-a2e8-32454fe80ed4",
+      "name": "IEEE13 Substation"
+     },
+     "voltage_level": {
+      "mrid": "030f25d9-5896-5777-b752-98086273dcfe",
+      "name": "IEEE13 115 kV"
+     }
+    },
+    "ends": [],
+    "location": {
+     "geometry": {
+      "coordinates": [
+       -117.1978626,
+       32.8036186
+      ],
+      "type": "Point"
+     },
+     "mrid": "f39bd330-bf66-5b48-8b96-d1c6cc8da42c",
+     "name": "IEEE13 Head"
+    },
+    "measurement_columns": [
+     {
+      "key": "equipment_name",
+      "label": "Equipment",
+      "unit": null
+     },
+     {
+      "key": "name",
+      "label": "Measurement",
+      "unit": null
+     },
+     {
+      "key": "measurement_type",
+      "label": "Type",
+      "unit": null
+     },
+     {
+      "key": "phases",
+      "label": "Phases",
+      "unit": null
+     },
+     {
+      "key": "value",
+      "label": "Value",
+      "unit": null
+     },
+     {
+      "key": "unit",
+      "label": "Unit",
+      "unit": null
+     },
+     {
+      "key": "quality_flags",
+      "label": "Quality",
+      "unit": null
+     },
+     {
+      "key": "source_name",
+      "label": "Source",
+      "unit": null
+     },
+     {
+      "key": "ts",
+      "label": "Time",
+      "unit": null
+     },
+     {
+      "key": "age_s",
+      "label": "Age",
+      "unit": "s"
+     },
+     {
+      "key": "stale",
+      "label": "Stale",
+      "unit": null
+     }
+    ],
+    "measurements": [
+     {
+      "age_s": 0.8,
+      "cim_class": "Analog",
+      "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "equipment_name": "IEEE13 Head",
+      "measurement_type": "LineToLineVoltage",
+      "mrid": "7ca83a80-a5b2-55d1-8e5d-083da3c59bbe",
+      "name": "IEEE13_HEAD_V",
+      "phases": "ABC",
+      "quality": 0,
+      "quality_flags": [],
+      "source": 4,
+      "source_name": "Estimator",
+      "stale": false,
+      "tag": "IEEE13_HEAD_V",
+      "ts": "<volatile>",
+      "unit": "kV",
+      "value": 114.9968
+     },
+     {
+      "age_s": 0.8,
+      "cim_class": "Discrete",
+      "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "equipment_name": "IEEE13 Head",
+      "measurement_type": "SwitchPosition",
+      "mrid": "3d17560f-8bc8-5c1b-96a7-e3ca9ae7a652",
+      "name": "IEEE13_HEAD_POS",
+      "phases": "ABC",
+      "quality": 0,
+      "quality_flags": [],
+      "source": 4,
+      "source_name": "Estimator",
+      "stale": false,
+      "tag": "IEEE13_HEAD_POS",
+      "ts": "<volatile>",
+      "unit": "",
+      "value": 1.0
+     },
+     {
+      "age_s": 0.8,
+      "cim_class": "Analog",
+      "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "equipment_name": "IEEE13 Head",
+      "measurement_type": "ThreePhaseActivePower",
+      "mrid": "bf231613-5390-5b32-af6b-d53810a7fe58",
+      "name": "IEEE13_HEAD_P",
+      "phases": "ABC",
+      "quality": 0,
+      "quality_flags": [],
+      "source": 4,
+      "source_name": "Estimator",
+      "stale": false,
+      "tag": "IEEE13_HEAD_P",
+      "ts": "<volatile>",
+      "unit": "kW",
+      "value": 3567.0538
+     },
+     {
+      "age_s": 0.8,
+      "cim_class": "Analog",
+      "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "equipment_name": "IEEE13 Head",
+      "measurement_type": "ThreePhaseReactivePower",
+      "mrid": "7f34a2fd-b39c-5308-91aa-c326747c5bbb",
+      "name": "IEEE13_HEAD_Q",
+      "phases": "ABC",
+      "quality": 0,
+      "quality_flags": [],
+      "source": 4,
+      "source_name": "Estimator",
+      "stale": false,
+      "tag": "IEEE13_HEAD_Q",
+      "ts": "<volatile>",
+      "unit": "kVAr",
+      "value": 1736.4395
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "attrs": {
+       "source": {
+        "angle": 30.0,
+        "basekv": 115.0,
+        "pu": 1.0001,
+        "r0": 0.179603583012336,
+        "r1": 0.160376682055275,
+        "x0": 0.538810749037007,
+        "x1": 0.641506728221101
+       }
+      },
+      "cim_class": "Breaker",
+      "description": "IEEE13 breaker head",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:breaker:head",
+      "in_service": true,
+      "line_name": null,
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "nominal_kv": 115.0,
+      "normal_open": false,
+      "open": false,
+      "open_ts": "<volatile>",
+      "rated_current": null,
+      "region_code": "IEEE13",
+      "substation_name": "IEEE13 Substation",
+      "updated_at": "<volatile>",
+      "valid_from": "<volatile>",
+      "valid_to": null,
+      "voltage_level_name": "IEEE13 115 kV"
+     }
+    ],
+    "summary": {
+     "measurements": 4,
+     "stale_measurements": 0,
+     "terminals": 2
+    },
+    "terminals": [
+     {
+      "connectivity_node": {
+       "mrid": "f34ef444-fd93-5108-81e2-12edf9a3338b",
+       "name": "sourcebus (source)"
+      },
+      "mrid": "da4db315-6bf8-5767-b8f4-b71222efe315",
+      "other_devices": [],
+      "phases": "ABC",
+      "sequence_number": 1
+     },
+     {
+      "connectivity_node": {
+       "mrid": "2bac0c03-e7e9-5b90-8793-82011f1c3a51",
+       "name": "sourcebus"
+      },
+      "mrid": "6d236973-801a-5715-bf3a-c82ba5e63ce0",
+      "other_devices": [
+       {
+        "cim_class": "PowerTransformer",
+        "mrid": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+        "name": "SUB"
+       }
+      ],
+      "phases": "ABC",
+      "sequence_number": 2
+     }
+    ],
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "describe_equipment"
+ },
+ "s.down": {
+  "envelope": {
+   "data": {
+    "edges": [
+     {
+      "from": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "to": "2a34ab28-bea5-5fe2-a561-f343d8d304fd"
+     },
+     {
+      "from": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "to": "78a654f0-6dff-532b-ab02-3a9517209047"
+     },
+     {
+      "from": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "to": "7887315d-8066-54bf-875d-85220db5abdc"
+     },
+     {
+      "from": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "to": "c4b70a09-da9b-5488-9b25-049933e324a7"
+     },
+     {
+      "from": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "to": "ac44300b-5055-5fd3-9c60-005f801a201f"
+     },
+     {
+      "from": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "to": "f794153c-993f-5a5a-a4d1-704c692bc1ad"
+     }
+    ],
+    "nodes": [
+     {
+      "cim_class": "PowerTransformer",
+      "customers_downstream": 15,
+      "depth": 1,
+      "equipment_kind": "power_transformer",
+      "km_downstream": 2.499,
+      "km_from_root": 0.001,
+      "kw_nameplate_downstream": 3466.0,
+      "mrid": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "name": "SUB",
+      "nominal_kv": 115.0,
+      "open": null,
+      "parent": "c990acfa-4c84-5788-be92-53b20464fbd8"
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "customers_downstream": 0,
+      "depth": 2,
+      "equipment_kind": "regulator",
+      "kind": "loop",
+      "km_downstream": 0.0,
+      "km_from_root": 0.001,
+      "kw_nameplate_downstream": 0.0,
+      "mrid": "78a654f0-6dff-532b-ab02-3a9517209047",
+      "name": "REG2",
+      "nominal_kv": 4.16,
+      "open": null,
+      "parent": "2a34ab28-bea5-5fe2-a561-f343d8d304fd"
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "customers_downstream": 0,
+      "depth": 2,
+      "equipment_kind": "regulator",
+      "kind": "loop",
+      "km_downstream": 0.0,
+      "km_from_root": 0.001,
+      "kw_nameplate_downstream": 0.0,
+      "mrid": "7887315d-8066-54bf-875d-85220db5abdc",
+      "name": "REG3",
+      "nominal_kv": 4.16,
+      "open": null,
+      "parent": "2a34ab28-bea5-5fe2-a561-f343d8d304fd"
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "customers_downstream": 15,
+      "depth": 2,
+      "equipment_kind": "regulator",
+      "km_downstream": 2.499,
+      "km_from_root": 0.002,
+      "kw_nameplate_downstream": 3466.0,
+      "mrid": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "name": "REG1",
+      "nominal_kv": 4.16,
+      "open": null,
+      "parent": "2a34ab28-bea5-5fe2-a561-f343d8d304fd"
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "customers_downstream": 3,
+      "depth": 3,
+      "equipment_kind": "service_transformer",
+      "km_downstream": 0.0,
+      "km_from_root": 0.765,
+      "kw_nameplate_downstream": 400.0,
+      "mrid": "ac44300b-5055-5fd3-9c60-005f801a201f",
+      "name": "XFM1",
+      "nominal_kv": 4.16,
+      "open": null,
+      "parent": "c4b70a09-da9b-5488-9b25-049933e324a7"
+     },
+     {
+      "cim_class": "LoadBreakSwitch",
+      "customers_downstream": 4,
+      "depth": 3,
+      "km_downstream": 0.152,
+      "km_from_root": 1.222,
+      "kw_nameplate_downstream": 1013.0,
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692",
+      "nominal_kv": 4.16,
+      "normal_open": false,
+      "open": false,
+      "parent": "c4b70a09-da9b-5488-9b25-049933e324a7"
+     }
+    ],
+    "resource": null,
+    "root": {
+     "cim_class": "Breaker",
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "name": "IEEE13 Head"
+    },
+    "summary": {
+     "case": "planning",
+     "counts": {
+      "ACLineSegment": 11,
+      "EnergyConsumer": 15,
+      "LinearShuntCompensator": 2,
+      "LoadBreakSwitch": 1,
+      "PowerTransformer": 5
+     },
+     "customers": 15,
+     "equipment": 34,
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "km": 2.499,
+     "kw_nameplate": 3466.0,
+     "open_boundaries": 0,
+     "start": {
+      "cim_class": "Breaker",
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head"
+     }
+    },
+    "truncated": false,
+    "viz": "tree"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "trace_downstream"
+ },
+ "s.geom": {
+  "envelope": {
+   "data": {
+    "bbox": [
+     -117.2,
+     32.8,
+     -117.19572521,
+     32.8036186
+    ],
+    "features": [
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.802262
+        ],
+        [
+         -117.19626,
+         32.802262
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 152.4,
+       "loading_pct": null,
+       "mrid": "5aee4453-2176-5bce-9686-beb646617ef6",
+       "name": "632633",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.802262
+        ],
+        [
+         -117.198931,
+         32.802262
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 152.4,
+       "loading_pct": null,
+       "mrid": "096c21ed-6f06-5049-bd4f-31c3cc81d204",
+       "name": "632645",
+       "nominal_kv": 4.16,
+       "phases": "BC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.802262
+        ],
+        [
+         -117.197863,
+         32.801809
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 203.3,
+       "loading_pct": null,
+       "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+       "name": "632670",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.198931,
+         32.802262
+        ],
+        [
+         -117.2,
+         32.802262
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 91.4,
+       "loading_pct": null,
+       "mrid": "837bd17c-bc78-53da-be07-f419a35dda0b",
+       "name": "645646",
+       "nominal_kv": 4.16,
+       "phases": "BC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.802714
+        ],
+        [
+         -117.197863,
+         32.802262
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 609.6,
+       "loading_pct": null,
+       "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+       "name": "650632",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.801809
+        ],
+        [
+         -117.197863,
+         32.800905
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 406.3,
+       "loading_pct": null,
+       "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+       "name": "670671",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.800905
+        ],
+        [
+         -117.197863,
+         32.8
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 304.8,
+       "loading_pct": null,
+       "mrid": "78faaabf-6d55-523e-8c9e-f79ae0bcaf9d",
+       "name": "671680",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.800905
+        ],
+        [
+         -117.198931,
+         32.800905
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 91.4,
+       "loading_pct": null,
+       "mrid": "9a779381-8376-57c1-8f26-b0637da9ac22",
+       "name": "671684",
+       "nominal_kv": 4.16,
+       "phases": "AC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.198931,
+         32.800905
+        ],
+        [
+         -117.2,
+         32.800905
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 91.4,
+       "loading_pct": null,
+       "mrid": "ffe05f30-996e-5612-81d4-65587e927b88",
+       "name": "684611",
+       "nominal_kv": 4.16,
+       "phases": "C",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.198931,
+         32.800905
+        ],
+        [
+         -117.198931,
+         32.8
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 243.8,
+       "loading_pct": null,
+       "mrid": "11de6ad1-7023-5d19-a8e5-e4fb4b336b97",
+       "name": "684652",
+       "nominal_kv": 4.16,
+       "phases": "A",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197328,
+         32.800905
+        ],
+        [
+         -117.195725,
+         32.800905
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "ACLineSegment",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "length_m": 152.4,
+       "loading_pct": null,
+       "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+       "name": "692675",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         -117.197863,
+         32.800905
+        ],
+        [
+         -117.197328,
+         32.800905
+        ]
+       ],
+       "type": "LineString"
+      },
+      "properties": {
+       "cim_class": "LoadBreakSwitch",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+       "name": "671692",
+       "nominal_kv": 4.16,
+       "normal_open": false,
+       "open": false,
+       "phases": "ABC",
+       "rated_a": 400.0,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.195725,
+        32.800905
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "LinearShuntCompensator",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "8ccc7791-1aa2-503b-9bd3-8ad3f89fe99a",
+       "name": "CAP1",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.2,
+        32.800905
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "LinearShuntCompensator",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "3b84aa60-c3af-5ae7-b501-17d28dad5d5f",
+       "name": "CAP2",
+       "nominal_kv": 4.16,
+       "phases": "C",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.197863,
+        32.803619
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "Breaker",
+       "energised": true,
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "name": "IEEE13 Head",
+       "nominal_kv": 115.0,
+       "normal_open": false,
+       "open": false,
+       "phases": "ABC",
+       "rated_a": null,
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.197863,
+        32.803166
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "PowerTransformer",
+       "energised": true,
+       "equipment_kind": "regulator",
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "c4b70a09-da9b-5488-9b25-049933e324a7",
+       "name": "REG1",
+       "nominal_kv": 4.16,
+       "phases": "A",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.197863,
+        32.803166
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "PowerTransformer",
+       "energised": true,
+       "equipment_kind": "regulator",
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "78a654f0-6dff-532b-ab02-3a9517209047",
+       "name": "REG2",
+       "nominal_kv": 4.16,
+       "phases": "B",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.197863,
+        32.803166
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "PowerTransformer",
+       "energised": true,
+       "equipment_kind": "regulator",
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "7887315d-8066-54bf-875d-85220db5abdc",
+       "name": "REG3",
+       "nominal_kv": 4.16,
+       "phases": "C",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.197863,
+        32.803619
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "PowerTransformer",
+       "energised": true,
+       "equipment_kind": "power_transformer",
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+       "name": "SUB",
+       "nominal_kv": 115.0,
+       "phases": "ABC",
+       "v_pu": null
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        -117.19626,
+        32.802262
+       ],
+       "type": "Point"
+      },
+      "properties": {
+       "cim_class": "PowerTransformer",
+       "energised": true,
+       "equipment_kind": "service_transformer",
+       "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+       "feeder_name": "IEEE13 Head",
+       "loading_pct": null,
+       "mrid": "ac44300b-5055-5fd3-9c60-005f801a201f",
+       "name": "XFM1",
+       "nominal_kv": 4.16,
+       "phases": "ABC",
+       "v_pu": null
+      },
+      "type": "Feature"
+     }
+    ],
+    "resource": null,
+    "summary": {
+     "case": "operational",
+     "counts": {
+      "ACLineSegment": 11,
+      "Breaker": 1,
+      "LinearShuntCompensator": 2,
+      "LoadBreakSwitch": 1,
+      "PowerTransformer": 5
+     },
+     "customers": 15,
+     "energised": 35,
+     "equipment_in_scope": 35,
+     "features": 20,
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "km": 2.499,
+     "simplify_m": 5.0
+    },
+    "truncated": false,
+    "type": "FeatureCollection",
+    "viz": "map"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "feeder_geometry"
+ },
+ "s.isolate": {
+  "envelope": {
+   "data": {
+    "edges": [],
+    "nodes": [
+     {
+      "cim_class": "Breaker",
+      "customers_downstream": 15,
+      "depth": 0,
+      "km_downstream": 2.499,
+      "km_from_root": 0.0,
+      "kw_nameplate_downstream": 3466.0,
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "open": false,
+      "parent": null,
+      "role": "upstream"
+     }
+    ],
+    "resource": null,
+    "root": {
+     "cim_class": "Breaker",
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "name": "IEEE13 Head"
+    },
+    "summary": {
+     "case": "planning",
+     "customers_in_section": 15,
+     "customers_isolated": 15,
+     "customers_restorable_downstream": 0,
+     "device": {
+      "cim_class": "LoadBreakSwitch",
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692"
+     },
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "km_section": 2.499,
+     "section_equipment": 34,
+     "switches_to_open": [
+      "IEEE13 Head"
+     ]
+    },
+    "truncated": false,
+    "viz": "tree"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": [
+    "no switch between 671692 and the feeder head; isolation opens the head breaker"
+   ]
+  },
+  "mode": "strict",
+  "tool": "isolate"
+ },
+ "s.near": {
+  "envelope": {
+   "data": {
+    "bbox": "NoneType",
+    "features": {
+     "item": null,
+     "list": false
+    },
+    "resource": "NoneType",
+    "summary": {
+     "by_class": {},
+     "center": {
+      "coordinates": {
+       "item": "float",
+       "list": true
+      },
+      "type": "str"
+     },
+     "found": "int",
+     "radius_m": "float"
+    },
+    "truncated": "bool",
+    "type": "str",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "equipment_near"
+ },
+ "s.path": {
+  "envelope": {
+   "data": {
+    "from": {
+     "cim_class": "Breaker",
+     "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "name": "IEEE13 Head"
+    },
+    "hops": [
+     {
+      "cim_class": "Breaker",
+      "km": 0.0,
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "open": null,
+      "protective": true,
+      "seq": 0
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "km": 0.0,
+      "mrid": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "name": "SUB",
+      "open": null,
+      "protective": false,
+      "seq": 1
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "km": 0.0,
+      "mrid": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "name": "REG1",
+      "open": null,
+      "protective": false,
+      "seq": 2
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 0.61,
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632",
+      "open": null,
+      "protective": false,
+      "seq": 3
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 0.813,
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670",
+      "open": null,
+      "protective": false,
+      "seq": 4
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 1.219,
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671",
+      "open": null,
+      "protective": false,
+      "seq": 5
+     },
+     {
+      "cim_class": "LoadBreakSwitch",
+      "km": 1.219,
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692",
+      "open": false,
+      "protective": false,
+      "seq": 6
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 1.219,
+      "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+      "name": "692675",
+      "open": null,
+      "protective": false,
+      "seq": 7
+     }
+    ],
+    "resource": null,
+    "summary": {
+     "blocked_by": null,
+     "case": "planning",
+     "connected": true,
+     "km": 1.219,
+     "protective": [
+      "IEEE13 Head"
+     ],
+     "r_ohm": 0.14088,
+     "x_ohm": 0.4521
+    },
+    "to": {
+     "cim_class": "ACLineSegment",
+     "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+     "name": "692675"
+    },
+    "truncated": false,
+    "viz": "path"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "find_path"
+ },
+ "s.search": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "unit": null
+     },
+     {
+      "key": "cim_class",
+      "label": "Class",
+      "unit": null
+     },
+     {
+      "key": "feeder_name",
+      "label": "Feeder",
+      "unit": null
+     },
+     {
+      "key": "substation_name",
+      "label": "Substation",
+      "unit": null
+     },
+     {
+      "key": "gis_oid",
+      "label": "GIS id",
+      "unit": null
+     },
+     {
+      "key": "tag",
+      "label": "Tag",
+      "unit": null
+     },
+     {
+      "key": "score",
+      "label": "Score",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "cim_class": "EnergyConsumer",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:load:671",
+      "mrid": "07c16d8d-fb3b-58e9-b8eb-a49ed60729a7",
+      "name": "671",
+      "score": 0.9,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": null,
+      "mrid": "d20ccdc1-9d7f-557f-913e-10e7a2f9a632",
+      "name": "671",
+      "score": 0.9,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:line:670671",
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671",
+      "score": 0.571,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:line:671680",
+      "mrid": "78faaabf-6d55-523e-8c9e-f79ae0bcaf9d",
+      "name": "671680",
+      "score": 0.375,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:line:671684",
+      "mrid": "9a779381-8376-57c1-8f26-b0637da9ac22",
+      "name": "671684",
+      "score": 0.375,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "LoadBreakSwitch",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": "ieee13:switch:671692",
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692",
+      "score": 0.375,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": null,
+      "mrid": "8fe0f62a-b72b-59dc-8e9d-ba8d4ec788f1",
+      "name": "670",
+      "score": 0.333,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     },
+     {
+      "cim_class": "ConnectivityNode",
+      "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "feeder_name": "IEEE13 Head",
+      "gis_oid": null,
+      "mrid": "4d257b97-fbca-5669-ba15-f249c7c3265b",
+      "name": "675",
+      "score": 0.333,
+      "substation_name": "IEEE13 Substation",
+      "tag": null
+     }
+    ],
+    "summary": {
+     "matches": 8,
+     "query": "671"
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "search_equipment"
+ },
+ "s.subs": {
+  "envelope": {
+   "data": {
+    "bbox": {
+     "item": "float",
+     "list": true
+    },
+    "features": {
+     "item": {
+      "geometry": {
+       "coordinates": {
+        "item": "float",
+        "list": true
+       },
+       "type": "str"
+      },
+      "properties": {
+       "cim_class": "str",
+       "distance_m": "float",
+       "feeders": "int",
+       "mrid": "str",
+       "name": "str",
+       "region_code": "str",
+       "voltages_kv": {
+        "item": "float",
+        "list": true
+       }
+      },
+      "type": "str"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "summary": {
+     "center": {
+      "coordinates": {
+       "item": "float",
+       "list": true
+      },
+      "type": "str"
+     },
+     "found": "int",
+     "nearest_km": "float"
+    },
+    "truncated": "bool",
+    "type": "str",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "nearest_substation"
+ },
+ "s.ties": {
+  "envelope": {
+   "data": {
+    "edges": [],
+    "nodes": [],
+    "resource": null,
+    "root": {
+     "cim_class": "Breaker",
+     "feeder_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+     "feeder_name": "IEEE123 Head",
+     "mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+     "name": "IEEE123 Head"
+    },
+    "summary": {
+     "feeder_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+     "feeder_name": "IEEE123 Head",
+     "normally_open_boundaries": 0,
+     "section_kw_nameplate": null,
+     "ties": 0
+    },
+    "truncated": false,
+    "viz": "tree"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "tie_options"
+ },
+ "s.up": {
+  "envelope": {
+   "data": {
+    "from": {
+     "cim_class": "EnergyConsumer",
+     "mrid": "25e47d43-433b-5b5c-9f5e-3fdc9e7658a8",
+     "name": "675A"
+    },
+    "hops": [
+     {
+      "cim_class": "EnergyConsumer",
+      "km": 0.0,
+      "mrid": "25e47d43-433b-5b5c-9f5e-3fdc9e7658a8",
+      "name": "675A",
+      "open": null,
+      "protective": false,
+      "seq": 0
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 0.152,
+      "mrid": "51627728-1f72-5411-a1b1-3d792c2edf2a",
+      "name": "692675",
+      "open": null,
+      "protective": false,
+      "seq": 1
+     },
+     {
+      "cim_class": "LoadBreakSwitch",
+      "km": 0.152,
+      "mrid": "f794153c-993f-5a5a-a4d1-704c692bc1ad",
+      "name": "671692",
+      "open": false,
+      "protective": false,
+      "seq": 2
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 0.559,
+      "mrid": "1a2f4563-0891-598f-b82c-f028bcc7c097",
+      "name": "670671",
+      "open": null,
+      "protective": false,
+      "seq": 3
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 0.762,
+      "mrid": "b1eb88e4-3688-53b4-8370-2f56a9373899",
+      "name": "632670",
+      "open": null,
+      "protective": false,
+      "seq": 4
+     },
+     {
+      "cim_class": "ACLineSegment",
+      "km": 1.372,
+      "mrid": "1254989d-2e20-5dbf-9769-dcaad07f8c76",
+      "name": "650632",
+      "open": null,
+      "protective": false,
+      "seq": 5
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "km": 1.372,
+      "mrid": "c4b70a09-da9b-5488-9b25-049933e324a7",
+      "name": "REG1",
+      "open": null,
+      "protective": false,
+      "seq": 6
+     },
+     {
+      "cim_class": "PowerTransformer",
+      "km": 1.372,
+      "mrid": "2a34ab28-bea5-5fe2-a561-f343d8d304fd",
+      "name": "SUB",
+      "open": null,
+      "protective": false,
+      "seq": 7
+     },
+     {
+      "cim_class": "Breaker",
+      "km": 1.372,
+      "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+      "name": "IEEE13 Head",
+      "open": false,
+      "protective": true,
+      "seq": 8
+     }
+    ],
+    "resource": null,
+    "summary": {
+     "case": "planning",
+     "connected": true,
+     "feeder_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "feeder_name": "IEEE13 Head",
+     "km": 1.372,
+     "note": "r_ohm/x_ohm are a series sum of segment impedances, not a fault level",
+     "protective": [
+      "IEEE13 Head"
+     ],
+     "r_ohm": 0.18649,
+     "substation_name": "IEEE13 Substation",
+     "x_ohm": 0.49113
+    },
+    "to": {
+     "cim_class": "Breaker",
+     "mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
+     "name": "IEEE13 Head"
+    },
+    "truncated": false,
+    "viz": "path"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "trace_upstream"
+ },
+ "s.validate": {
+  "envelope": {
+   "data": {
+    "columns": [
+     {
+      "key": "kind",
+      "label": "Finding",
+      "unit": null
+     },
+     {
+      "key": "severity",
+      "label": "Severity",
+      "unit": null
+     },
+     {
+      "key": "count",
+      "label": "Count",
+      "unit": null
+     },
+     {
+      "key": "names",
+      "label": "Examples",
+      "unit": null
+     }
+    ],
+    "resource": null,
+    "rows": [
+     {
+      "count": 0,
+      "kind": "defaulted_impedance",
+      "mrids": [],
+      "names": [],
+      "severity": "warning"
+     },
+     {
+      "count": 91,
+      "kind": "load_defaulted",
+      "mrids": [
+       "306ec014-184e-5598-a98d-e24fdcd69d65",
+       "064d5efc-837d-5bb7-9714-e38afef150ce",
+       "3b59ef1a-c7f6-557f-9e91-2574cdf07c44",
+       "3818a486-007f-5a0d-b48a-a72549965da7",
+       "6df7d263-cb73-51a4-9283-1cd85648a9b4",
+       "8a07d205-2d75-586d-893c-293ed47d83ee",
+       "61204c0d-9a2d-5113-8eec-77aed0dd3e73",
+       "71c9e6a8-5397-5346-907c-271f3e52f1f9",
+       "5e9f5d0c-4036-5631-b9f1-ea865954aff4",
+       "b9dfd0d9-2124-5bd4-aaa1-f3d311626382",
+       "6b043e37-e52b-57f0-b173-43d4dde16d9f",
+       "2062fb4d-21e3-5e31-84c1-e4c4b0e60702",
+       "fc8e1ca1-8cb4-5887-a2e7-20cc32f1c9ae",
+       "901321e6-fb34-5718-abdb-70920806555d",
+       "01f60d96-60e4-5dde-af7d-7e013e4573f1",
+       "dde683a3-4621-50ff-9871-e77b4d859012",
+       "517e4d8a-5423-50ad-aaad-e6c7577c9dac",
+       "4650e871-49ae-5e60-9d98-3dadb743ba2f",
+       "e329921f-c93d-5fae-b3ba-bfedfdad1e90",
+       "10060629-250c-5f5d-a9de-ca7a00c243ff",
+       "4f548691-5a3d-58de-8950-35c51460b7a6",
+       "cce4aa84-5b94-5d47-8e2a-4bf9e5d2b1c8",
+       "4714a458-ff55-5140-9ba4-73003493581f",
+       "ebe4d76b-bdcf-5322-a48a-31c1f5394265",
+       "fe9885e5-8e43-50e4-b3db-c1900694fe64",
+       "f169a4df-04d1-5b96-9a7f-48e7b74ed3f4",
+       "2b0c31c7-080c-5a89-9540-d630ee97ef30",
+       "81fb9abe-95bd-5550-b658-a1a8df099e12",
+       "5318dbef-2a24-5642-b4fd-be488f0e067e",
+       "5b2af26d-1a15-5eb8-b38c-9bf9f8fdd9c6",
+       "163f0085-576b-5ad3-93fa-aae07749569b",
+       "431a977c-3dd9-58a1-a9eb-91834d1a500a",
+       "7cabc152-e10d-5ec9-be08-60b99e726bce",
+       "f2521a73-dd48-5aa0-877a-3e2afd1fbfa2",
+       "493be655-fb3c-5add-b4c1-13570bcc0b52",
+       "580f32b7-c5d8-5934-8401-1d2f2cd7f7d4",
+       "7483359d-8d8b-516e-a656-1601091ce961",
+       "b70bedd5-75b8-55a6-8fb9-3c790baa0dfe",
+       "fcbb4f5d-cc95-5ac6-aa42-1e9789516c2c",
+       "d2321623-5285-5eb8-b018-1c45b456b88b",
+       "113f6dad-7970-59fc-99cb-c1fe256b111b",
+       "f6d7e34b-8534-5d34-879c-e17489cee074",
+       "4fb31cbe-5482-5d04-824f-25d44ad0be7d",
+       "dbf1c5f6-64a4-5e08-8d33-897bbe4f83d6",
+       "cf66c17d-3e37-5710-91b2-5419ab08a5d4",
+       "494133f1-67b5-5da3-956f-c70ec889b5be",
+       "5ecab7ef-d669-57c1-bdfc-cbad7f115bc4",
+       "4a47b9c1-e8ff-502c-8398-903ce28791b0",
+       "a781482d-2088-55d2-8b38-1bd3365da766",
+       "c591619c-38d2-5f7d-9ddb-83ecb43e719a"
+      ],
+      "names": [
+       "S100C",
+       "S102C",
+       "S103C",
+       "S104C",
+       "S106B",
+       "S107B",
+       "S109A",
+       "S10A",
+       "S111A",
+       "S112A",
+       "S113A",
+       "S114A",
+       "S11A",
+       "S12B",
+       "S16C",
+       "S17C",
+       "S19A",
+       "S1A",
+       "S20A",
+       "S22B",
+       "S24C",
+       "S28A",
+       "S29A",
+       "S2B",
+       "S30C",
+       "S31C",
+       "S32C",
+       "S33A",
+       "S34C",
+       "S35A",
+       "S37A",
+       "S38B",
+       "S39B",
+       "S41C",
+       "S42A",
+       "S43B",
+       "S45A",
+       "S46A",
+       "S47",
+       "S48",
+       "S49A",
+       "S49B",
+       "S49C",
+       "S4C",
+       "S50C",
+       "S51A",
+       "S52A",
+       "S53A",
+       "S55A",
+       "S56B"
+      ],
+      "severity": "info"
+     },
+     {
+      "count": 0,
+      "kind": "load_without_base_voltage",
+      "mrids": [],
+      "names": [],
+      "severity": "error"
+     },
+     {
+      "count": 0,
+      "kind": "transformer_end_without_terminal",
+      "mrids": [],
+      "names": [],
+      "severity": "error"
+     },
+     {
+      "count": 0,
+      "kind": "no_location",
+      "mrids": [],
+      "names": [],
+      "severity": "info"
+     }
+    ],
+    "summary": {
+     "case": "planning",
+     "equipment": 230,
+     "errors": 0,
+     "feeder_mrid": "1dfeb41b-bf91-52f3-b6af-7b400b93c5b8",
+     "feeder_name": "IEEE123 Head",
+     "warnings": 0
+    },
+    "truncated": false,
+    "viz": "table"
+   },
+   "errors": null,
+   "meta": {
+    "duration_ms": "<volatile>",
+    "engine": null,
+    "session_id": "<volatile>",
+    "source": "local",
+    "study_id": "<volatile>"
+   },
+   "model": null,
+   "success": true,
+   "warnings": []
+  },
+  "mode": "strict",
+  "tool": "validate_feeder"
+ },
+ "t.changes": {
+  "envelope": {
+   "data": {
+    "columns": {
+     "item": {
+      "key": "str",
+      "label": "str",
+      "unit": "NoneType"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "rows": {
+     "item": {
+      "change": "str",
+      "cim_class": "str",
+      "feeder_mrid": "str",
+      "feeder_name": "str",
+      "mrid": "str",
+      "name": "str",
+      "updated_at": "str",
+      "valid_to": "NoneType"
+     },
+     "list": true
+    },
+    "summary": {
+     "feeder_mrid": "str",
+     "feeder_name": "str",
+     "retired": "int",
+     "since": "str",
+     "since_kind": "str",
+     "updated": "int"
+    },
+    "truncated": "bool",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "model_changes"
+ },
+ "t.hist": {
+  "envelope": {
+   "data": "NoneType",
+   "errors": {
+    "item": {
+     "code": "str",
+     "message": "str"
+    },
+    "list": true
+   },
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": false,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "measurement_history"
+ },
+ "t.latest": {
+  "envelope": {
+   "data": {
+    "columns": {
+     "item": {
+      "key": "str",
+      "label": "str",
+      "unit": "NoneType"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "rows": {
+     "item": {
+      "age_s": "float",
+      "cim_class": "str",
+      "equipment_mrid": "str",
+      "equipment_name": "str",
+      "feeder_mrid": "str",
+      "feeder_name": "str",
+      "measurement_type": "str",
+      "mrid": "str",
+      "name": "str",
+      "phases": "str",
+      "quality": "int",
+      "quality_flags": {
+       "item": null,
+       "list": false
+      },
+      "source": "int",
+      "source_name": "str",
+      "stale": "bool",
+      "tag": "str",
+      "ts": "str",
+      "unit": "str",
+      "value": "float"
+     },
+     "list": true
+    },
+    "summary": {
+     "bad_quality": "int",
+     "feeder_mrid": "str",
+     "feeder_name": "str",
+     "measurements": "int",
+     "stale": "int"
+    },
+    "truncated": "bool",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "latest_readings"
+ },
+ "t.limits": {
+  "envelope": {
+   "data": {
+    "columns": {
+     "item": {
+      "key": "str",
+      "label": "str",
+      "unit": "NoneType"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "rows": {
+     "item": null,
+     "list": false
+    },
+    "summary": {
+     "exceedances": "int",
+     "feeder_mrid": "NoneType",
+     "feeder_name": "NoneType"
+    },
+    "truncated": "bool",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "limit_exceedances"
+ },
+ "t.peak": {
+  "envelope": {
+   "data": {
+    "columns": {
+     "item": {
+      "key": "str",
+      "label": "str",
+      "unit": "NoneType"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "rows": {
+     "item": null,
+     "list": false
+    },
+    "summary": {
+     "days": "int",
+     "feeder_mrid": "str",
+     "feeder_name": "str",
+     "peak_kw": "NoneType"
+    },
+    "truncated": "bool",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "peak_load"
+ },
+ "t.profile": {
+  "envelope": {
+   "data": {
+    "interval": "str",
+    "resource": "NoneType",
+    "series": {
+     "item": {
+      "mrid": "str",
+      "name": "str",
+      "unit": "str",
+      "values": {
+       "item": "NoneType",
+       "list": true
+      }
+     },
+     "list": true
+    },
+    "summary": {
+     "buckets": "int",
+     "date": "str",
+     "feeder_mrid": "str",
+     "feeder_name": "str",
+     "peak_head_kw": "NoneType",
+     "series_with_data": {
+      "item": null,
+      "list": false
+     }
+    },
+    "truncated": "bool",
+    "ts": "str",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": "str",
+    "list": true
+   }
+  },
+  "mode": "shape",
+  "tool": "load_profile"
+ },
+ "t.quality": {
+  "envelope": {
+   "data": {
+    "columns": {
+     "item": {
+      "key": "str",
+      "label": "str",
+      "unit": "NoneType"
+     },
+     "list": true
+    },
+    "resource": "NoneType",
+    "rows": {
+     "item": {
+      "bad_share": "NoneType",
+      "cim_class": "str",
+      "completeness": "float",
+      "equipment_mrid": "str",
+      "equipment_name": "str",
+      "expected": "int",
+      "feeder_mrid": "str",
+      "feeder_name": "str",
+      "longest_gap_s": "int",
+      "measurement_type": "str",
+      "mrid": "str",
+      "name": "str",
+      "received": "int",
+      "scan_interval_s": "float",
+      "stale_now": "bool"
+     },
+     "list": true
+    },
+    "summary": {
+     "below_95pct": "int",
+     "feeder_mrid": "str",
+     "feeder_name": "str",
+     "measurements": "int",
+     "stale_now": "int",
+     "window_end": "str",
+     "window_start": "str"
+    },
+    "truncated": "bool",
+    "viz": "str"
+   },
+   "errors": "NoneType",
+   "meta": {
+    "duration_ms": "str",
+    "engine": "NoneType",
+    "session_id": "str",
+    "source": "str",
+    "study_id": "str"
+   },
+   "model": "NoneType",
+   "success": true,
+   "warnings": {
+    "item": null,
+    "list": false
+   }
+  },
+  "mode": "shape",
+  "tool": "telemetry_quality"
+ }
+}
