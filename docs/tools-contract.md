@@ -26,7 +26,7 @@ changelog names. New inputs are optional and default to the old behaviour; new o
 input asks for them. `tests/golden/test_output_stability.py` calls the 34 tools of 0.4.0 and compares their envelopes with the
 ones recorded before a change.
 
-## Additions (unreleased, target 0.5.0)
+## Additions in 0.5.0
 
 ### `load_feeder`: `der_overlay`
 
