@@ -523,6 +523,11 @@
      "title": "Impedance Ohm",
      "type": "number"
     },
+    "include_der_contribution": {
+     "default": false,
+     "title": "Include Der Contribution",
+     "type": "boolean"
+    },
     "request_id": {
      "anyOf": [
       {

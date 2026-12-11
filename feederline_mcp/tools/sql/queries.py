@@ -486,6 +486,11 @@ EQUIPMENT_CLASSES = """
 SELECT ce.mrid, ce.name, ce.cim_class FROM conducting_equipment ce WHERE ce.mrid = ANY(%(mrids)s::uuid[])
 """
 
+# DER attributes (fault_current_pu, xdpp) for the fault study's DER contribution.
+DER_ATTRS = """
+SELECT ce.mrid, ce.cim_class, ce.attrs FROM conducting_equipment ce WHERE ce.mrid = ANY(%(mrids)s::uuid[])
+"""
+
 # Region of a visible equipment or substation (RLS applies).
 VISIBLE_REGION = """
 SELECT region_code FROM conducting_equipment WHERE mrid = %(mrid)s

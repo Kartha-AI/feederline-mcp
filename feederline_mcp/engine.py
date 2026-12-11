@@ -298,3 +298,31 @@ def bus_isc(ctx, bus: str) -> dict[int, float]:
     b = ckt.ActiveBus
     isc = list(b.Isc)
     return {int(n): math.hypot(isc[2 * k], isc[2 * k + 1]) for k, n in enumerate(b.Nodes) if 2 * k + 1 < len(isc)}
+
+
+DER_CLASSES = ("PVSystem", "Storage", "Generator")
+
+
+def der_elements(ctx) -> list[dict[str, Any]]:
+    """Every enabled PVSystem, Storage and Generator: class, name, bus, phase nodes, element kV and kVA rating."""
+    ckt = ctx.ActiveCircuit
+    out: list[dict[str, Any]] = []
+    for cls in DER_CLASSES:
+        coll = {"PVSystem": ckt.PVSystems, "Storage": ckt.Storages, "Generator": ckt.Generators}[cls]
+        i = coll.First
+        while i > 0:
+            name = coll.Name
+            ckt.SetActiveElement(f"{cls}.{name}")
+            e = ckt.ActiveCktElement
+            if e.Enabled:
+                bus = e.BusNames[0].split(".")[0].lower()
+                nodes = [int(n) for n in e.NodeOrder if n in (1, 2, 3)]
+                kva = float(e.Properties("kVA" if cls != "Generator" else "kVA").Val or 0)
+                out.append({"cls": cls, "name": name.lower(), "bus": bus, "nodes": nodes, "phases": int(e.NumPhases),
+                            "kv": float(e.Properties("kv").Val or 0), "kva": kva})
+            i = coll.Next
+    return out
+
+
+def set_enabled(ctx, full_names: Iterable[str], enabled: bool) -> None:
+    run(ctx, [f"{'Enable' if enabled else 'Disable'} {n}" for n in full_names])

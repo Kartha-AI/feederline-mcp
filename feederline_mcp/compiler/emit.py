@@ -274,8 +274,11 @@ def der(row: Mapping[str, Any], out: Emitted) -> None:
             out.add(f"New XYcurve.vv{name} npts={len(xs)} xarray=[{' '.join(map(fmt, xs))}] yarray=[{' '.join(map(fmt, ys))}]")
             out.add(f"New InvControl.{name} DERList=[PVSystem.{name}] mode=VOLTVAR vvc_curve1=vv{name} voltage_curvex_ref=rated")
     else:
-        out.add(f"New Generator.{name} bus1={out.bus(row['cn'], row['phases'])} phases={n} kv={fmt(kv)} kw={fmt(kw)}"
-                f" pf={fmt(pf)} model=1")
+        cmd = (f"New Generator.{name} bus1={out.bus(row['cn'], row['phases'])} phases={n} kv={fmt(kv)} kw={fmt(kw)}"
+               f" pf={fmt(pf)} model=1")
+        if attrs.get("xdpp") is not None:  # subtransient reactance (pu on the machine base) for fault studies
+            cmd += f" Xdpp={fmt(attrs['xdpp'])}"
+        out.add(cmd)
     out.names[name] = (row["mrid"], row["name"])
 
 

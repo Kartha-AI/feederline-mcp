@@ -183,6 +183,11 @@ mybackend = "my_package.adapter:build"   # build(settings) -> (DataSource, Study
   before you trust it. Only the principal that opened a session can use it. `GET` and `DELETE` requests have no
   `_meta`, so they must resolve to that same principal another way. See `Auth` in `adapters/base.py`.
 
+### Tool plug-ins
+
+A package can add MCP tools through the entry-point group `feederline_mcp.tools`, using the core's envelope, session
+lock and save-and-restore. See [docs/tools-contract.md](docs/tools-contract.md#tool-plug-ins).
+
 Any Postgres 16+ with PostGIS 3.4+ and pgRouting 3.4+ runs the schema. Sessions rehydrate on any replica from a
 shared snapshot directory (`SNAPSHOT_DIR`).
 
@@ -191,6 +196,7 @@ shared snapshot directory (`SNAPSHOT_DIR`).
 | Document | What it covers |
 | --- | --- |
 | [docs/playbook.md](docs/playbook.md) | Learning the grid with Claude Desktop: concepts, 13 lessons, cheat sheet, quiz |
+| [docs/tools-contract.md](docs/tools-contract.md) | The envelope, compatibility rules, additions per release, the plug-in API |
 | [tests/inspector.md](tests/inspector.md) | Exploring every tool with the MCP Inspector, field by field |
 
 ## Contributing, security, license

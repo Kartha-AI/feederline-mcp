@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased (target 0.5.0)
+
+- Tool plug-ins: packages add MCP tools through the entry-point group `feederline_mcp.tools` without subclassing
+  `create_app()`. `FEEDERLINE_MCP_TOOL_PLUGINS` selects them; `/healthz` lists those loaded. API in
+  [docs/tools-contract.md](docs/tools-contract.md).
+- `load_feeder` takes an optional `der_overlay`: validated rows of DER that are not in the CIM model (bus, phases, kW,
+  kVA, technology, control mode, fault current ratio), added to the session circuit, listed in the compile report and
+  kept when a session is restored. `compare_cases` recompiles its baseline with the same overlay.
+- `fault_study` takes an optional `include_der_contribution`: per-DER and aggregate DER fault current at the faulted
+  bus, and the fault current without and with DER. Inverter-based DER is a current-limited source; synchronous DER
+  uses its subtransient reactance (`xdpp` in the CIM attributes, which the compiler now passes to the engine).
+- Saved session circuits keep the engine's control-iteration limit, so a restored circuit solves the same way.
+- Outputs of the existing tools are unchanged for existing inputs (`tests/golden/test_output_stability.py`).
+
 ## 0.4.0 (2026-11-29)
 
 - `losses_by_segment` reports the right lengths and losses per km. Lengths were 1,000 times too small and losses per km
