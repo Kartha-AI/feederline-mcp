@@ -106,6 +106,16 @@ def load_hifld(state: str) -> None:
         log.info(line)
 
 
+def load_protection(region: str, devices: str | None, curves: str | None, source: str) -> None:
+    from pathlib import Path
+
+    from loaders import protection
+
+    out = protection.load(region, loader_url(), Path(devices) if devices else None, Path(curves) if curves else None,
+                          source)
+    log.info("protection settings loaded for %s: %s", region, out)
+
+
 # --- telemetry -------------------------------------------------------------------------------------------------
 
 def refresh_rollups() -> None:
@@ -191,6 +201,11 @@ def main(argv: list[str] | None = None) -> int:
     p_sds.add_argument("--max-profiles", type=int, default=40)
     p_hifld = lsub.add_parser("hifld", help="HIFLD-schema substations and transmission lines")
     p_hifld.add_argument("--state", default="CA")
+    p_prot = lsub.add_parser("protection", help="protection devices and TCC curves (bundled: synthetic IEEE 34/123)")
+    p_prot.add_argument("--region", required=True)
+    p_prot.add_argument("--devices", help="devices CSV (default: the bundled synthetic file for the region)")
+    p_prot.add_argument("--curves", help="curves JSON (default: the bundled synthetic curves)")
+    p_prot.add_argument("--source", default="synthetic", choices=["synthetic", "utility"])
 
     p_sim = sub.add_parser("simulate", help="deterministic demo telemetry for the last N days, then a rollup refresh")
     p_sim.add_argument("--backfill-days", type=int, default=30)
@@ -210,6 +225,8 @@ def main(argv: list[str] | None = None) -> int:
             load_ieee(args.feeders)
         elif args.dataset == "smartds":
             load_smartds(args.region, args.substation, args.date, args.max_profiles)
+        elif args.dataset == "protection":
+            load_protection(args.region, args.devices, args.curves, args.source)
         else:
             load_hifld(args.state)
     elif args.cmd == "simulate":

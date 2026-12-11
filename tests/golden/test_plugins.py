@@ -44,10 +44,10 @@ def test_discovery_and_selection(plugin_path, services):
     mcp, loaded = server(services)
     names = {t.name for t in mcp._tool_manager.list_tools()}
     assert loaded == {"dummy": ["dummy_equipment_count", "dummy_engine_probe"]}
-    assert len(names) == 34 + 2
+    assert len(names) == 35 + 2
     for spec in ("none", "other"):
         mcp, loaded = server(services, spec)
-        assert loaded == {} and len(mcp._tool_manager.list_tools()) == 34
+        assert loaded == {} and len(mcp._tool_manager.list_tools()) == 35
     mcp, loaded = server(services, "dummy")
     assert list(loaded) == ["dummy"]
 

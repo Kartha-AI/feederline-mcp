@@ -326,3 +326,70 @@ def der_elements(ctx) -> list[dict[str, Any]]:
 
 def set_enabled(ctx, full_names: Iterable[str], enabled: bool) -> None:
     run(ctx, [f"{'Enable' if enabled else 'Disable'} {n}" for n in full_names])
+
+
+def transformers(ctx) -> list[dict[str, Any]]:
+    """Every Transformer: name, buses (no nodes), winding kV, kVA, connections and %R of winding 1, xhl (%)."""
+    ckt = ctx.ActiveCircuit
+    T = ckt.Transformers
+    out = []
+    i = T.First
+    while i > 0:
+        e = ckt.ActiveCktElement
+        kvs, kvas, conns = [], [], []
+        for w in range(1, int(T.NumWindings) + 1):
+            T.Wdg = w
+            kvs.append(float(T.kV))
+            kvas.append(float(T.kVA))
+            conns.append("delta" if T.IsDelta else "wye")
+        T.Wdg = 1
+        out.append({"dss_name": T.Name.lower(), "buses": [b.split(".")[0].lower() for b in e.BusNames], "kvs": kvs,
+                    "kvas": kvas, "conns": conns, "pct_r": float(T.R),
+                    "xhl": float(T.Xhl), "phases": int(e.NumPhases)})
+        i = T.Next
+    return out
+
+
+def radial_parents(ctx) -> dict[str, tuple[str, str]]:
+    """bus -> (element 'Line.x' | 'Transformer.x', parent bus) on a breadth-first walk from the source through closed
+    lines and transformers."""
+    ckt = ctx.ActiveCircuit
+    adj: dict[str, list[tuple[str, str]]] = {}
+    for ln in lines(ctx):
+        if ln["open"]:
+            continue
+        a, b = ln["bus1"].lower(), ln["bus2"].lower()
+        adj.setdefault(a, []).append((f"Line.{ln['dss_name']}", b))
+        adj.setdefault(b, []).append((f"Line.{ln['dss_name']}", a))
+    for t in transformers(ctx):
+        for i, a in enumerate(t["buses"]):
+            for b in t["buses"][i + 1:]:
+                adj.setdefault(a, []).append((f"Transformer.{t['dss_name']}", b))
+                adj.setdefault(b, []).append((f"Transformer.{t['dss_name']}", a))
+    ckt.SetActiveElement("Vsource.source")
+    src = ckt.ActiveCktElement.BusNames[0].split(".")[0].lower()
+    parents: dict[str, tuple[str, str]] = {}
+    seen = {src}
+    queue = [src]
+    while queue:
+        nxt = []
+        for a in queue:
+            for el, b in adj.get(a, []):
+                if b not in seen:
+                    seen.add(b)
+                    parents[b] = (el, a)
+                    nxt.append(b)
+        queue = nxt
+    return parents
+
+
+def load_buses(ctx) -> dict[str, list[str]]:
+    """bus -> names of the loads connected to it."""
+    ckt = ctx.ActiveCircuit
+    out: dict[str, list[str]] = {}
+    i = ckt.Loads.First
+    while i > 0:
+        bus = ckt.ActiveCktElement.BusNames[0].split(".")[0].lower()
+        out.setdefault(bus, []).append(ckt.Loads.Name)
+        i = ckt.Loads.Next
+    return out

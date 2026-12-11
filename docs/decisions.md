@@ -33,3 +33,23 @@ Inverter-based DER is a current-limited source at `fault_current_pu` x rated cur
 arithmetically to the solved fault current without DER (a conservative upper bound that an engineer can check by
 hand). Synchronous DER is solved by the engine with its subtransient reactance. The engine's own fault model of a
 PVSystem is not used for the contribution because it is not a current-limited source.
+
+### C5. Flicker: step with controls frozen; estimated secondary at unity power factor
+
+`check_voltages mode="flicker"` solves with the DER at full output (controls settle), then with its output at zero and
+`controlmode=off`, so regulators and capacitors have not moved, as in a rapid change. The service transformer is the
+first upstream transformer whose DER-side winding is at or below 1 kV (regulators are skipped). With no secondary
+modelled, the result adds the transformer's resistive drop (kW / kVA x %R, %R = %Z / sqrt(1 + (X/R)^2)) and the service
+drop (P R / V^2) from caller-supplied defaults to the primary change, marked `estimated`. Reactive terms are zero at
+unity power factor; a caller studying another power factor should model the secondary.
+
+### C6. check_protection: conservative method, pending protection-engineer review
+
+The ISA plan requires a protection engineer to review the method before it is final; that review has **not** happened.
+The tool ships with `summary.method_status = "pending_protection_engineer_review"` and a warning on every result.
+Choices to review: arithmetic DER current added to device duty and subtracted in full from upstream reach; reach on the
+minimum bolted fault current in the device's zone (not a resistive ground fault); sympathetic trip as DER back-feed vs
+pickup for non-directional feeder relays; fuse saving at the fault current at the fuse with and without DER; reclosing
+against the first open interval with a 0.5 s margin; grounding from the winding connection nearest the POI. Default
+curves (`tcc.DEFAULT_CURVES`) are generic shapes; a result on them is never `ok`. The public IEEE 123 model has a stiff
+source, so its substation-bus fault level fails any breaker rating; the synthetic ratings are placeholders.

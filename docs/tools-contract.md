@@ -23,7 +23,7 @@ A failure carries no numbers. A repeated `request_id` on the same session return
 
 A release never changes an existing tool's inputs, outputs or envelope for existing inputs except to fix a bug the
 changelog names. New inputs are optional and default to the old behaviour; new output fields appear only when a new
-input asks for them. `tests/golden/test_output_stability.py` calls all 34 tools and compares their envelopes with the
+input asks for them. `tests/golden/test_output_stability.py` calls the 34 tools of 0.4.0 and compares their envelopes with the
 ones recorded before a change.
 
 ## Additions (unreleased, target 0.5.0)
@@ -64,6 +64,33 @@ an overlay the report is unchanged. The overlay is part of the session's snapsho
 
 The fault current with DER adds the inverter contributions arithmetically to the solved fault current without DER,
 which is a conservative upper bound. Without the flag the result is unchanged.
+
+### `check_voltages`: `mode="flicker"`
+
+With `mode="flicker"`, `der_bus` and `der_kw` (optional `der_kva`, `der_phases`, `secondary_defaults`), the tool steps
+a DER from full output to zero with load held (second solution with controls frozen) and returns `dv_pct_poi`,
+`dv_pct_transformer_lv`, `dv_pct_worst_neighbour`, `worst_neighbour`, `transformer`, `v_pu_at_max_export`,
+`estimated` and `basis`. The service transformer is the first upstream transformer whose DER-side winding is at or
+below 1 kV. Where none is modelled, the secondary part is estimated at unity power factor from `secondary_defaults`
+(`transformer_kva` 50, `transformer_pct_z` 2.0, `transformer_x_over_r` 2.0, `service_drop_r_ohm` 0.025,
+`service_drop_x_ohm` 0.01, `secondary_kv` 0.24) and `estimated` is true. `mode="steady"` (default) is unchanged.
+
+### `check_protection` (new engine tool)
+
+Inputs: `der [{bus, kva, fault_current_pu = 1.2, phases?}]`, `poi_bus`, `checks?` (`interrupting_duty`, `reach`,
+`sympathetic_trip`, `coordination`, `reclosing`, `grounding`), `margins?` (`interrupting_ratio` 0.9, `reach_factor` 1.5,
+`sympathetic_ratio` 0.5, `coordination_ratio` 0.75, `reclose_margin_s` 0.5, `marginal_band` 0.1),
+`cease_to_energize_s` (2.0). Rows per device on the POI's path to the source and check: `device`, `device_mrid`,
+`equipment_mrid`, `device_type`, `check`, `value`, `limit`, `margin`, `unit`, `verdict` (`ok` | `marginal` | `fail`),
+`curve_source` (`utility` | `default`), `reason`. A check that cannot be evaluated is `marginal` with the reason; a
+default curve never yields `ok`. `summary.method_status` is `pending_protection_engineer_review` until a utility
+protection engineer has reviewed the method.
+
+Protection data: tables `protection_device` (on any conducting equipment; device type, interrupting rating, pickup,
+ground pickup, curves, reclose open intervals, CT/PT ratios, directional, settings source, region with row-level
+security) and `tcc_curve` (points in amps or multiples of pickup, or IEEE / IEC inverse-time parameters), migration
+`protection`. `feederline-mcp-admin load protection --region R [--devices CSV --curves JSON --source utility]`; the
+bundled data for IEEE 34 and 123 is synthetic.
 
 ## Tool plug-ins
 

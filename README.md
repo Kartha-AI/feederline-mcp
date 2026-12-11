@@ -63,7 +63,7 @@ or run `npx -y @kartha-energy/feederline-mcp config --write-desktop`, which merg
 }
 ```
 
-Restart Claude Desktop; the 34 tools appear in the tools menu. `connect` is a stdio bridge to the local server: it
+Restart Claude Desktop; the 35 tools appear in the tools menu. `connect` is a stdio bridge to the local server: it
 reads the token from `~/.feederline-mcp/config.json` and starts the stack if it isn't running.
 
 ### Connect Claude Code
@@ -93,11 +93,11 @@ what to look for in each answer, a prompt cheat sheet and a self-check quiz. A f
 
 ## Tools
 
-34 MCP tools in two families, every result in the same envelope (`success`, `data`, `model`, `warnings`, `errors`, `meta`):
+35 MCP tools in two families, every result in the same envelope (`success`, `data`, `model`, `warnings`, `errors`, `meta`):
 
 - **Engine** (need `load_feeder` first): `load_feeder`, `run_power_flow`, `check_voltages`, `analyze_capacity`,
   `optimize_der`, `run_timeseries`, `create_visualization`, `set_control`, `compare_cases`, `fault_study`,
-  `phase_balance`, `losses_by_segment`, `line_loading`, `regulator_status`.
+  `phase_balance`, `losses_by_segment`, `line_loading`, `regulator_status`, `check_protection`.
 - **SQL** (straight from Postgres, no session): lookup (`search_equipment`, `describe_equipment`), topology
   (`trace_downstream`, `trace_upstream`, `find_path`, `isolate`, `tie_options`, `connectivity_report`), spatial
   (`equipment_near`, `nearest_substation`, `affected_by_area`, `feeder_geometry`), telemetry (`latest_readings`,

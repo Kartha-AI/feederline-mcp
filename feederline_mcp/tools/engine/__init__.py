@@ -11,6 +11,7 @@ from . import (
     losses,
     phase_balance,
     power_flow,
+    protection,
     regulators,
     set_control,
     timeseries,
@@ -19,4 +20,4 @@ from . import (
 )
 
 MODULES = (load_feeder, power_flow, voltages, capacity, der, timeseries, viz,
-           set_control, compare_cases, fault_study, phase_balance, losses, loading, regulators)
+           set_control, compare_cases, fault_study, phase_balance, losses, loading, regulators, protection)

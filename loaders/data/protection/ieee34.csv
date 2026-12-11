@@ -1,0 +1,6 @@
+# SYNTHETIC - not real utility data
+name,equipment,device_type,interrupt_rating_a,pickup_a,ground_pickup_a,curve_id,fast_curve_id,min_melt_curve_id,reclose_intervals_s
+IEEE34 feeder relay,IEEE34 Head,breaker_relay,8000,300,120,SYN-RELAY-VI,,,1;15
+IEEE34 recloser R1,L3,recloser,6000,200,100,SYN-RECL-SLOW,SYN-RECL-FAST,,1;5
+IEEE34 fuse F4,L4,fuse,8000,40,,SYN-FUSE-40T-TC,,SYN-FUSE-40T-MM,
+IEEE34 fuse F10,L10,fuse,8000,65,,SYN-FUSE-65T-TC,,SYN-FUSE-65T-MM,

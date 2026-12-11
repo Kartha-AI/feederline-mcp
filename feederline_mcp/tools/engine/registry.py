@@ -22,6 +22,7 @@ from . import (
     losses,
     phase_balance,
     power_flow,
+    protection,
     regulators,
     set_control,
     timeseries,
@@ -37,7 +38,7 @@ def core_bodies(services: Services) -> dict[str, tuple[type[BaseModel], Body]]:
 
     return {
         "run_power_flow": (power_flow.PowerFlowInput, power_flow.execute),
-        "check_voltages": (voltages.CheckVoltagesInput, voltages.execute),
+        "check_voltages": (voltages.CheckVoltagesInput, lambda s, a: voltages.execute(s, a, services)),
         "analyze_capacity": (capacity.AnalyzeCapacityInput, svc(capacity)),
         "optimize_der": (der.OptimizeDerInput, svc(der)),
         "run_timeseries": (timeseries.TimeseriesInput, svc(timeseries)),
@@ -48,4 +49,5 @@ def core_bodies(services: Services) -> dict[str, tuple[type[BaseModel], Body]]:
         "line_loading": (loading.LineLoadingInput, svc(loading)),
         "regulator_status": (regulators.RegulatorStatusInput, svc(regulators)),
         "set_control": (set_control.SetControlInput, svc(set_control)),
+        "check_protection": (protection.CheckProtectionInput, svc(protection)),
     }

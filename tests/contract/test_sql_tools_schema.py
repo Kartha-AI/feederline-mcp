@@ -103,7 +103,7 @@ def test_every_new_tool_declares_an_output_schema():
 
 def test_every_tool_is_annotated():
     tools = registered()
-    assert len(tools) == 34 and all(t.annotations for t in tools.values())
+    assert len(tools) == 35 and all(t.annotations for t in tools.values())
     changes = {n: t.annotations.model_dump(exclude_none=True) for n, t in tools.items()
                if t.annotations.readOnlyHint is not True}
     assert changes == {

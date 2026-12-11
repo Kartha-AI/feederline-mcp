@@ -15,6 +15,13 @@
   (`PluginContext.temporary_der`). Nested sweeps (a plug-in sweep around a core tool's) snapshot to separate
   directories.
 - Saved session circuits keep the engine's control-iteration limit, so a restored circuit solves the same way.
+- `check_voltages` takes `mode="flicker"`: rapid voltage change at the DER service, the service transformer's
+  low-voltage terminals and the worst neighbour on it, with a secondary estimate (`estimated: true`) where none is
+  modelled.
+- New engine tool `check_protection` (35 tools): interrupting duty, reach, sympathetic tripping, coordination,
+  reclosing and grounding with DER, per protective device on the POI's path. New migration `protection`
+  (`protection_device`, `tcc_curve`) and `feederline-mcp-admin load protection`; synthetic settings for IEEE 34
+  and 123. The method is pending review by a utility protection engineer.
 - Outputs of the existing tools are unchanged for existing inputs (`tests/golden/test_output_stability.py`).
 
 ## 0.4.0 (2026-11-29)

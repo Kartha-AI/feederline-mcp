@@ -491,6 +491,18 @@ DER_ATTRS = """
 SELECT ce.mrid, ce.cim_class, ce.attrs FROM conducting_equipment ce WHERE ce.mrid = ANY(%(mrids)s::uuid[])
 """
 
+# Protection settings on given equipment (check_protection), and curves by id.
+PROTECTION_DEVICES = """
+SELECT pd.device_mrid, pd.equipment_mrid, pd.name, pd.device_type, pd.interrupt_rating_a, pd.pickup_a,
+       pd.ground_pickup_a, pd.curve_id, pd.fast_curve_id, pd.min_melt_curve_id, pd.reclose_intervals_s,
+       pd.directional, pd.settings_source, ce.cim_class
+FROM protection_device pd JOIN conducting_equipment ce ON ce.mrid = pd.equipment_mrid
+WHERE pd.equipment_mrid = ANY(%(mrids)s::uuid[])
+"""
+TCC_CURVES = """
+SELECT curve_id, kind, axis, points, params, source FROM tcc_curve WHERE curve_id = ANY(%(ids)s::text[])
+"""
+
 # Region of a visible equipment or substation (RLS applies).
 VISIBLE_REGION = """
 SELECT region_code FROM conducting_equipment WHERE mrid = %(mrid)s

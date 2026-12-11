@@ -20,7 +20,7 @@ npx -y @kartha-energy/feederline-mcp config   # prints the Claude Desktop settin
 ```
 
 Add the printed `feederline-mcp` entry to Claude Desktop's config (or run `config --write-desktop`), then restart
-Claude Desktop. The server's 34 tools appear in the tools menu. Connection details for Claude Desktop and Claude Code
+Claude Desktop. The server's 35 tools appear in the tools menu. Connection details for Claude Desktop and Claude Code
 are in the [README](../README.md#quick-start).
 
 `npx -y @kartha-energy/feederline-mcp status` shows the loaded feeders and the telemetry date range. Add

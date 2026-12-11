@@ -62,7 +62,113 @@
   "type": "object"
  },
  "check_voltages": {
+  "$defs": {
+   "SecondaryDefaults": {
+    "description": "Assumed secondary where none is modelled (flicker mode): service transformer and service drop.",
+    "properties": {
+     "secondary_kv": {
+      "default": 0.24,
+      "exclusiveMinimum": 0,
+      "maximum": 1.0,
+      "title": "Secondary Kv",
+      "type": "number"
+     },
+     "service_drop_r_ohm": {
+      "default": 0.025,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Service Drop R Ohm",
+      "type": "number"
+     },
+     "service_drop_x_ohm": {
+      "default": 0.01,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Service Drop X Ohm",
+      "type": "number"
+     },
+     "transformer_kva": {
+      "default": 50.0,
+      "exclusiveMinimum": 0,
+      "maximum": 10000,
+      "title": "Transformer Kva",
+      "type": "number"
+     },
+     "transformer_pct_z": {
+      "default": 2.0,
+      "exclusiveMinimum": 0,
+      "maximum": 20,
+      "title": "Transformer Pct Z",
+      "type": "number"
+     },
+     "transformer_x_over_r": {
+      "default": 2.0,
+      "exclusiveMinimum": 0,
+      "maximum": 50,
+      "title": "Transformer X Over R",
+      "type": "number"
+     }
+    },
+    "title": "SecondaryDefaults",
+    "type": "object"
+   }
+  },
   "properties": {
+   "der_bus": {
+    "anyOf": [
+     {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Der Bus"
+   },
+   "der_kva": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Der Kva"
+   },
+   "der_kw": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Der Kw"
+   },
+   "der_phases": {
+    "anyOf": [
+     {
+      "pattern": "^(A|B|C|AB|BC|AC|ABC|s1|s2|s12)$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Der Phases"
+   },
    "limit": {
     "default": 200,
     "maximum": 5000,
@@ -84,6 +190,15 @@
     "title": "Min Pu",
     "type": "number"
    },
+   "mode": {
+    "default": "steady",
+    "enum": [
+     "steady",
+     "flicker"
+    ],
+    "title": "Mode",
+    "type": "string"
+   },
    "request_id": {
     "anyOf": [
      {
@@ -96,6 +211,17 @@
     ],
     "default": null,
     "title": "Request Id"
+   },
+   "secondary_defaults": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/SecondaryDefaults"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null
    }
   },
   "title": "CheckVoltagesInput",
