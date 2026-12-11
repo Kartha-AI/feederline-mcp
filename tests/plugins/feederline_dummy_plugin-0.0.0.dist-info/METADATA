@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: feederline-dummy-plugin
+Version: 0.0.0
+Summary: Test-only tool plug-in for feederline-mcp (tests/plugins)

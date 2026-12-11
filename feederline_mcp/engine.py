@@ -162,6 +162,7 @@ def remove_element(ctx, cls: str, name: str) -> None:
 
 
 OPEN_FILE = "Open.dss"
+OPTIONS_FILE = "Options.dss"  # solution options Save Circuit does not write
 
 
 def open_terminals(ctx) -> list[str]:
@@ -182,6 +183,7 @@ def open_terminals(ctx) -> list[str]:
 def save_circuit(ctx, directory: str) -> None:
     run(ctx, [f'Save Circuit Dir="{directory}"'])
     Path(directory, OPEN_FILE).write_text("".join(c + "\n" for c in open_terminals(ctx)))
+    Path(directory, OPTIONS_FILE).write_text(f"Set maxcontroliter={int(ctx.ActiveCircuit.Solution.MaxControlIterations)}\n")
 
 
 def redirect(ctx, master: str) -> None:
@@ -190,6 +192,9 @@ def redirect(ctx, master: str) -> None:
     opens = Path(master).with_name(OPEN_FILE)
     if opens.exists():
         run(ctx, [c for c in opens.read_text().splitlines() if c.startswith("Open Line.")])
+    options = Path(master).with_name(OPTIONS_FILE)
+    if options.exists():
+        run(ctx, [c for c in options.read_text().splitlines() if c.startswith("Set maxcontroliter=")])
     run(ctx, ["CalcVoltageBases"])
 
 

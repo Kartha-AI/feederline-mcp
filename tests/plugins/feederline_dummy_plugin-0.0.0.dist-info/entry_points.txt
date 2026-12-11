@@ -1,0 +1,2 @@
+[feederline_mcp.tools]
+dummy = feederline_dummy_plugin:register

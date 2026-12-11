@@ -8,11 +8,13 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from ..adapters.base import DataSource, ModelVersion, Principal
-from . import emit, queries
+from . import emit, overlay, queries
 from .report import Head, fresh, model_version, seed_loads, stale_switches
 from .scope import ScopeError, trace
 
-__all__ = ["CompiledFeeder", "ScopeError", "compile_feeder"]
+__all__ = ["CompiledFeeder", "OverlayError", "ScopeError", "compile_feeder"]
+
+OverlayError = overlay.OverlayError
 
 
 @dataclass
@@ -34,7 +36,7 @@ class CompiledFeeder:
 
 
 def compile_feeder(ds: DataSource, principal: Principal, root_mrid: UUID, case: str, region_code: str,
-                   now: datetime | None = None) -> CompiledFeeder:
+                   now: datetime | None = None, der_overlay: list[overlay.DerOverlayRow] | None = None) -> CompiledFeeder:
     now = now or datetime.now(UTC)
     regions = principal.region_codes
     sc = trace(ds, principal, root_mrid, case, region_code)
@@ -89,6 +91,18 @@ def compile_feeder(ds: DataSource, principal: Principal, root_mrid: UUID, case: 
         emit.capacitor(r, out)
     for r in ders:
         emit.der(r, out)
+    overlay_record: list[dict] = []
+    if der_overlay:
+        nominal_at: dict[str, float] = {}
+        for r in (*segments, *switches):
+            for cn in (r["cn1"], r["cn2"]):
+                nominal_at.setdefault(str(cn), float(r["nominal_voltage"] or 0))
+        for r in (*loads, *caps, *ders):
+            nominal_at.setdefault(str(r["cn"]), float(r["nominal_voltage"] or 0))
+        phases_at = overlay.bus_phases((*segments, *switches, *transformers, *loads, *caps, *ders))
+        overlay_record = overlay.apply(der_overlay, nodes, phases_at, nominal_at, out)
+        warnings += [f"der_overlay {r['id'] or r['dss_name']}: fault_current_pu not given, {r['fault_current_pu']} used"
+                     for r in overlay_record if r["fault_current_pu_defaulted"]]
     bases = emit.voltage_bases(
         [nominal]
         + [r["nominal_voltage"] for g in (segments, switches, loads, caps, ders) for r in g if r.get("nominal_voltage")]
@@ -107,6 +121,7 @@ def compile_feeder(ds: DataSource, principal: Principal, root_mrid: UUID, case: 
         rows=(segments, switches, transformers, loads, caps, ders), seeding=seeding,
         defaulted_impedances=out.defaulted_impedances, stale=stale, warnings=warnings,
     )
+    model.der_overlay = overlay_record
     bus_nominal: dict[str, float] = {}
     for r in (*segments, *switches):
         for cn in (r["cn1"], r["cn2"]):

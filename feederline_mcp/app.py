@@ -19,6 +19,7 @@ from .adapters.base import Auth, AuthError
 from .sessions import SessionStore
 from .tools import register_all
 from .tools._runner import Services
+from .tools.plugins import register_plugins
 from .transport import McpMetaMiddleware, RehydratingSessionManager
 
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(message)s")
@@ -91,6 +92,7 @@ def create_app(settings: config.Settings | None = None):
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
     )
     register_all(mcp, services)
+    plugins = register_plugins(mcp, services, settings.tool_plugins)
     # Sessions survive a replica change or restart: see transport.RehydratingSessionManager.
     mcp._session_manager = RehydratingSessionManager(
         app=mcp._mcp_server, json_response=mcp.settings.json_response, stateless=False,
@@ -105,6 +107,8 @@ def create_app(settings: config.Settings | None = None):
         details = await anyio.to_thread.run_sync(adapter_health, ds, mirror)
         body["status"] = details.get("status", "ok")
         body = {**details, **body}
+        if plugins:
+            body["plugins"] = {name: len(tools) for name, tools in plugins.items()}
         try:
             ds.query("SELECT 1 AS ok", {}, ["*"])
         except Exception as e:  # report, don't crash the probe
@@ -133,6 +137,7 @@ def create_app(settings: config.Settings | None = None):
     app.add_middleware(AuthMiddleware, auth=auth)
     app.add_middleware(McpMetaMiddleware, max_body=mcp.settings.max_request_body_size, open_paths=OPEN_PATHS)
     app.state.services = services
+    app.state.plugins = plugins
     return app
 
 

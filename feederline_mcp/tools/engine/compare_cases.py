@@ -9,7 +9,7 @@ from mcp.server.fastmcp import Context
 from pydantic import BaseModel, Field, model_validator
 
 from ... import engine
-from ...compiler import ScopeError, compile_feeder
+from ...compiler import ScopeError, compile_feeder, overlay
 from ...sessions import Session
 from ...shapes import TableData, columns, dump
 from ...studies import Envelope, ToolError
@@ -59,7 +59,8 @@ def execute(services: Services, s: Session, args: CompareCasesInput) -> Output:
     with services.store.sweep(s):
         if args.baseline != "current":
             try:
-                compiled = compile_feeder(services.ds, s.principal, s.model.root_mrid, args.baseline, s.model.region_code)
+                compiled = compile_feeder(services.ds, s.principal, s.model.root_mrid, args.baseline, s.model.region_code,
+                                          der_overlay=overlay.rows_from_record(s.model.der_overlay) or None)
             except ScopeError as e:
                 raise ToolError("not_found", str(e)) from None
             engine.run(s.dss, compiled.commands)

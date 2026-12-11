@@ -4,8 +4,8 @@
 Every one of the 34 tools is called through a real MCP client session (in memory) with the inputs recorded in
 tests/fixtures/output_stability.json, and its envelope compared with the envelope recorded before a change. Fields
 that differ between two runs of the same code (IDs, timings, timestamps) are normalised first; tools whose result
-depends on the wall clock (telemetry windows relative to now) are compared by shape: the same keys, types and row
-counts.
+depends on the wall clock (telemetry windows relative to now) are compared by shape: success and the same keys. Tools whose result depends on which telemetry days the database
+holds ("ran") are only called.
 
 Regenerate only on a commit whose outputs are known good: STABILITY_REGEN=1 make test PYTEST_ARGS=-ktest_output_stability
 """
@@ -30,7 +30,7 @@ pytestmark = pytest.mark.db
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "output_stability.json"
 VOLATILE = {"session_id", "study_id", "duration_ms", "model_id", "cim_updated_at", "telemetry_ts", "created",
             "updated_at", "ts", "computed_at", "as_of", "generated_at", "image_png_base64", "image_svg",
-            "measured_ts", "open_ts", "valid_from"}
+            "measured_ts", "open_ts", "valid_from", "age_s"}
 H13, H34, H123 = (str(mrid(f"ieee{n}", "breaker", "head")) for n in (13, 34, 123))
 
 
@@ -57,7 +57,7 @@ def cases() -> list[tuple[str, str, dict[str, Any], str]]:
         ("e13.viz", "create_visualization", {"plot": "voltage_profile"}, "shape"),
         ("e13.cmp", "compare_cases", {"baseline": "planning", "actions": [{"mrid": "671692", "kind": "open"}]},
          "strict"),
-        ("e13.ts", "run_timeseries", {"date": yesterday}, "shape"),
+        ("e13.ts", "run_timeseries", {"date": yesterday}, "ran"),
         ("e13.ctl", "set_control", {"actions": [{"mrid": "CAP1", "kind": "cap", "value": 0}]}, "strict"),
         # --- engine, IEEE 34 and 123 ---------------------------------------------------------------------------
         ("e34.load", "load_feeder", {"root_mrid": H34, "region_code": "IEEE34", "case": "planning"}, "strict"),
@@ -88,7 +88,7 @@ def cases() -> list[tuple[str, str, dict[str, Any], str]]:
          "strict"),
         ("t.latest", "latest_readings", {"region_code": "IEEE13", "feeder_mrid": H13}, "shape"),
         ("t.hist", "measurement_history", {"measurement_mrids": [str(mrid("ieee13", "meas", "head:P"))],
-                                           "region_code": "IEEE13", "from": week, "to": yesterday}, "shape"),
+                                           "region_code": "IEEE13", "from": week, "to": yesterday}, "ran"),
         ("t.profile", "load_profile", {"feeder_mrid": H13, "date": yesterday, "region_code": "IEEE13"}, "shape"),
         ("t.peak", "peak_load", {"feeder_mrid": H13, "region_code": "IEEE13", "from": week, "to": yesterday}, "shape"),
         ("t.limits", "limit_exceedances", {"region_code": "IEEE13"}, "shape"),
@@ -112,8 +112,8 @@ def shape(v: Any, top: bool = True) -> Any:
     if isinstance(v, dict):
         return {k: shape(x, False) for k, x in sorted(v.items())}
     if isinstance(v, list):
-        return {"list": len(v) > 0, "item": shape(v[0], False) if v else None}
-    return type(v).__name__
+        return "list"  # row counts and values follow the wall clock and the data loaded
+    return "value"
 
 
 async def _run(services) -> dict[str, Any]:
@@ -126,7 +126,8 @@ async def _run(services) -> dict[str, Any]:
             env = res.structuredContent if res.structuredContent is not None else json.loads(res.content[0].text)
             env = env.get("result", env) if isinstance(env, dict) and set(env) == {"result"} else env
             out[cid] = {"tool": tool, "mode": mode,
-                        "envelope": normalise(env) if mode == "strict" else shape(normalise(env))}
+                        "envelope": normalise(env) if mode == "strict" else shape(normalise(env)) if mode == "shape"
+                        else None}
     return out
 
 

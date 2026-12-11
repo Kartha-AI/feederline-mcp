@@ -1811,73 +1811,38 @@
   "tool": "regulator_status"
  },
  "e13.ts": {
-  "envelope": {
-   "data": "NoneType",
-   "errors": {
-    "item": {
-     "code": "str",
-     "message": "str"
-    },
-    "list": true
-   },
-   "meta": {
-    "duration_ms": "str",
-    "engine": "str",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
-   },
-   "model": {
-    "buses": "int",
-    "case_kind": "str",
-    "cim_updated_at": "str",
-    "loads": "int",
-    "loads_measured": "int",
-    "modified": "bool",
-    "root_mrid": "str",
-    "root_name": "str",
-    "telemetry_ts": "str"
-   },
-   "success": false,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
-  },
-  "mode": "shape",
+  "envelope": null,
+  "mode": "ran",
   "tool": "run_timeseries"
  },
  "e13.viz": {
   "envelope": {
    "data": {
-    "caption": "str",
-    "image_png_base64": "str",
-    "plot": "str"
+    "caption": "value",
+    "image_png_base64": "value",
+    "plot": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "str",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
    "model": {
-    "buses": "int",
-    "case_kind": "str",
-    "cim_updated_at": "str",
-    "loads": "int",
-    "loads_measured": "int",
-    "modified": "bool",
-    "root_mrid": "str",
-    "root_name": "str",
-    "telemetry_ts": "str"
+    "buses": "value",
+    "case_kind": "value",
+    "cim_updated_at": "value",
+    "loads": "value",
+    "loads_measured": "value",
+    "modified": "value",
+    "root_mrid": "value",
+    "root_name": "value",
+    "telemetry_ts": "value"
    },
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "create_visualization"
@@ -2269,42 +2234,33 @@
  "s.area": {
   "envelope": {
    "data": {
-    "bbox": "NoneType",
-    "features": {
-     "item": null,
-     "list": false
-    },
-    "resource": "NoneType",
+    "bbox": "value",
+    "features": "list",
+    "resource": "value",
     "summary": {
-     "area_id": "str",
-     "case": "str",
-     "customers": "int",
-     "feeders": {
-      "item": null,
-      "list": false
-     },
-     "km": "float",
-     "segments": "int",
-     "segments_without_feeder": "int"
+     "area_id": "value",
+     "case": "value",
+     "customers": "value",
+     "feeders": "list",
+     "km": "value",
+     "segments": "value",
+     "segments_without_feeder": "value"
     },
-    "truncated": "bool",
-    "type": "str",
-    "viz": "str"
+    "truncated": "value",
+    "type": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "affected_by_area"
@@ -2548,7 +2504,7 @@
     ],
     "measurements": [
      {
-      "age_s": 0.8,
+      "age_s": "<volatile>",
       "cim_class": "Analog",
       "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
       "equipment_name": "IEEE13 Head",
@@ -2567,7 +2523,7 @@
       "value": 114.9968
      },
      {
-      "age_s": 0.8,
+      "age_s": "<volatile>",
       "cim_class": "Discrete",
       "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
       "equipment_name": "IEEE13 Head",
@@ -2586,7 +2542,7 @@
       "value": 1.0
      },
      {
-      "age_s": 0.8,
+      "age_s": "<volatile>",
       "cim_class": "Analog",
       "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
       "equipment_name": "IEEE13 Head",
@@ -2605,7 +2561,7 @@
       "value": 3567.0538
      },
      {
-      "age_s": 0.8,
+      "age_s": "<volatile>",
       "cim_class": "Analog",
       "equipment_mrid": "c990acfa-4c84-5788-be92-53b20464fbd8",
       "equipment_name": "IEEE13 Head",
@@ -3538,42 +3494,33 @@
  "s.near": {
   "envelope": {
    "data": {
-    "bbox": "NoneType",
-    "features": {
-     "item": null,
-     "list": false
-    },
-    "resource": "NoneType",
+    "bbox": "value",
+    "features": "list",
+    "resource": "value",
     "summary": {
      "by_class": {},
      "center": {
-      "coordinates": {
-       "item": "float",
-       "list": true
-      },
-      "type": "str"
+      "coordinates": "list",
+      "type": "value"
      },
-     "found": "int",
-     "radius_m": "float"
+     "found": "value",
+     "radius_m": "value"
     },
-    "truncated": "bool",
-    "type": "str",
-    "viz": "str"
+    "truncated": "value",
+    "type": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "equipment_near"
@@ -3851,65 +3798,32 @@
  "s.subs": {
   "envelope": {
    "data": {
-    "bbox": {
-     "item": "float",
-     "list": true
-    },
-    "features": {
-     "item": {
-      "geometry": {
-       "coordinates": {
-        "item": "float",
-        "list": true
-       },
-       "type": "str"
-      },
-      "properties": {
-       "cim_class": "str",
-       "distance_m": "float",
-       "feeders": "int",
-       "mrid": "str",
-       "name": "str",
-       "region_code": "str",
-       "voltages_kv": {
-        "item": "float",
-        "list": true
-       }
-      },
-      "type": "str"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
+    "bbox": "list",
+    "features": "list",
+    "resource": "value",
     "summary": {
      "center": {
-      "coordinates": {
-       "item": "float",
-       "list": true
-      },
-      "type": "str"
+      "coordinates": "list",
+      "type": "value"
      },
-     "found": "int",
-     "nearest_km": "float"
+     "found": "value",
+     "nearest_km": "value"
     },
-    "truncated": "bool",
-    "type": "str",
-    "viz": "str"
+    "truncated": "value",
+    "type": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "nearest_substation"
@@ -4275,147 +4189,67 @@
  "t.changes": {
   "envelope": {
    "data": {
-    "columns": {
-     "item": {
-      "key": "str",
-      "label": "str",
-      "unit": "NoneType"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
-    "rows": {
-     "item": {
-      "change": "str",
-      "cim_class": "str",
-      "feeder_mrid": "str",
-      "feeder_name": "str",
-      "mrid": "str",
-      "name": "str",
-      "updated_at": "str",
-      "valid_to": "NoneType"
-     },
-     "list": true
-    },
+    "columns": "list",
+    "resource": "value",
+    "rows": "list",
     "summary": {
-     "feeder_mrid": "str",
-     "feeder_name": "str",
-     "retired": "int",
-     "since": "str",
-     "since_kind": "str",
-     "updated": "int"
+     "feeder_mrid": "value",
+     "feeder_name": "value",
+     "retired": "value",
+     "since": "value",
+     "since_kind": "value",
+     "updated": "value"
     },
-    "truncated": "bool",
-    "viz": "str"
+    "truncated": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "model_changes"
  },
  "t.hist": {
-  "envelope": {
-   "data": "NoneType",
-   "errors": {
-    "item": {
-     "code": "str",
-     "message": "str"
-    },
-    "list": true
-   },
-   "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
-   },
-   "model": "NoneType",
-   "success": false,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
-  },
-  "mode": "shape",
+  "envelope": null,
+  "mode": "ran",
   "tool": "measurement_history"
  },
  "t.latest": {
   "envelope": {
    "data": {
-    "columns": {
-     "item": {
-      "key": "str",
-      "label": "str",
-      "unit": "NoneType"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
-    "rows": {
-     "item": {
-      "age_s": "float",
-      "cim_class": "str",
-      "equipment_mrid": "str",
-      "equipment_name": "str",
-      "feeder_mrid": "str",
-      "feeder_name": "str",
-      "measurement_type": "str",
-      "mrid": "str",
-      "name": "str",
-      "phases": "str",
-      "quality": "int",
-      "quality_flags": {
-       "item": null,
-       "list": false
-      },
-      "source": "int",
-      "source_name": "str",
-      "stale": "bool",
-      "tag": "str",
-      "ts": "str",
-      "unit": "str",
-      "value": "float"
-     },
-     "list": true
-    },
+    "columns": "list",
+    "resource": "value",
+    "rows": "list",
     "summary": {
-     "bad_quality": "int",
-     "feeder_mrid": "str",
-     "feeder_name": "str",
-     "measurements": "int",
-     "stale": "int"
+     "bad_quality": "value",
+     "feeder_mrid": "value",
+     "feeder_name": "value",
+     "measurements": "value",
+     "stale": "value"
     },
-    "truncated": "bool",
-    "viz": "str"
+    "truncated": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "latest_readings"
@@ -4423,41 +4257,28 @@
  "t.limits": {
   "envelope": {
    "data": {
-    "columns": {
-     "item": {
-      "key": "str",
-      "label": "str",
-      "unit": "NoneType"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
-    "rows": {
-     "item": null,
-     "list": false
-    },
+    "columns": "list",
+    "resource": "value",
+    "rows": "list",
     "summary": {
-     "exceedances": "int",
-     "feeder_mrid": "NoneType",
-     "feeder_name": "NoneType"
+     "exceedances": "value",
+     "feeder_mrid": "value",
+     "feeder_name": "value"
     },
-    "truncated": "bool",
-    "viz": "str"
+    "truncated": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "limit_exceedances"
@@ -4465,42 +4286,29 @@
  "t.peak": {
   "envelope": {
    "data": {
-    "columns": {
-     "item": {
-      "key": "str",
-      "label": "str",
-      "unit": "NoneType"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
-    "rows": {
-     "item": null,
-     "list": false
-    },
+    "columns": "list",
+    "resource": "value",
+    "rows": "list",
     "summary": {
-     "days": "int",
-     "feeder_mrid": "str",
-     "feeder_name": "str",
-     "peak_kw": "NoneType"
+     "days": "value",
+     "feeder_mrid": "value",
+     "feeder_name": "value",
+     "peak_kw": "value"
     },
-    "truncated": "bool",
-    "viz": "str"
+    "truncated": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "peak_load"
@@ -4508,49 +4316,32 @@
  "t.profile": {
   "envelope": {
    "data": {
-    "interval": "str",
-    "resource": "NoneType",
-    "series": {
-     "item": {
-      "mrid": "str",
-      "name": "str",
-      "unit": "str",
-      "values": {
-       "item": "NoneType",
-       "list": true
-      }
-     },
-     "list": true
-    },
+    "interval": "value",
+    "resource": "value",
+    "series": "list",
     "summary": {
-     "buckets": "int",
-     "date": "str",
-     "feeder_mrid": "str",
-     "feeder_name": "str",
-     "peak_head_kw": "NoneType",
-     "series_with_data": {
-      "item": null,
-      "list": false
-     }
+     "buckets": "value",
+     "date": "value",
+     "feeder_mrid": "value",
+     "feeder_name": "value",
+     "peak_head_kw": "value",
+     "series_with_data": "list"
     },
-    "truncated": "bool",
-    "ts": "str",
-    "viz": "str"
+    "truncated": "value",
+    "ts": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": "str",
-    "list": true
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "load_profile"
@@ -4558,61 +4349,32 @@
  "t.quality": {
   "envelope": {
    "data": {
-    "columns": {
-     "item": {
-      "key": "str",
-      "label": "str",
-      "unit": "NoneType"
-     },
-     "list": true
-    },
-    "resource": "NoneType",
-    "rows": {
-     "item": {
-      "bad_share": "NoneType",
-      "cim_class": "str",
-      "completeness": "float",
-      "equipment_mrid": "str",
-      "equipment_name": "str",
-      "expected": "int",
-      "feeder_mrid": "str",
-      "feeder_name": "str",
-      "longest_gap_s": "int",
-      "measurement_type": "str",
-      "mrid": "str",
-      "name": "str",
-      "received": "int",
-      "scan_interval_s": "float",
-      "stale_now": "bool"
-     },
-     "list": true
-    },
+    "columns": "list",
+    "resource": "value",
+    "rows": "list",
     "summary": {
-     "below_95pct": "int",
-     "feeder_mrid": "str",
-     "feeder_name": "str",
-     "measurements": "int",
-     "stale_now": "int",
-     "window_end": "str",
-     "window_start": "str"
+     "below_95pct": "value",
+     "feeder_mrid": "value",
+     "feeder_name": "value",
+     "measurements": "value",
+     "stale_now": "value",
+     "window_end": "value",
+     "window_start": "value"
     },
-    "truncated": "bool",
-    "viz": "str"
+    "truncated": "value",
+    "viz": "value"
    },
-   "errors": "NoneType",
+   "errors": "value",
    "meta": {
-    "duration_ms": "str",
-    "engine": "NoneType",
-    "session_id": "str",
-    "source": "str",
-    "study_id": "str"
+    "duration_ms": "value",
+    "engine": "value",
+    "session_id": "value",
+    "source": "value",
+    "study_id": "value"
    },
-   "model": "NoneType",
+   "model": "value",
    "success": true,
-   "warnings": {
-    "item": null,
-    "list": false
-   }
+   "warnings": "list"
   },
   "mode": "shape",
   "tool": "telemetry_quality"

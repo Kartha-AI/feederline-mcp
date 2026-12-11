@@ -42,9 +42,12 @@ class ModelVersion:
     principal: str = ""
     warnings: list[str] = field(default_factory=list)
     modified: bool = False  # the session circuit was changed by set_control after compile
+    der_overlay: list[dict[str, Any]] = field(default_factory=list)  # load_feeder der_overlay rows, as resolved
 
     def report(self) -> dict[str, Any]:
         d = asdict(self)
+        if not d["der_overlay"]:
+            d.pop("der_overlay")  # unchanged report for a feeder compiled without an overlay
         for k in ("model_id", "root_mrid"):
             d[k] = str(d[k])
         for k in ("cim_updated_at", "telemetry_ts"):

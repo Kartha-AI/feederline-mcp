@@ -34,6 +34,8 @@ class Settings:
     snapshot_dir: Path = field(default_factory=lambda: Path(os.environ.get("SNAPSHOT_DIR", "data/snapshots")))
     snapshot_ttl_s: int = field(default_factory=lambda: int(os.environ.get("SNAPSHOT_TTL_S", "86400")))
     history_dir: Path = field(default_factory=lambda: Path(os.environ.get("HISTORY_DIR", "data/parquet")))
+    # Tool plug-ins (entry-point group feederline_mcp.tools): None or "*" all installed, "none", or a comma list.
+    tool_plugins: str | None = field(default_factory=lambda: os.environ.get("FEEDERLINE_MCP_TOOL_PLUGINS"))
 
 
 Adapter = tuple[DataSource, StudySink, Auth, SnapshotMirror | None]

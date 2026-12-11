@@ -341,6 +341,112 @@
   "type": "object"
  },
  "load_feeder": {
+  "$defs": {
+   "DerOverlayRow": {
+    "additionalProperties": false,
+    "description": "One DER to add to the session circuit. kW is the AC output studied (full export), kVA the inverter rating.",
+    "properties": {
+     "bus": {
+      "description": "Connectivity node mRID, name or DSS bus name",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Bus",
+      "type": "string"
+     },
+     "control_mode": {
+      "default": "unity_pf",
+      "enum": [
+       "unity_pf",
+       "fixed_pf",
+       "volt_var",
+       "volt_watt",
+       "volt_var_volt_watt"
+      ],
+      "title": "Control Mode",
+      "type": "string"
+     },
+     "fault_current_pu": {
+      "anyOf": [
+       {
+        "maximum": 3.0,
+        "minimum": 1.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Fault current as a multiple of rated current (default 1.2)",
+      "title": "Fault Current Pu"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Caller's reference (e.g. a queue or application id), echoed in the model record",
+      "title": "Id"
+     },
+     "kva": {
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "title": "Kva",
+      "type": "number"
+     },
+     "kw": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Kw",
+      "type": "number"
+     },
+     "pf": {
+      "anyOf": [
+       {
+        "maximum": 1,
+        "minimum": -1,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Fixed power factor, fixed_pf only (|pf| >= 0.8)",
+      "title": "Pf"
+     },
+     "phases": {
+      "description": "A, B, C, AB, BC, AC, ABC, or split-phase s1, s2, s12",
+      "title": "Phases",
+      "type": "string"
+     },
+     "technology": {
+      "default": "pv",
+      "enum": [
+       "pv",
+       "storage",
+       "pv_storage"
+      ],
+      "title": "Technology",
+      "type": "string"
+     }
+    },
+    "required": [
+     "bus",
+     "phases",
+     "kw",
+     "kva"
+    ],
+    "title": "DerOverlayRow",
+    "type": "object"
+   }
+  },
   "properties": {
    "case": {
     "default": "operational",
@@ -350,6 +456,14 @@
     ],
     "title": "Case",
     "type": "string"
+   },
+   "der_overlay": {
+    "items": {
+     "$ref": "#/$defs/DerOverlayRow"
+    },
+    "maxItems": 500,
+    "title": "Der Overlay",
+    "type": "array"
    },
    "region_code": {
     "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
