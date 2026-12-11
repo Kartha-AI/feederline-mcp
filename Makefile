@@ -11,7 +11,7 @@ HOT_DAYS      ?= 14
 HISTORY_DIR   ?= data/parquet
 YESTERDAY     := $(shell date -v-1d +%F 2>/dev/null || date -d yesterday +%F)
 
-.PHONY: kafka ha-check up down demo status npm-build version-check load-ieee load-smartds load-hifld load-pecan sim rotate refresh-rollups archive test test-unit inspect lint fixtures
+.PHONY: kafka ha-check up down demo status npm-build npm-readme version-check load-ieee load-smartds load-hifld load-pecan sim rotate refresh-rollups archive test test-unit inspect lint fixtures
 
 up:            ## compose up with migrations
 	@mkdir -p data/snapshots data/parquet  # create as the host user; on Linux docker would create the ./data mount as root
@@ -81,8 +81,12 @@ kafka:         ## Redpanda + the Kafka writer (compose profile kafka; host port 
 ha-check:      ## two replicas behind nginx: stop the one holding a session, the other must serve it
 	MCP_PORT=$(MCP_PORT) uv run python deploy/failover_check.py
 
-npm-build:     ## build and test the npm CLI (npm/)
+npm-build:     ## build and test the npm CLI (npm/); npm/README.md must match README.md
+	uv run --no-project python scripts/sync_npm_readme.py --check
 	cd npm && npm ci && npm run build && npm test
+
+npm-readme:    ## regenerate npm/README.md (the npm package page) from README.md
+	uv run --no-project python scripts/sync_npm_readme.py
 
 version-check: ## the Python package, npm package and image tags share one version
 	uv run python scripts/check_versions.py

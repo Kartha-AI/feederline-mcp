@@ -8,6 +8,23 @@ can run power-flow, hosting-capacity, voltage, fault and time-series studies on 
 
 Built and maintained by [Kartha Energy](https://kartha.energy), the energy and utilities practice of Kartha AI.
 
+## What's new in 0.5.0
+
+- **Protection check with DER.** New engine tool `check_protection` (35 tools): interrupting duty, reach, sympathetic
+  tripping, coordination, reclosing and grounding, per protective device on the path from the point of
+  interconnection. Device settings and time-current curves load with `feederline-mcp-admin load protection`
+  (synthetic settings for IEEE 34 and 123 included). The method is pending review by a utility protection engineer.
+- **Flicker.** `check_voltages` takes `mode="flicker"`: rapid voltage change when the DER trips, at the DER service,
+  the service transformer and the worst neighbour on it.
+- **DER fault contribution.** `fault_study` takes `include_der_contribution`: per-DER and total DER fault current at
+  the faulted bus, and fault current without and with DER.
+- **Proposed DER without editing the model.** `load_feeder` takes a `der_overlay` of DER that is not in the CIM
+  model yet; it is added to the session circuit, reported, and kept when the session is restored.
+- **Tool plug-ins.** Other packages can add MCP tools through the `feederline_mcp.tools` entry point and reuse the
+  core's envelope, session lock and save-and-restore ([plug-in API](docs/tools-contract.md#tool-plug-ins)).
+- **Compatible.** Every existing tool returns the same output for the same input as in 0.4.0 (golden tests).
+  Full list in the [changelog](CHANGELOG.md).
+
 ## In Claude Desktop
 
 Claude calls the tools, then draws the results. Each screenshot is one prompt.
@@ -28,7 +45,7 @@ Claude calls the tools, then draws the results. Each screenshot is one prompt.
 
 [![feederline-mcp architecture: Claude clients, the MCP server with SQL and engine tools, PostgreSQL with PostGIS and pgRouting, and the public data sources](images/arch.png)](images/arch.png)
 
-[![The 34 tools: 14 engine tools and 20 SQL tools, grouped by purpose](images/tools.png)](images/tools.png)
+[![The 35 tools: 15 engine tools and 20 SQL tools, grouped by purpose](images/tools.png)](images/tools.png)
 
 > **Public data only.** The local stack is for public datasets (IEEE test feeders, NREL SMART-DS, HIFLD-schema
 > mirrors). Real utility network models and loading are CEII (Critical Energy/Electric Infrastructure Information)

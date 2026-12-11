@@ -8,27 +8,44 @@ can run power-flow, hosting-capacity, voltage, fault and time-series studies on 
 
 Built and maintained by [Kartha Energy](https://kartha.energy), the energy and utilities practice of Kartha AI.
 
+## What's new in 0.5.0
+
+- **Protection check with DER.** New engine tool `check_protection` (35 tools): interrupting duty, reach, sympathetic
+  tripping, coordination, reclosing and grounding, per protective device on the path from the point of
+  interconnection. Device settings and time-current curves load with `feederline-mcp-admin load protection`
+  (synthetic settings for IEEE 34 and 123 included). The method is pending review by a utility protection engineer.
+- **Flicker.** `check_voltages` takes `mode="flicker"`: rapid voltage change when the DER trips, at the DER service,
+  the service transformer and the worst neighbour on it.
+- **DER fault contribution.** `fault_study` takes `include_der_contribution`: per-DER and total DER fault current at
+  the faulted bus, and fault current without and with DER.
+- **Proposed DER without editing the model.** `load_feeder` takes a `der_overlay` of DER that is not in the CIM
+  model yet; it is added to the session circuit, reported, and kept when the session is restored.
+- **Tool plug-ins.** Other packages can add MCP tools through the `feederline_mcp.tools` entry point and reuse the
+  core's envelope, session lock and save-and-restore ([plug-in API](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/docs/tools-contract.md#tool-plug-ins)).
+- **Compatible.** Every existing tool returns the same output for the same input as in 0.4.0 (golden tests).
+  Full list in the [changelog](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/CHANGELOG.md).
+
 ## In Claude Desktop
 
 Claude calls the tools, then draws the results. Each screenshot is one prompt.
 
 > "Plot the voltage profile by phase against distance from the head, with 0.95 and 1.05 pu limit lines."
 
-[![Voltage profile by phase against distance from the feeder head on IEEE 123, with 0.95 and 1.05 pu limit lines](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/main/images/plot.png)](https://github.com/Kartha-AI/feederline-mcp/blob/main/images/plot.png)
+[![Voltage profile by phase against distance from the feeder head on IEEE 123, with 0.95 and 1.05 pu limit lines](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/plot.png)](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/plot.png)
 
 > "Load Feeder 123 on IEEE 123, run a power flow, and show line loading above 50% on the map in-line."
 
-[![IEEE 123 feeder map with lines above 50% loading highlighted by loading band](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/main/images/map.png)](https://github.com/Kartha-AI/feederline-mcp/blob/main/images/map.png)
+[![IEEE 123 feeder map with lines above 50% loading highlighted by loading band](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/map.png)](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/map.png)
 
 > "Analyze PV hosting capacity at bus 65 on IEEE 123 in 250 kW steps up to 3,000 kW. Plot max voltage and max loading per step, and tell me which limit binds."
 
-[![PV hosting capacity sweep at bus 65 on IEEE 123: max voltage and max line loading per step, with the 500 kW hosting capacity marked](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/main/images/chart.png)](https://github.com/Kartha-AI/feederline-mcp/blob/main/images/chart.png)
+[![PV hosting capacity sweep at bus 65 on IEEE 123: max voltage and max line loading per step, with the 500 kW hosting capacity marked](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/chart.png)](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/chart.png)
 
 ## Architecture
 
-[![feederline-mcp architecture: Claude clients, the MCP server with SQL and engine tools, PostgreSQL with PostGIS and pgRouting, and the public data sources](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/main/images/arch.png)](https://github.com/Kartha-AI/feederline-mcp/blob/main/images/arch.png)
+[![feederline-mcp architecture: Claude clients, the MCP server with SQL and engine tools, PostgreSQL with PostGIS and pgRouting, and the public data sources](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/arch.png)](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/arch.png)
 
-[![The 34 tools: 14 engine tools and 20 SQL tools, grouped by purpose](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/main/images/tools.png)](https://github.com/Kartha-AI/feederline-mcp/blob/main/images/tools.png)
+[![The 35 tools: 15 engine tools and 20 SQL tools, grouped by purpose](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/tools.png)](https://raw.githubusercontent.com/Kartha-AI/feederline-mcp/v0.5.0/images/tools.png)
 
 > **Public data only.** The local stack is for public datasets (IEEE test feeders, NREL SMART-DS, HIFLD-schema
 > mirrors). Real utility network models and loading are CEII (Critical Energy/Electric Infrastructure Information)
@@ -63,7 +80,7 @@ or run `npx -y @kartha-energy/feederline-mcp config --write-desktop`, which merg
 }
 ```
 
-Restart Claude Desktop; the 34 tools appear in the tools menu. `connect` is a stdio bridge to the local server: it
+Restart Claude Desktop; the 35 tools appear in the tools menu. `connect` is a stdio bridge to the local server: it
 reads the token from `~/.feederline-mcp/config.json` and starts the stack if it isn't running.
 
 ### Connect Claude Code
@@ -82,7 +99,7 @@ Notes:
 
 ## What you can ask
 
-The [Claude playbook](https://github.com/Kartha-AI/feederline-mcp/blob/main/docs/playbook.md) is a 13-lesson learning path for Claude Desktop: concepts, prompts to type,
+The [Claude playbook](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/docs/playbook.md) is a 13-lesson learning path for Claude Desktop: concepts, prompts to type,
 what to look for in each answer, a prompt cheat sheet and a self-check quiz. A few prompts from it:
 
 - "List the feeders available, with region, substation and nominal voltage."
@@ -93,11 +110,11 @@ what to look for in each answer, a prompt cheat sheet and a self-check quiz. A f
 
 ## Tools
 
-34 MCP tools in two families, every result in the same envelope (`success`, `data`, `model`, `warnings`, `errors`, `meta`):
+35 MCP tools in two families, every result in the same envelope (`success`, `data`, `model`, `warnings`, `errors`, `meta`):
 
 - **Engine** (need `load_feeder` first): `load_feeder`, `run_power_flow`, `check_voltages`, `analyze_capacity`,
   `optimize_der`, `run_timeseries`, `create_visualization`, `set_control`, `compare_cases`, `fault_study`,
-  `phase_balance`, `losses_by_segment`, `line_loading`, `regulator_status`.
+  `phase_balance`, `losses_by_segment`, `line_loading`, `regulator_status`, `check_protection`.
 - **SQL** (straight from Postgres, no session): lookup (`search_equipment`, `describe_equipment`), topology
   (`trace_downstream`, `trace_upstream`, `find_path`, `isolate`, `tie_options`, `connectivity_report`), spatial
   (`equipment_near`, `nearest_substation`, `affected_by_area`, `feeder_geometry`), telemetry (`latest_readings`,
@@ -162,7 +179,6 @@ make lint        # ruff + import-linter (tools/ and compiler/ depend only on ada
 path never does.
 
 
-
 ### Adapters
 
 The server reads a `DataSource`, writes a `StudySink` and trusts an `Auth` (protocols in
@@ -183,6 +199,11 @@ mybackend = "my_package.adapter:build"   # build(settings) -> (DataSource, Study
   before you trust it. Only the principal that opened a session can use it. `GET` and `DELETE` requests have no
   `_meta`, so they must resolve to that same principal another way. See `Auth` in `adapters/base.py`.
 
+### Tool plug-ins
+
+A package can add MCP tools through the entry-point group `feederline_mcp.tools`, using the core's envelope, session
+lock and save-and-restore. See [docs/tools-contract.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/docs/tools-contract.md#tool-plug-ins).
+
 Any Postgres 16+ with PostGIS 3.4+ and pgRouting 3.4+ runs the schema. Sessions rehydrate on any replica from a
 shared snapshot directory (`SNAPSHOT_DIR`).
 
@@ -190,15 +211,16 @@ shared snapshot directory (`SNAPSHOT_DIR`).
 
 | Document | What it covers |
 | --- | --- |
-| [docs/playbook.md](https://github.com/Kartha-AI/feederline-mcp/blob/main/docs/playbook.md) | Learning the grid with Claude Desktop: concepts, 13 lessons, cheat sheet, quiz |
-| [tests/inspector.md](https://github.com/Kartha-AI/feederline-mcp/blob/main/tests/inspector.md) | Exploring every tool with the MCP Inspector, field by field |
+| [docs/playbook.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/docs/playbook.md) | Learning the grid with Claude Desktop: concepts, 13 lessons, cheat sheet, quiz |
+| [docs/tools-contract.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/docs/tools-contract.md) | The envelope, compatibility rules, additions per release, the plug-in API |
+| [tests/inspector.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/tests/inspector.md) | Exploring every tool with the MCP Inspector, field by field |
 
 ## Contributing, security, license
 
-- [CONTRIBUTING.md](https://github.com/Kartha-AI/feederline-mcp/blob/main/CONTRIBUTING.md): DCO sign-off (`git commit -s`), running the tests, code rules.
-- [SECURITY.md](https://github.com/Kartha-AI/feederline-mcp/blob/main/SECURITY.md): report vulnerabilities privately.
-- [CODE_OF_CONDUCT.md](https://github.com/Kartha-AI/feederline-mcp/blob/main/CODE_OF_CONDUCT.md).
-- Licensed under the [Apache License 2.0](https://github.com/Kartha-AI/feederline-mcp/blob/main/LICENSE). Third-party components and data: [NOTICE](https://github.com/Kartha-AI/feederline-mcp/blob/main/NOTICE).
+- [CONTRIBUTING.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/CONTRIBUTING.md): DCO sign-off (`git commit -s`), running the tests, code rules.
+- [SECURITY.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/SECURITY.md): report vulnerabilities privately.
+- [CODE_OF_CONDUCT.md](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/CODE_OF_CONDUCT.md).
+- Licensed under the [Apache License 2.0](LICENSE). Third-party components and data: [NOTICE](https://github.com/Kartha-AI/feederline-mcp/blob/v0.5.0/NOTICE).
 
 ## About Kartha Energy
 

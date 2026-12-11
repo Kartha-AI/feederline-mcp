@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Source of images/tools.png: open in a browser at 1670 px wide and screenshot #w (any headless browser). -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1b1b1b;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#f2f2f2}
+.wrap{display:flex;gap:34px;padding:43px 66px 44px 131px;width:1670px;box-sizing:border-box}
+.card{flex:1;border:1px solid #3a3a3a;border-radius:22px;padding:30px 32px 34px;background:#1d1d1d}
+h2{margin:0;font-size:29px;font-weight:600;letter-spacing:-.2px}
+.sub{font-size:25px;color:#cfcfcf;margin:4px 0 18px}
+.g{font-size:23px;color:#a8a8a8;margin:20px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.c{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:24px;padding:6px 16px;border-radius:8px;letter-spacing:.3px}
+.e{background:#3a3485;border:1px solid #6a62d6;color:#ecebff}
+.s{background:#1d4a36;border:1px solid #3f8f69;color:#e6fff2}
+</style></head><body><div class="wrap" id="w">
+<div class="card"><h2>Engine tools (15)</h2><div class="sub">Simulate the physics; call load_feeder first</div>
+<div class="g">Build and solve</div><div class="chips"><span class="c e">load_feeder</span><span class="c e">run_power_flow</span><span class="c e">run_timeseries</span></div>
+<div class="g">Voltage, loading, losses</div><div class="chips"><span class="c e">check_voltages</span><span class="c e">line_loading</span><span class="c e">losses_by_segment</span><span class="c e">phase_balance</span><span class="c e">regulator_status</span></div>
+<div class="g">DER and protection</div><div class="chips"><span class="c e">analyze_capacity</span><span class="c e">optimize_der</span><span class="c e">fault_study</span><span class="c e">check_protection</span></div>
+<div class="g">What-if and output</div><div class="chips"><span class="c e">set_control</span><span class="c e">compare_cases</span><span class="c e">create_visualization</span></div>
+</div>
+<div class="card"><h2>SQL tools (20)</h2><div class="sub">Answer from records; no session needed</div>
+<div class="g">Lookup</div><div class="chips"><span class="c s">search_equipment</span><span class="c s">describe_equipment</span></div>
+<div class="g">Topology (pgRouting)</div><div class="chips"><span class="c s">trace_downstream</span><span class="c s">trace_upstream</span><span class="c s">find_path</span><span class="c s">isolate</span><span class="c s">tie_options</span><span class="c s">connectivity_report</span></div>
+<div class="g">Spatial (PostGIS)</div><div class="chips"><span class="c s">equipment_near</span><span class="c s">nearest_substation</span><span class="c s">affected_by_area</span><span class="c s">feeder_geometry</span></div>
+<div class="g">Telemetry</div><div class="chips"><span class="c s">latest_readings</span><span class="c s">measurement_history</span><span class="c s">load_profile</span><span class="c s">peak_load</span><span class="c s">limit_exceedances</span><span class="c s">telemetry_quality</span></div>
+<div class="g">Governance</div><div class="chips"><span class="c s">model_changes</span><span class="c s">validate_feeder</span></div>
+</div></div></body></html>

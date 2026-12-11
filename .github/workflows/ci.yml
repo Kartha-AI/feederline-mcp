@@ -18,6 +18,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Versions match (Python, npm)
         run: uv run --no-project python scripts/check_versions.py
+      - name: npm README matches README.md
+        run: uv run --no-project python scripts/sync_npm_readme.py --check
 
   python:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 (prepared 2026-12-10; tag pending approval)
+## 0.5.0 (2026-12-11)
 
 - Tool plug-ins: packages add MCP tools through the entry-point group `feederline_mcp.tools` without subclassing
   `create_app()`. `FEEDERLINE_MCP_TOOL_PLUGINS` selects them; `/healthz` lists those loaded. API in
